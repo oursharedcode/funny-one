@@ -9124,11 +9124,14 @@ look at the reindeer's bells on the phone; the Play listing's "3–7 players", i
 US$2 sponsorship (D4 of Step 125); the admin link on the phone; the live-badge look; Funny
 Multi's trader confirmation before 1 Feb 2027.
 
+**The admin link on the phone, 2026-11-28:** opened on the owner's phone and saved to Chrome's
+bookmarks. No longer owed.
+
 **RESUME HERE (2026-11-28, after Step 135; pushed and deployed).** Steps 122–135 are live (the
 game at image `funny-multi:1739813`). The owner has tried the whole-game video on the
 phone: OK. Every item of the second deploy's list is built and live, ahead of 23 December; the next build
 step is to be chosen. Should itch.io switch sub-products on by 14 December, the itch.io step
 takes the next free number first. No deploys 24–26 December, 31 December–1 January or 6–7
 January (#16). **Owed, the owner's:** itch.io support's reply;
-the real US$2 sponsorship (D4 of Step 125); the admin link on the phone; the live-badge look;
+the real US$2 sponsorship (D4 of Step 125); the live-badge look;
 Funny Multi's trader confirmation before 1 Feb 2027.

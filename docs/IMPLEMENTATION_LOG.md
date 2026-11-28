@@ -9109,8 +9109,10 @@ the old address — then `ship-funny-family.sh` (the `/stats/` section), every c
 ending 09:46Z. Production after: the running image is `1739813`'s, the policy names the new
 count, the served script holds the button.
 
-**Owed:** the owner's phone look — make a whole-game video, play it (the last second too), send
-it into a chat.
+**The owner's phone look, the same day:** "tested, ok" — asked to make a whole-game video, play
+it to its last second and send it into a chat.
+
+**Owed:** nothing for this step.
 
 ~~RESUME HERE (2026-11-28, after Step 134; pushed and deployed).~~ — carried into the note below.
 Its text, kept for the record: Steps 122–134 are live (the game at image `funny-multi:ef1fa9a`);
@@ -9123,10 +9125,10 @@ US$2 sponsorship (D4 of Step 125); the admin link on the phone; the live-badge l
 Multi's trader confirmation before 1 Feb 2027.
 
 **RESUME HERE (2026-11-28, after Step 135; pushed and deployed).** Steps 122–135 are live (the
-game at image `funny-multi:1739813`). **Next: the owner's phone look at the whole-game video.**
-Every item of the second deploy's list is built and live, ahead of 23 December; the next build
+game at image `funny-multi:1739813`). The owner has tried the whole-game video on the
+phone: OK. Every item of the second deploy's list is built and live, ahead of 23 December; the next build
 step is to be chosen. Should itch.io switch sub-products on by 14 December, the itch.io step
 takes the next free number first. No deploys 24–26 December, 31 December–1 January or 6–7
-January (#16). **Owed, the owner's:** the whole-game video on the phone; itch.io support's reply;
+January (#16). **Owed, the owner's:** itch.io support's reply;
 the real US$2 sponsorship (D4 of Step 125); the admin link on the phone; the live-badge look;
 Funny Multi's trader confirmation before 1 Feb 2027.

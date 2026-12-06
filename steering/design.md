@@ -535,7 +535,11 @@ export function optionsFor(slot: SlotIndex, content: StoryContent): readonly Ans
   the landing page's `/x26`, `og-christmas.jpg` (must be `image/jpeg`) and one Worker
   picture, its address the repository variable `CHRISTMAS_PICTURE_URL` (must be `image/*`;
   unset fails the run). A failed run is the alarm: GitHub's own email about failed Actions
-  runs to the owner.
+  runs to the owner. **The disk's backups** (#17, Step 136; `deploy/oci/backup.py`,
+  DEPLOYMENT.md 2e): Oracle's schedule `funny-daily` backs up the VM's boot volume every day at
+  03:00 Sydney time, incremental, each kept three days — at most four of Always Free's five —
+  with a restore drill that reads the receipt log, counts and `.env` back from a copy. Oracle
+  only, no copy outside it (owner, 2026-11-29).
 
 ## 5. Protocol deltas — `packages/shared/src/events.ts`
 

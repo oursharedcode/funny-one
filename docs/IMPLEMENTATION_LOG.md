@@ -9127,11 +9127,53 @@ Multi's trader confirmation before 1 Feb 2027.
 **The admin link on the phone, 2026-11-28:** opened on the owner's phone and saved to Chrome's
 bookmarks. No longer owed.
 
-**RESUME HERE (2026-11-28, after Step 135; pushed and deployed).** Steps 122–135 are live (the
-game at image `funny-multi:1739813`). The owner has tried the whole-game video on the
-phone: OK. Every item of the second deploy's list is built and live, ahead of 23 December; the next build
-step is to be chosen. Should itch.io switch sub-products on by 14 December, the itch.io step
-takes the next free number first. No deploys 24–26 December, 31 December–1 January or 6–7
-January (#16). **Owed, the owner's:** itch.io support's reply;
-the real US$2 sponsorship (D4 of Step 125); the live-badge look;
-Funny Multi's trader confirmation before 1 Feb 2027.
+~~RESUME HERE (2026-11-28, after Step 135; pushed and deployed).~~ — carried into the note
+below. Its text, kept for the record: Steps 122–135 are live (the game at image
+`funny-multi:1739813`). The owner has tried the whole-game video on the phone: OK. Every item of
+the second deploy's list is built and live, ahead of 23 December; the next build step is to be
+chosen. Should itch.io switch sub-products on by 14 December, the itch.io step takes the next
+free number first. No deploys 24–26 December, 31 December–1 January or 6–7 January (#16).
+**Owed, the owner's:** itch.io support's reply; the real US$2 sponsorship (D4 of Step 125); the
+live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.
+
+## Step 136 (task B-29) — the server disk's backups (2026-11-29)
+
+**Owner decisions, 2026-11-29 (#17):** a backup every day, each kept three days; a drill that
+reads a restored copy; Oracle only, no copy outside the account.
+
+**Shipped:** `deploy/oci/backup.py` (`setup`, `status`, `drill [--fresh]`) and DEPLOYMENT.md
+§2e (the schedule, what a backup holds, the drill, the untried rebuild path); design §4's note;
+tasks.md's #17 line. On production: Oracle's schedule `funny-daily` (incremental, 03:00 Sydney,
+kept three days, so at most four of Always Free's five backups) is assigned to funny-vm's boot
+volume. A sixth backup is refused by the free tier, never billed.
+
+**The drill, first run (2026-11-29, `drill --fresh`, after the owner's "go ahead"):** the manual
+backup took 52 s and its disk 16 s; attached read-only as `/dev/sdb`, its receipt log matched the
+live one byte for byte, its counts file was one visit behind the live one, its `.env` matched,
+and `/boot` stayed mounted from the server's own disk. The manual backup and the disk were
+deleted after.
+
+**Gates:** the step is a Python script and two documents, outside the npm gates; the gates ran
+on the whole working tree on 2026-12-07 (B-33 built in it, uncommitted): typecheck 0, lint 0,
+format:check clean, `npm test` outside the sandbox all green. `npm audit` is not clean: four new
+advisories since Step 135, none from this step — engine.io ≤6.6.12 (GHSA-v775-f652-7rv6,
+GHSA-c8pq-854x-25q2) and glob under `@fastify/static` (GHSA-qxr8-q827-836c,
+GHSA-c6wh-w8c3-cv3g). The owner chose to commit and push this step first and fix them next, as
+their own lockfile-only step (2026-12-07). CI after the push (CI runs no audit).
+
+**Committed 2026-12-07,** a week after the work, on the owner's "commit and push".
+
+**Owed:** nothing for this step. The rebuild path (DEPLOYMENT.md §2e) is written, not rehearsed.
+
+**RESUME HERE (2026-12-07, after Step 136; pushed).** Steps 122–135 are live (the game at image
+`funny-multi:1739813`); Step 136's schedule has run on Oracle since 2026-11-29. **B-32 is
+cancelled; B-33, the two free professional packs (`?pack=dev`, `?pack=gis`), is the build**, to
+be live before the 24 December freeze. Its two packs are frozen and its code (B-33 step 3) is
+built and passes every gate but the audit; it sits uncommitted in the working tree with its
+tasks.md entries (B-32's cancellation, B-33). **Next, in this order:** Step 137 — `npm audit
+fix` without `--force`, a lockfile-only commit (the four advisories above); Step 138 — B-33's
+code; then B-33 step 4, the batch of 2 × 650 pictures, after the owner adds R2 Storage Edit back
+to the Workers AI token; step 5 the deploy and the owner's game of each pack. No deploys 24–26
+December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** itch.io support's
+reply; the real US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader
+confirmation before 1 Feb 2027.

@@ -880,7 +880,9 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
       motion; a festive ending card; a bell when a golden story is revealed), #7 the whole-game
       video (Step 135). **#16, a rule from today: no deploys 24–26 December, 31 December–1 January or
       6–7 January** — until B-27 a deploy cuts off games in progress; `PACK_ROOMS=off` stays
-      the emergency lever. Later, in this order: #17 the server disk's backup schedule, #13 free
+      the emergency lever. Later, in this order: #17 the server disk's backup schedule (Step 136;
+      owner 2026-11-29: daily, each kept three days; a drill reading a restored copy; Oracle only),
+      #13 free
       full Christmas on 25 December (only if live before the 24 December freeze), #14 a
       back-translation check of the 18 machine drafts.
   - **The paid code done 2026-11-22 (Step 122)** — end to end, no payment yet (design §4.4,

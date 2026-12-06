@@ -101,7 +101,8 @@ off (above); switch it back on for the re-run after any pool edit.
 Production (`https://www.funny37.oursharedcode.com/`) is an Oracle Cloud _Always
 Free_ VM (1 GB, Sydney) provisioned by the two scripts in `deploy/oci/` (`network.py`, then
 `vm.py` — each file's header says what it creates; both need `pip install oci` and an API key
-in `~/.oci/config`). Those scripts are optional: any host from the list above will do.
+in `~/.oci/config`); a third, `backup.py`, gives its disk daily backups (2e). Those scripts are
+optional: any host from the list above will do.
 
 Two files make it production rather than "a container on :3000":
 
@@ -318,6 +319,48 @@ is public and kept out of search engines.
 Because of the counts the page needs a game server from Step 72 or later, so a deployment
 that gains the landing page goes in this order: the two DNS records, then `HUB_HOST`/`HUB_APEX`
 in the host's `.env`, then `ship.sh`, and only then `ship-funny-family.sh`.
+
+### 2e. Backups of the server's disk (Oracle)
+
+`deploy/oci/backup.py` (Step 136) has Oracle back up the VM's boot volume once a day.
+`python deploy/oci/backup.py setup` creates the schedule `funny-daily` (incremental, 03:00
+Sydney time, each backup kept three days) and assigns it to the disk; `status` lists the
+backups and how many of the five free ones are in use. Always Free allows five volume backups
+in all and refuses a sixth rather than billing it; the schedule keeps at most four, so one slot
+stays free for a manual backup or the drill.
+
+A backup is the whole disk, so it holds what a fresh image would not: the `stats_data` volume
+(the visit counts, the paid codes' receipt log, DB-IP's file), `~/funny/.env` and its backups,
+the Caddy certificates and the static sites. Taken while the server runs, it is what a power cut
+would leave behind, and both data files survive that: the counts file is always replaced whole,
+and the receipt log skips a torn last line. The backups stay in the same Oracle account, so they
+do not cover losing the account (owner decision 2026-11-29); the payments themselves are also in
+the bank's and GitHub's records.
+
+**The drill.** `python deploy/oci/backup.py drill --fresh` takes a manual backup, makes a disk
+from it, attaches it read-only to the VM for a few minutes, compares its receipt log, counts and
+`.env` with the live ones (it prints sizes, counts and same/differs, never a file's content),
+then detaches and deletes the disk and the manual backup. Without `--fresh` it restores the
+newest scheduled backup instead. The copy carries the same disk labels as the server's own disk,
+so the drill ends by checking that `/boot` and `/boot/efi` are still mounted from it, and
+remounts them if not; do not reboot the VM during a drill. First run, 2026-11-29: the manual
+backup took 52 s and the disk 16 s; the restored receipt log was the live one byte for byte,
+the counts file read back one visit behind the live one, the `.env` matched, and `/boot` stayed
+mounted from the server's own disk.
+
+**Rebuilding a lost server** (not rehearsed; the drill proves the data, not this path):
+
+1. Oracle console → Block Storage → Boot volume backups → the newest → Restore, in the same
+   availability domain.
+2. Terminate the old `funny-vm` if it still exists, keeping its boot volume. Compute → Create
+   instance named `funny-vm`, image source: Boot volumes → the restored one; shape
+   `VM.Standard.E2.1.Micro`; subnet `funny-public`; no public IP; your SSH key.
+3. `python deploy/oci/vm.py`: it finds the instance by name, moves the reserved address
+   `funny-ip` (152.69.166.212) to it and writes the new ids to `~/.oci/funny-infra.json`. DNS
+   does not change.
+4. A new instance gets new SSH host keys: `ssh-keygen -R 152.69.166.212`, then SSH in. Docker
+   starts the containers by itself (`restart: unless-stopped`); check `/health` and
+   `/stats/`, then `ship.sh` if the backup predates the last deploy.
 
 ### Variant: your own TLS proxy instead of Caddy
 

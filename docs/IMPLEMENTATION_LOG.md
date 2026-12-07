@@ -9165,15 +9165,64 @@ their own lockfile-only step (2026-12-07). CI after the push (CI runs no audit).
 
 **Owed:** nothing for this step. The rebuild path (DEPLOYMENT.md §2e) is written, not rehearsed.
 
-**RESUME HERE (2026-12-07, after Step 136; pushed).** Steps 122–135 are live (the game at image
-`funny-multi:1739813`); Step 136's schedule has run on Oracle since 2026-11-29. **B-32 is
-cancelled; B-33, the two free professional packs (`?pack=dev`, `?pack=gis`), is the build**, to
-be live before the 24 December freeze. Its two packs are frozen and its code (B-33 step 3) is
-built and passes every gate but the audit; it sits uncommitted in the working tree with its
-tasks.md entries (B-32's cancellation, B-33). **Next, in this order:** Step 137 — `npm audit
-fix` without `--force`, a lockfile-only commit (the four advisories above); Step 138 — B-33's
-code; then B-33 step 4, the batch of 2 × 650 pictures, after the owner adds R2 Storage Edit back
-to the Workers AI token; step 5 the deploy and the owner's game of each pack. No deploys 24–26
-December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** itch.io support's
-reply; the real US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader
-confirmation before 1 Feb 2027.
+~~RESUME HERE (2026-12-07, after Step 136; pushed).~~ — pushed as `0853f56`, CI green (run
+47715418283); carried into the note below. Its text, kept for the record: Steps 122–135 are live
+(the game at image `funny-multi:1739813`); Step 136's schedule has run on Oracle since
+2026-11-29. **B-32 is cancelled; B-33, the two free professional packs (`?pack=dev`,
+`?pack=gis`), is the build**, to be live before the 24 December freeze. Its two packs are frozen
+and its code (B-33 step 3) is built and passes every gate but the audit; it sits uncommitted in
+the working tree with its tasks.md entries (B-32's cancellation, B-33). **Next, in this order:**
+Step 137 — `npm audit fix` without `--force`, a lockfile-only commit (the four advisories
+above); Step 138 — B-33's code; then B-33 step 4, the batch of 2 × 650 pictures, after the owner
+adds R2 Storage Edit back to the Workers AI token; step 5 the deploy and the owner's game of each
+pack. No deploys 24–26 December, 31 December–1 January or 6–7 January (#16). **Owed, the
+owner's:** itch.io support's reply; the real US$2 sponsorship (D4 of Step 125); the live-badge
+look; Funny Multi's trader confirmation before 1 Feb 2027.
+
+## Step 137 (audit) — `npm audit fix`, lockfile only (2026-12-07)
+
+**Owner decision, 2026-12-07:** "Option A — run npm audit fix (without --force)", as its own
+lockfile-only step before B-33's code; then "accept" for the three it could not fix.
+
+**Shipped:** `package-lock.json` only, run with `npx npm@11 audit fix`. Bumped: engine.io 6.6.11
+→ 6.6.13 with its own `ws` 8.23.1 and socket.io-adapter's (GHSA-v775-f652-7rv6,
+GHSA-c8pq-854x-25q2, and the server side of GHSA-37g9-w4hg-h9qr); `@fastify/static`'s glob
+14.0.3 → 14.0.8, minimatch 11.0.4 → 11.0.10, brace-expansion 5.0.12 → 5.1.2
+(GHSA-qxr8-q827-836c); socket.io-client 4.8.3 → 4.8.4, engine.io-client 6.6.6 → 6.6.8,
+cross-spawn, terser, `@isaacs/nonrecursive-glob-match`. No `libc` churn.
+
+**Accepted by ID on the owner's word (2026-12-07), as `--force` alone would "fix" them by
+breaking installs:**
+- `ws` GHSA-37g9-w4hg-h9qr (high) in the client's socket.io-client: engine.io-client 6.6.8, the
+  newest, pins `ws ~8.21.0`. The browser build maps its Node transport to the browser's own
+  WebSocket (engine.io-client's `browser` field), so `ws` never ships to a player; it runs only
+  in Node tests.
+- glob GHSA-c6wh-w8c3-cv3g and minimatch GHSA-c859-jr93-m5j4: lint and the service-worker build
+  only (eslint, workbox-build), never in production.
+
+`npm audit --omit=dev` now lists only the accepted `ws` and i18next (GHSA-6jcc-5g8w-32mx, Step
+123); the full audit adds the accepted glob (GHSA-3g3m-2fjr-6pw4, GHSA-c6wh-w8c3-cv3g) and
+minimatch (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4) ids.
+
+**Gates** (on the working tree, B-33 in it): typecheck 0, lint 0, format:check clean; `npm test`
+outside the sandbox — site 555, server 523, funny-one 178, shared 485, cloudflare 88 all green.
+The client ran with the laptop's CPU at 100% (other VS Code processes): the full run had 18
+timeouts and two files that never started, the client alone 6 failures (5 timeouts); those four
+files rerun together all passed but "starts on Home", which passed in `App.test.tsx` alone
+(63/63) — the load flake of Step 135. None of the bumped packages reaches a jsdom test (the
+socket is mocked). CI after the push.
+
+**Not pushed:** one push with Step 138 (B-33's code), as Option A said.
+
+**Owed:** nothing for this step.
+
+**RESUME HERE (2026-12-07, after Step 137; not yet pushed).** Steps 122–135 are live (the game at
+image `funny-multi:1739813`); Step 136 pushed. **B-33, the two free professional packs
+(`?pack=dev`, `?pack=gis`), is the build**, live before the 24 December freeze. Its packs are
+frozen; its code (B-33 step 3) is built and every gate passes; it sits uncommitted with its
+tasks.md entries (B-32's cancellation, B-33). **Next:** Step 138 — B-33's code, then one push for
+Steps 137–138 on the owner's word; B-33 step 4, the batch of 2 × 650 pictures, once the owner
+has added Workers R2 Storage Edit to the Workers AI token (being done 2026-12-07); step 5 the
+deploy and the owner's game of each pack. No deploys 24–26 December, 31 December–1 January or
+6–7 January (#16). **Owed, the owner's:** itch.io support's reply; the real US$2 sponsorship (D4
+of Step 125); the live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.

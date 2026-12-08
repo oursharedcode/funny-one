@@ -1532,3 +1532,84 @@ unless they carry advisories:
       deployed 2026-11-09 at 21:26 AEDT by the owner's `deploy/ship.sh`, after the port-22 rule was
       re-pointed to the moved home IP (`deploy/oci/network.py`); the four checks through Caddy green
       and `node -v` inside the production container v22.23.4.
+- [x] **B-33** Two free professional packs for Funny Multi, as marketing to office teams (owner
+  request and decisions 2026-12-07; replaces B-32 as the next build). Live **before the 24
+  December freeze** (#16), for office Christmas parties.
+  - *The packs:* **«Dev Neuroslop Stories»** (id `dev`; the owner keeps "neuroslop" over "AI
+    slop") — software developers working with AI: DBAs, juniors, seniors, team leads, PMs,
+    testers, infrastructure architects, vibe coders, AI fleet managers, neuroslop fixers.
+    **«Funny Spatial Stories»** (id `gis`) — cartographers, surveyors, spatial analysts,
+    cadastral engineers, GIS specialists, registered surveyors, survey technicians, imagery
+    specialists. Each "who" carries a funny epithet ("a sleep-deprived DBA").
+  - *Decisions:* **free** — no code, no price, no slice and no golden story: every story of a
+    pack room plays the whole pack, with its drawn aftermath; **no agency name** — the spatial
+    pack names no real organisation, Spatial Services NSW included, and has no logo (a
+    government name implies endorsement), but its jokes are **Australian, mostly NSW** (trig
+    stations, GDA94 vs GDA2020, bushfire mapping, real NSW places); **English only**;
+    **5 options per slot**, like chr26 (35 ids, 20 costumed picture fragments, 5 aftermaths
+    per pack; 625 scenes + 25 aftermaths = 650 pictures each, about US$1.36 by packbatch's
+    plan); **work-safe tone** — roles and habits,
+    never a real person, company or product, no swearing; **link only** — `?pack=dev` and
+    `?pack=gis` open a room with the pack on, no lobby picker; **a link room plays in
+    English** (a player who switches the room's language turns the pack off); **one pack per
+    room** — a link replaces chr26 in that room; **counters** — link visits and games
+    started per pack on the public counter route.
+  - *Steps, with the agent's session estimates:*
+    1. *Content* (0.5 + the owner's edit): both packs' 35 texts each, the picture and
+       aftermath fragments within the 500-character prompt budget, checked against chr26's
+       known artefacts (Step 116's list). The owner edits; ids freeze after the edit.
+       **Drafted 2026-12-07** in `packages/shared/src/packs/{dev,gis}/` (options and
+       `text/en.ts`, not yet registered). Owner's edit the same day: **Australian spelling**
+       in both packs' display texts (the base game stays US); the spatial places "a country
+       office in Bathurst" and "a crowded beach at Bondi" replaced — now a dusty basement of
+       paper maps and a ferry crossing Sydney Harbour; the rest kept.
+    2. *The 1-cent test* (0.25): Step 104's method per pack — 5 aftermaths plus a few
+       scenes. **Done 2026-12-07:** 10 pictures per pack (5 aftermaths, place *i* with ending
+       *i*; 5 scenes drawing every character, place and action fragment once, scene 1 the
+       worst case), then 21 redraws — 41 pictures, a few cents — straight from the Workers AI
+       REST API with the Step 114 token (no wrangler, no port), steps 4 as `worker.js`;
+       pictures in the gitignored `.screens/b33-test/`. 14 of 20 passed first time. Re-worded
+       after two failed draws each: the DBA (drew a faceless ghost), the home office and
+       the hackathon (their endings drew a person and a crowd); after one merged scene: the
+       cadastral engineer (brown vest) and the imagery expert (silver space suit). The
+       ending "the map was printed upside down" never drew upside down in four tries; the
+       owner picked its replacement, "the plotter printed the map forty metres long" (a long
+       map unrolled to the horizon, good in four places of four). Worst cases now 482 (dev)
+       and 485 (gis) of 500. **Approved by the owner and frozen 2026-12-07.**
+    3. *Code* (1–1.5): `PackId` gains `dev` and `gis`; `PackConfig` gains a free kind (no
+       prices, codes, slice or dates), so chr26's paid paths ignore it; the `?pack=` link
+       creates an English room with the pack; the server checks the pack on room creation
+       and game start; the counters; tests. **Built 2026-12-07, not yet committed.**
+       Shared: `SeasonalPackId` (chr26) and `ProPackId` (dev, gis), each config its own
+       kind; a story kind `pro` (the whole pack, ending drawn, never golden); `proPackRoom`,
+       `proGameContents`, `isSeasonalContent`. Codes, prices, receipts and the pay API are
+       typed to seasonal packs only. Server: `room:create` takes `pack` (rooms.ts
+       `proRoomPack`; ignored outside English, and under `PACK_ROOMS=off`); a pro room takes no
+       paid code and previews as an ordinary room; `pro_view` and `pro_game` counted by
+       pack. Client: `proPack.ts` reads `?pack=` once a page load; Home starts in English,
+       names the pack under the subtitle, sends it instead of a code, and drops it (and its
+       name) in another language; the lobby shows the pack's name as the host's switch; no
+       snow, bell, Christmas count, Christmas invite or edition footer in a pro room. The
+       landing site gained `/dev/` and `/gis/` (forward to `?pack=`, a plain link without
+       scripts; the ship script checks both) and /stats/ a "professional packs" table. No new
+       catalogue strings: the packs' names are English everywhere. Known, left: a pro
+       story whose ending picture fails shows the holly ending card. **Step 138.**
+    4. *The batch* (0.5): 2 × 625 pictures plus the aftermaths into R2, as Step 116 did.
+       **Done 2026-12-08 (Step 139):** 650 per pack in the real bucket, approved by the owner.
+       The dev pack re-opened twice on the owner's "A" — six fragments re-worded (Apple
+       logos on laptops, the Red Cross, beer in the mug, robots leaking from the chatbot
+       face) and frozen again; the gis pack unchanged. Cut for a signature: dev 19, gis 11;
+       an anatomy sweep of all 1,300 after the owner spotted a doubled face (dev S027).
+    5. *Deploy and look* (0.25): the six gates, the push on the owner's word, the deploy
+       outside the freeze; the owner plays one game of each pack on the phone.
+       **Deployed 2026-12-08 (Step 140):** a local browser check of both packs first, then
+       `ship.sh` (image `funny-multi:807e0af`) and `ship-funny-family.sh`. The owner's look:
+       dev "ok"; gis "ok" on the desktop, but the phone showed an ordinary Christmas Home —
+       the phone had opened the game's own host at `/gis`, not the landing site's `/gis/`
+       (→ B-33a). The owner's phone game of gis from the landing site's `/gis/` the same
+       day: "tested ok". **Closed 2026-12-08 (Step 140).**
+  - *Open, the agent's defaults unless the owner says otherwise:* a short address each
+    on the landing site (`/dev/`, `/gis/`, redirecting to the game's link, as `/x26/` is a
+    page there) for posting in chats; no change to the landing page or
+    the Play listing. **Confirmed by the owner 2026-12-08** (D2 a: the holly ending card
+    left as it is; D3 a: link only).

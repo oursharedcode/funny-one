@@ -9346,10 +9346,86 @@ in about one picture in thirty; signatures in about one draw in four.
 
 **Owed:** nothing for this step.
 
-**RESUME HERE (2026-12-08, after Steps 138–139; not yet pushed).** Steps 122–135 are live (the
+~~RESUME HERE (2026-12-08, after Steps 138–139; not yet pushed).~~ — carried into the note below;
+it was already out of date when read: Steps 137–139 had been pushed, CI green. Its text, kept for
+the record: Steps 122–135 are live (the
 game at image `funny-multi:1739813`); Step 136 pushed; Steps 137–139 committed, not pushed. B-33's
 code and its 2 × 650 pictures are done. **Next:** one push of Steps 137–139 on the owner's word,
 then CI; B-33 step 5 — the deploy, outside the freeze, and the owner's game of each pack on the
 phone, before 24 December. No deploys 24–26 December, 31 December–1 January or 6–7 January
 (#16). **Owed, the owner's:** itch.io support's reply; the real US$2 sponsorship (D4 of Step
 125); the live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.
+
+## Step 140 (task B-33) — the packs' deploy and the owner's look (2026-12-08)
+
+**Owner decisions, 2026-12-08:** "D1 a, D2 a, D3 a — go": deploy today, after a local browser
+check; a pro story whose ending picture fails keeps the holly ending card (rare: the pictures
+are stored); link only — no change to the landing page or the Play listing.
+
+**Found at the start:** the RESUME note said Steps 137–139 were not pushed; they were, CI green
+(runs 47965432332 and 47977931596), `origin/main` at `807e0af`.
+
+**The local check** (`.screens/step140-check.mjs`, gitignored): the production build on 3000,
+the picture Worker stand-in on 5185 reading the public library; phone-sized Chromium. A whole
+3-phone game per pack from `?pack=dev` and `?pack=gis`: Home and the lobby name the pack in
+English, the host's switch on, a guest who joined by the code sees the name; no snow and no
+Christmas word on Home, in the lobby or on the end screen (an ordinary room snows today, the
+control); every option offered is the pack's (35 of 35 each); every story pictured, 12 of 12
+pictures from the stored library, none missing, no broken image. `?pack=dev` then French on
+Home: the pack goes, and the room is an ordinary French one with Christmas on. The counters
+count `pro_view` and `pro_game` by pack; a game counts once per player's tab, as the /stats/
+note says.
+
+**Before the deploy:** SSH timed out — the home IP had moved to 125.254.45.219;
+`py -3.10 deploy/oci/network.py` re-pointed the port-22 rule (the `oci` package is only in
+Python 3.10 here). The VM's `.env` has no `PACK_ROOMS` line, so pack rooms are on. No game open:
+0 sockets open, the last socket event 686 minutes old.
+
+**Deployed:** `ship.sh`, ending 03:44Z — image `funny-multi:807e0af` (the running container's
+image id matches it), `/health` ok, assetlinks, the policy, the old address; then
+`ship-funny-family.sh`, ending 03:45Z, every check passing. After: `/dev/` and `/gis/` on the
+landing site point to `?pack=dev` and `?pack=gis`; the /stats/ script holds the professional
+packs table; the game's served script holds both pack names.
+
+**The owner's look:** dev "ok"; gis "ok only on desktop, but on smartphone it opens a standard
+one with Christmas". The server log showed why: seven `GET /gis` on the game's own host
+(`www.funny37.oursharedcode.com`) from the home IP, 04:26–04:30Z — the phone had opened the
+game's address, not the landing site's, and the game's SPA fallback served an ordinary Home
+there. The landing site's `/gis/` was never involved. Owner decision "a": the game's host
+forwards the short addresses too — B-33a, Step 141. Then, on the phone, from the landing site's
+`/gis/`: ""gis" tested ok". **B-33 closed.**
+
+**Counts:** every `pro_view` and `pro_game` on the public route today is the owner's; the
+agent's production checks were curl only, which runs no page and counts nothing.
+
+**Owed:** nothing for this step.
+
+## Step 141 (task B-33a) — the packs' short addresses on the game's host (2026-12-08)
+
+**Owner decision, 2026-12-08:** "a — go" — the game's own host forwards `/dev` and `/gis`.
+
+**Shipped:**
+
+- **Server:** `proPackPaths.ts` — `GET /dev`, `/dev/`, `/gis`, `/gis/` under the base path
+  answer 302 to `?pack=<id>`, keeping the request's own query (the Android app's
+  `shell=android`) and the path's pack over any `pack=` in it; registered in production
+  beside the invite preview, before the SPA fallback. `proPackPaths.test.ts` (8): the four
+  paths, the kept query, the path winning, a sub-path base, and `/`, `/devs`, `/dev/x` still
+  served the bundle.
+- **Deploy:** `ship.sh` checks after each deploy that `https://$FM_HOST/dev` and `/gis` answer
+  `302` to their links.
+
+**Gates** (2026-12-08): typecheck 0, lint 0, format:check clean; `npm test` outside the
+sandbox — site 555, client 765, server 531, funny-one 178, shared 485, cloudflare 88; `npm
+audit`: 17 (14 moderate, 3 high), all under the ids accepted in Step 137. CI after the push.
+
+**Owed:** the push (the owner's "confirm", 2026-12-08), CI, then `ship.sh` (check first that no
+game is open) with its two new checks passing.
+
+**RESUME HERE (2026-12-08, after Steps 140–141; pushed on the owner's "confirm").** B-33 is
+closed: both packs live (the game at image `funny-multi:807e0af`, the landing site's `/dev/` and
+`/gis/`), the owner's phone game of each "ok". Step 141, the game host's `/dev` and `/gis`
+(B-33a), goes out with this push. **Next:** CI, then `ship.sh` only (no game open first; its two
+new checks must pass), then log the deploy and close B-33a. Before 24 December. No deploys 24–26 December, 31 December–1 January
+or 6–7 January (#16). **Owed, the owner's:** itch.io support's reply; the real US$2 sponsorship
+(D4 of Step 125); the live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.

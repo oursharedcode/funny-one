@@ -24,7 +24,8 @@
 #      changed Caddyfile is not picked up by `up` alone), then checks
 #      FM_HOST/health through Caddy, that the two origin-root files come from
 #      Caddy rather than the game's index.html, and that the old
-#      /funny37-game address on SITE_HOST forwards to FM_HOST.
+#      /funny37-game address on SITE_HOST forwards to FM_HOST, and that
+#      FM_HOST's /dev and /gis forward to their packs' links (Step 140).
 set -euo pipefail
 
 HOST="${1:?usage: deploy/ship.sh user@host [remote-dir]}"
@@ -138,3 +139,11 @@ for i in 1 2 3 4 5; do
 done
 echo "    $OLD -> $got"
 [ "$got" = "301 https://$FM_HOST/?room=CHECK" ] || { echo "    the old address does not forward to https://$FM_HOST/ — check the Caddyfile" >&2; exit 1; }
+
+# Step 140 (B-33): the professional packs' short addresses on the game's own
+# host forward to their links, as the landing site's do (ship-funny-family.sh).
+for id in dev gis; do
+  got="$(curl -s -o "$DEVNULL" -w '%{http_code} %{redirect_url}' --max-time 10 "https://$FM_HOST/$id" || true)"
+  echo "    https://$FM_HOST/$id -> $got"
+  [ "$got" = "302 https://$FM_HOST/?pack=$id" ] || { echo "    /$id does not forward to the pack's link" >&2; exit 1; }
+done

@@ -64,6 +64,7 @@ import { registerPayRoutes } from './payid.js';
 import { registerSponsorsRoutes, sponsorsRail, type SponsorsSettings } from './sponsors.js';
 import { registerAdminRoutes } from './admin.js';
 import { registerInvitePreview } from './invitePreview.js';
+import { registerProPackPaths } from './proPackPaths.js';
 
 // ---------------------------------------------------------------------------
 // T-2.1 — bootstrap only (design §3). This is SRC/server/src/index.ts reduced
@@ -398,6 +399,7 @@ export async function buildServer({
   if (NODE_ENV === 'production') {
     await fastify.register(fastifyStatic, { root: CLIENT_DIST, prefix: base });
     registerInvitePreview(fastify, { base, indexFile: join(CLIENT_DIST, 'index.html') });
+    registerProPackPaths(fastify, { base });
     fastify.setNotFoundHandler((_request, reply) => reply.sendFile('index.html'));
   }
 

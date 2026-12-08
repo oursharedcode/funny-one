@@ -9419,13 +9419,23 @@ agent's production checks were curl only, which runs no page and counts nothing.
 sandbox — site 555, client 765, server 531, funny-one 178, shared 485, cloudflare 88; `npm
 audit`: 17 (14 moderate, 3 high), all under the ids accepted in Step 137. CI after the push.
 
-**Owed:** the push (the owner's "confirm", 2026-12-08), CI, then `ship.sh` (check first that no
-game is open) with its two new checks passing.
+**Pushed and deployed the same day.** Pushed on the owner's "confirm" (`5146425`, with Step
+140's record); CI green (run 48016799675). Before the deploy two sockets were open (since 04:48Z
+and 08:04Z, no room recorded — likely the owner's own test tabs); the owner said "deploy
+anyway". `ship.sh`, ending 09:37Z — image `funny-multi:5146425` (the running container's image
+id matches it), every check passing, the two new ones included: `/dev` and `/gis` answer 302 to
+`/?pack=dev` and `/?pack=gis`. Checked after: `/gis/` and `/dev/` the same, and
+`/gis?shell=android` keeps its flag (`/?shell=android&pack=gis`). **B-33a closed.**
 
-**RESUME HERE (2026-12-08, after Steps 140–141; pushed on the owner's "confirm").** B-33 is
-closed: both packs live (the game at image `funny-multi:807e0af`, the landing site's `/dev/` and
-`/gis/`), the owner's phone game of each "ok". Step 141, the game host's `/dev` and `/gis`
-(B-33a), goes out with this push. **Next:** CI, then `ship.sh` only (no game open first; its two
-new checks must pass), then log the deploy and close B-33a. Before 24 December. No deploys 24–26 December, 31 December–1 January
-or 6–7 January (#16). **Owed, the owner's:** itch.io support's reply; the real US$2 sponsorship
+**Owed:** nothing for this step.
+
+~~RESUME HERE (2026-12-08, after Steps 140–141; pushed on the owner's "confirm").~~ — carried
+into the note below; its next step, the deploy, is in Step 141.
+
+**RESUME HERE (2026-12-08, after Steps 140–141; deployed).** B-33 and B-33a are closed: both
+packs live, reached from the landing site's `/dev/` and `/gis/` and from the game's own `/dev`
+and `/gis` (the game at image `funny-multi:5146425`). This record's own commit is the last of the
+day. **Next:** no build is queued — the owner picks at the next /morning (open: B-29a, B-27,
+B-31 and the rest of the backlog); watch the packs' counts on /stats/ as office parties start.
+No deploys 24–26 December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** itch.io support's reply; the real US$2 sponsorship
 (D4 of Step 125); the live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.

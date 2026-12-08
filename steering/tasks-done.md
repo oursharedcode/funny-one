@@ -1613,3 +1613,9 @@ unless they carry advisories:
     page there) for posting in chats; no change to the landing page or
     the Play listing. **Confirmed by the owner 2026-12-08** (D2 a: the holly ending card
     left as it is; D3 a: link only).
+- [x] **B-33a** The packs' short addresses on the game's own host too (owner decision 2026-12-08,
+  "a", after Step 140's phone look): `www.funny37.oursharedcode.com/dev` and `/gis`, with or
+  without the slash, forward (302) to `?pack=dev` / `?pack=gis`, keeping the request's own
+  query (the Android app's `shell=android`); before, the SPA fallback served an ordinary Home
+  there. `ship.sh` checks both. **Built 2026-12-08 (Step 141); pushed (`5146425`, CI green) and
+  deployed the same day, `ship.sh`'s two new checks passing. Closed 2026-12-08 (Step 141).**

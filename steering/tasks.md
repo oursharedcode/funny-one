@@ -1391,12 +1391,8 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
   professional packs, «Dev Neuroslop Stories» (`?pack=dev`) and «Funny Spatial Stories»
   (`?pack=gis`), live since 2026-12-08 with 650 pictures each; the landing site's `/dev/` and
   `/gis/` lead to them.
-- **B-33a** The packs' short addresses on the game's own host too (owner decision 2026-12-08,
-  "a", after Step 140's phone look): `www.funny37.oursharedcode.com/dev` and `/gis`, with or
-  without the slash, forward (302) to `?pack=dev` / `?pack=gis`, keeping the request's own
-  query (the Android app's `shell=android`); before, the SPA fallback served an ordinary Home
-  there. `ship.sh` checks both. **Built and committed 2026-12-08 (Step 141), not yet pushed or
-  deployed.** *Done:* CI green and `ship.sh` with its two new checks passing.
+- **B-33a** — **closed 2026-12-08 (Step 141)**, block in `steering/tasks-done.md`. The game's
+  own host forwards `/dev` and `/gis` to the packs' links too.
 
 ## Dependency notes
 

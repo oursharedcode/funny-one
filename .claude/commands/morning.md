@@ -1,6 +1,7 @@
 ---
 description: Start-of-session ritual — read state, propose the next step, plan only
-model: claude-opus-5-5
+model: opus
+effort: high
 ---
 
 Start of session. Read the RESUME HERE note at the foot of docs/IMPLEMENTATION_LOG.md

@@ -9432,10 +9432,87 @@ id matches it), every check passing, the two new ones included: `/dev` and `/gis
 ~~RESUME HERE (2026-12-08, after Steps 140–141; pushed on the owner's "confirm").~~ — carried
 into the note below; its next step, the deploy, is in Step 141.
 
-**RESUME HERE (2026-12-08, after Steps 140–141; deployed).** B-33 and B-33a are closed: both
+~~RESUME HERE (2026-12-08, after Steps 140–141; deployed).~~ — carried into the note below; at
+the 2026-12-09 /morning the owner asked for B-33b in place of the step proposed (B-27). Its
+text, kept for the record: B-33 and B-33a are closed: both
 packs live, reached from the landing site's `/dev/` and `/gis/` and from the game's own `/dev`
 and `/gis` (the game at image `funny-multi:5146425`). This record's own commit is the last of the
 day. **Next:** no build is queued — the owner picks at the next /morning (open: B-29a, B-27,
 B-31 and the rest of the backlog); watch the packs' counts on /stats/ as office parties start.
 No deploys 24–26 December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** itch.io support's reply; the real US$2 sponsorship
 (D4 of Step 125); the live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.
+
+## Step 142 (task B-33b) — the professional packs' backgrounds (2026-12-09)
+
+**Owner decisions, 2026-12-09:** at /morning the agent proposed B-27 (a)+(b) with six decisions;
+the owner asked instead for the packs' own backgrounds — the same faint lines on the same cream,
+pictures of each trade in place of the squiggles and the star, sample pictures attached — and
+six candidates to pick from (B-33b). On the private preview page: "replace the bug with" a
+picture the owner supplied, "zoom and rotate as you decide"; then the picks, "DEV 1, GIS 2".
+After the check: the bug picture is the owner's own ("a, I made it"), and the laptop keeps the
+agent's repeating tiles ("keeping the repeating pattern"). B-27's six decisions stay open.
+
+**Shipped:**
+
+- **Pictures:** `apps/funny-multi-client/public/backgrounds/dev.svg` (18 KB) — 13 scattered
+  pictures, the dark lines at 12%: a head with an idea, the AI bug twice (top centre tilted up,
+  bottom tilted down), a 1001/0101 file, an AI bulb, an org chart, code, a terminal, a branch, a
+  merge, braces, a chip, a robot, a database; `gis.svg` (13 KB) — 15 small pictures in staggered
+  rows at 9%: a pin, a pin on layers, a location target, a globe, a compass, a satellite, a dish,
+  a drone, a route, a polygon, a mountain, contours, a folded map, layers, an SHP file. Each a
+  seamless tile (400 × 800 and 400 × 720), each picture defined once and placed with `<use>`.
+  Most are Tabler Icons 3.56.0 (MIT), the licence in each file's comment; the head, the bug, the
+  dish and the contours are the project's own. The bug is traced from the owner's picture: lines
+  thickened to the icons' weight, legs and feelers filled, its letters 10% smaller to clear the
+  body line.
+- **Client:** `BackgroundDoodle` takes `pack` and draws the file as its layer's CSS background,
+  repeated at the tile's own size from the top centre (`PACK_BACKGROUNDS`), hidden from screen
+  readers. HomeScreen tells App the pack a room made there would play (`onProPack`, a layout
+  effect, so a pack's link never paints the squiggles first); App shows it on Home then, and in
+  the room from the lobby to the end screen while `pack.on` — the host's switch takes it off
+  every phone and brings it back, as the snow. Anywhere else, the squiggles.
+- **Tests (+20):** `BackgroundDoodle.test.tsx` (14: the layer for no pack and for each pack, its
+  size and position, a sub-path base; each file well-formed, its size the layer's, every `<use>`
+  resolving in its own `<defs>`, no script, image, style or link, the MIT notice, under 24 KB;
+  a file for every pack and no other); `App.test.tsx` (4: the pack link's Home and every screen
+  of its room, the switch, a joiner, the squiggles kept on a plain Home and in plain and
+  Christmas rooms); `HomeScreen.test.tsx` (2: the pack told, dropped in another language and told
+  again in English; none on a plain Home or a join link).
+- **Docs:** design §8.6; README credits Tabler Icons beside the other borrowed assets.
+
+**Laptop layout:** the first build stretched each tile over the screen as the squiggles are
+(`cover`); on 1280 × 800 that blew dev's tile up about three times and left both bugs off the
+screen. Both now repeat at their own size: a phone shows about one tile, as picked; a laptop
+more of them. The owner kept it.
+
+**The local check** (`.screens/step142-check.cjs`, gitignored; Chromium against the dev servers
+on 5183 and 3000): 21 of 21. A plain Home keeps the squiggles. For each pack on a phone: Home,
+the host's lobby and a joiner's lobby show it; the joiner's Home, opened by the room's link,
+does not; the host's switch takes it off both phones and back; round 1 shows it. On a 1280 × 800
+laptop, Home shows each. Both files served 200 as `image/svg+xml`; no console errors. WebKit not
+run (Avast).
+
+**Gates** (2026-12-09): typecheck 0, lint 0, format:check clean; `npm test` outside the sandbox
+— site 555, client 785 (765 + 20), server 531, funny-one 178, shared 485, cloudflare 88. The
+laptop's CPU sat at 100% (other VS Code processes): the full run had 70 client failures in 7
+files (timeouts, and in `App.test.tsx` the empty renders that follow them) and 2 server ones (a
+grace-window socket test, a `waitUntil`) with one unhandled ack timeout. The 7 client files
+rerun with two workers left 2 timeouts, which passed one file at a time (106/106); the 3 server
+files one at a time passed 91/91 — the load flake of Steps 135 and 137. After the owner's
+answers (`dev.svg`'s notice, design, tasks) `BackgroundDoodle.test.tsx` and format:check again,
+clean. `npm audit`: 17 (14 moderate, 3 high), all under the ids accepted in Step 137. CI after
+the push.
+
+**Owed:** the deploy, on the owner's word, before the 24 December freeze (#16), then the owner's
+look at both packs on a phone and a laptop — that closes B-33b, which stays open until then.
+
+**RESUME HERE (2026-12-09, after Step 142; pushed on the owner's confirm).** B-33 and B-33a are
+live (the game at image `funny-multi:5146425`). B-33b, the packs' own backgrounds, is built and
+in this push, not deployed. **Next:** CI on the push; then B-33b's deploy (`ship.sh`) on the
+owner's word, before 24 December, the server's log checked first for a game in progress, then
+the owner's look at `/dev/` and `/gis/` on a phone and a laptop — that closes B-33b. After it the
+owner picks at the next /morning: B-27 (a)+(b) was proposed on 2026-12-09, its six decisions
+unanswered; also open B-29a, B-31 and the rest of the backlog. No deploys 24–26 December,
+31 December–1 January or 6–7 January (#16). **Owed, the owner's:** itch.io support's reply; the
+real US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader confirmation
+before 1 Feb 2027; B-27's six decisions.

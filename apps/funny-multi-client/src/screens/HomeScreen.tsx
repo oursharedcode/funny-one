@@ -64,7 +64,7 @@
 // no Christmas dressing shows and no paid code goes with the room: one pack a
 // room.
 
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { socket } from '../socket';
 import { homeUrl } from '../basePath';
@@ -95,6 +95,7 @@ import type { LobbyState } from '../App';
 import type {
   AuthoredLanguage,
   Language,
+  ProPackId,
   SeasonalPackId,
   StatsPayload,
   SupportConfig,
@@ -113,11 +114,14 @@ interface Props {
   onOpenSupport?: () => void;
   /** Step 133: whether the Christmas dressing shows, for App's snow. */
   onChristmas?: (on: boolean) => void;
+  /** B-33b: the professional pack a room made here would play, for App's background. */
+  onProPack?: (pack: ProPackId | null) => void;
   /** Step 134: the pack on sale and the way to give it; null where nothing is sold. */
   gift?: { pack: SeasonalPackId; open: () => void } | null;
 }
 
 const NO_SNOW_TOLD = (): void => {};
+const NO_PACK_TOLD = (): void => {};
 
 export default function HomeScreen({
   onJoined,
@@ -125,6 +129,7 @@ export default function HomeScreen({
   support = null,
   onOpenSupport = () => {},
   onChristmas = NO_SNOW_TOLD,
+  onProPack = NO_PACK_TOLD,
   gift = null,
 }: Props) {
   const { t, i18n } = useTranslation();
@@ -174,6 +179,11 @@ export default function HomeScreen({
   useEffect(() => {
     onChristmas(christmas);
   }, [christmas, onChristmas]);
+  // B-33b: and the pack, for App's background — before the paint, so a pack's
+  // link opens on its own background, not on a frame of squiggles first.
+  useLayoutEffect(() => {
+    onProPack(proPack);
+  }, [proPack, onProPack]);
 
   // When the invite link carries the room language (`?room=CODE&lang=ru`),
   // render the join screen in that language immediately rather than waiting for

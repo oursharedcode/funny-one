@@ -58,6 +58,7 @@ import type {
   PayConfig,
   Player,
   PlayerLostPayload,
+  ProPackId,
   RevealStartPayload,
   RoundStartPayload,
   RoomPack,
@@ -150,6 +151,8 @@ export default function App() {
   const [awayTooLong, setAwayTooLong] = useState(false);
   // Step 133: whether Home wears its Christmas dressing, as Home last said.
   const [homeChristmas, setHomeChristmas] = useState(false);
+  // B-33b: the professional pack a room made on Home would play, as Home last said.
+  const [homeProPack, setHomeProPack] = useState<ProPackId | null>(null);
   // And whether this phone's own story is golden: the one it writes in round 0
   // (everyone starts on their own) and the one it is shown at the reveal.
   const [ownGolden, setOwnGolden] = useState(false);
@@ -338,6 +341,10 @@ export default function App() {
   useEffect(() => {
     if (phase === 'writing' && roundNumber === 0 && proGameId) trackProGame(proGameId);
   }, [phase, roundNumber, proGameId]);
+  // B-33b: the pack's own background — on Home while a room made there would
+  // play the pack, and in the room, lobby to end screen, while it is on; the
+  // host's switch takes it off every phone and brings it back, as the snow.
+  const backgroundPack = phase === 'home' ? homeProPack : proGameId;
 
   // Step 133: the snow, and the bell readied at every tap, while the pack is on.
   const packOn = pack?.on === true;
@@ -425,6 +432,7 @@ export default function App() {
         support={support}
         onOpenSupport={openSupport}
         onChristmas={setHomeChristmas}
+        onProPack={setHomeProPack}
         gift={
           pay && !isStoreShell() && isPackFree(pay.pack, Date.now())
             ? { pack: pay.pack, open: () => setPayPage({ pack: pay.pack, door: 'home' }) }
@@ -436,7 +444,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <BackgroundDoodle />
+      <BackgroundDoodle pack={backgroundPack} />
       {snowing && <Snowfall />}
       <div className="relative min-h-screen overflow-x-hidden">
         {/* Forward slide-fade per spec §17 — see `screenSlide`, which holds the

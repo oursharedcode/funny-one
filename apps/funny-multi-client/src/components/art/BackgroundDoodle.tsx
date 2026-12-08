@@ -3,10 +3,57 @@
 // A fixed, full-screen layer of hand-drawn squiggles — subtle notebook
 // texture behind every screen. Static by spec §8 ("Do not animate the
 // background").
+//
+// B-33b (owner's picks 2026-12-09, "DEV 1, GIS 2"; design §8.6): a
+// professional pack wears its own instead, the same faint lines on the same
+// cream, but pictures of the trade — `public/backgrounds/<pack>.svg`: dev's a
+// phone screen of scattered pictures, gis's a wallpaper of small ones. Each
+// is a seamless tile, repeated at the size it was drawn, so a phone shows one
+// tile, as the owner picked it, and a wide screen more tiles rather than one
+// blown up (which would push the dev pack's AI bugs off a laptop's screen).
+// A file, not markup here, so the script every room loads stays as it was;
+// the service worker precaches it with the app's other pictures
+// (`globPatterns`, vite.config.ts), so it shows offline.
 
-export default function BackgroundDoodle() {
+import type { CSSProperties } from 'react';
+import type { ProPackId } from '@funny/shared';
+import { withBase } from '../../basePath';
+
+/** Each pack's tile size: the file's own width and height, in CSS pixels. */
+export const PACK_BACKGROUNDS: Record<ProPackId, { width: number; height: number }> = {
+  dev: { width: 400, height: 800 },
+  gis: { width: 400, height: 720 },
+};
+
+interface Props {
+  /** The professional pack whose background shows, or null for the squiggles. */
+  pack?: ProPackId | null;
+}
+
+export default function BackgroundDoodle({ pack = null }: Props) {
+  if (pack) {
+    const { width, height } = PACK_BACKGROUNDS[pack];
+    const style: CSSProperties = {
+      backgroundImage: `url("${withBase(`backgrounds/${pack}.svg`)}")`,
+      backgroundSize: `${width}px ${height}px`,
+      backgroundRepeat: 'repeat',
+      backgroundPosition: 'center top',
+    };
+    return (
+      <div
+        aria-hidden="true"
+        data-background={pack}
+        className="pointer-events-none fixed inset-0"
+        style={style}
+      />
+    );
+  }
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
+    <div
+      aria-hidden="true"
+      data-background="doodle"
+      className="pointer-events-none fixed inset-0 overflow-hidden"
+    >
       <svg
         className="h-full w-full"
         viewBox="0 0 400 800"

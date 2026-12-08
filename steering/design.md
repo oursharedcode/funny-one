@@ -951,6 +951,30 @@ the padding round it (the reveal's 24 px, a gallery entry's 16 px). The bell is 
 screen and 104 px on the clip's 640 px card. The clip's deployer logo stamp marks pictures, so
 when the clip ends on a card it fades out with the scene, as the screen's card has none.
 
+### 8.6 The professional packs' backgrounds (B-33b)
+
+A professional pack (§4.4, B-33) replaces the background doodle — the squiggles, the star and
+the dots of `BackgroundDoodle.tsx` — with pictures of its trade, drawn the same way: dark lines
+(`#1f2937`) at 9–12% opacity on the brand cream, static (§8: the background does not move).
+`BackgroundDoodle` takes the pack and draws `public/backgrounds/<pack>.svg` as a CSS background
+of its fixed, full-screen layer: a seamless tile (a picture crossing an edge is drawn again on
+the opposite one), repeated at its own size (`PACK_BACKGROUNDS`) from the top centre — **dev** a
+400 × 800 phone screen of scattered pictures, **gis** a 400 × 720 wallpaper of small ones. A
+phone shows about one tile, as the owner picked it; a wide screen shows more tiles, where the
+doodle's `slice` would blow one up and leave dev's two AI bugs off a laptop's screen (the
+owner's decision of 2026-12-09: keep the repeat). App.tsx shows it on Home while HomeScreen says
+a room made there would play the pack (`onProPack`, a layout effect, so a pack's link does not
+paint the doodle first), and in the room, lobby to end screen, while the room's pack is on
+(`pack.on`), the host's switch taking it off every phone and back; anywhere else, the doodle.
+The files are pictures, not markup in the bundle: each defines its pictures once (`<defs>`) and
+places them with `<use xlink:href>`, which every browser reads, loads nothing else, and stays
+under 24 KB; the service worker precaches them with the app's other SVGs. Most pictures are
+Tabler Icons (MIT): each file carries that licence in a comment, and `BackgroundDoodle.test.tsx`
+checks it is there, with the file's well-formedness, its size and that every pack has a file. The
+rest are the project's own — dev's AI bug traced from a picture the owner made. The files were
+drawn once by a script outside the repository, as the icons were (T-7.1); a change is a redrawn
+file.
+
 ## 9. i18n (D-2, FM-POOL-2/3/5)
 
 - UI catalogs: all 15 SRC `client/src/i18n/*.json` copied; keys added for the combobox

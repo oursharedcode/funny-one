@@ -54,7 +54,10 @@ Font License (`public/fonts/OFL.txt`). Funny Multi's sleigh bells
 [Sleigh bells.wav](https://commons.wikimedia.org/wiki/File:Sleigh_bells.wav) by The Midnite Wolf,
 dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 The reindeer and the Santa of its Christmas video (`public/reindeer/`, `public/santa/`) are this
-project's own drawings, under the repo's licence. The two "ho-ho-ho" of that video
+project's own drawings, under the repo's licence. Most pictures in the professional packs'
+backgrounds (`public/backgrounds/dev.svg`, `public/backgrounds/gis.svg`) are, or are built from,
+[Tabler Icons](https://tabler.io/icons) © Paweł Kuna, under the MIT licence, which each file
+carries; the rest of them, and their layout, are this project's own. The two "ho-ho-ho" of that video
 (`public/sounds/ho-ho-ho-santa.mp3`, `public/sounds/ho-ho-ho-reindeer.mp3`) are the developer's
 own voice, altered on purpose so that neither is his voice as he speaks.
 The repo _is_ the product: there are no

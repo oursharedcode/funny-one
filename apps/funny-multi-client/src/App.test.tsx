@@ -21,6 +21,7 @@ import type { PayConfig, RevealStartPayload, SlotIndex, StoryContent } from '@fu
 import { createSocketMock, setUrl } from './testutils/socketMock';
 import { screenSlide } from './styles/motion';
 import { renderStory } from './storyLanguage';
+import { __resetProPackForTest } from './proPack';
 import i18n from './i18n';
 
 const socketMock = createSocketMock();
@@ -509,6 +510,116 @@ describe("the room's snow, and the bell readied at a tap", () => {
     expect(coolRevealBell).toHaveBeenCalledTimes(1);
     playRound(SLOT_COUNT - 1, SLICE);
     expect(warmRevealBell).toHaveBeenCalledTimes(1);
+  });
+});
+
+// B-33b (owner's picks 2026-12-09): a professional pack's own background.
+describe("a professional pack's background", () => {
+  const GIS_ON = { id: 'gis', on: true, paid: false };
+  const DEV_ON = { id: 'dev', on: true, paid: false };
+  const DEV_OFF = { id: 'dev', on: false, paid: false };
+  const HOST = { id: 's1', nickname: 'hostie', isBot: false };
+
+  // The pack link is read once per page load (proPack.ts); each test is one.
+  beforeEach(() => {
+    __resetProPackForTest();
+  });
+  afterEach(() => {
+    __resetProPackForTest();
+  });
+
+  /** The background the page shows: a pack's id, or `doodle` for the squiggles. */
+  function background(): string | undefined {
+    const layers = document.querySelectorAll<HTMLElement>('[data-background]');
+    expect(layers).toHaveLength(1);
+    return layers[0]!.dataset.background;
+  }
+
+  function switchPack(pack: typeof DEV_ON | null): void {
+    socketMock.fire('lobby:update', { players: [HOST], hostId: 's1', pack });
+  }
+
+  /** The pack link's Home, then the room made in it, as the server acks it. */
+  function createPackRoom(link: string, pack: typeof DEV_ON) {
+    setUrl(link);
+    const view = render(<App />);
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'hostie' } });
+    fireEvent.click(screen.getByText('Create room'));
+    socketMock.ackFor('room:create')({ roomCode: 'WXYZ', socketId: 's1', pack });
+    return view;
+  }
+
+  it("shows on the pack link's Home, and on behind every screen of its room", async () => {
+    setUrl('?pack=gis');
+    const home = render(<App />);
+    expect(background()).toBe('gis');
+    home.unmount();
+    __resetProPackForTest();
+
+    const { container } = createPackRoom('?pack=gis', GIS_ON);
+    await settle();
+    expect(phases(container)).toEqual(['lobby']);
+    expect(background()).toBe('gis');
+    const reach: [string, () => void][] = [
+      [
+        'writing',
+        () =>
+          socketMock.fire('round:start', {
+            roundNumber: 0,
+            question: 'Who?',
+            deadline: Date.now(),
+          }),
+      ],
+      ['waiting', () => socketMock.fire('round:waiting', { submitted: 2, total: 3 })],
+      ['reveal', () => socketMock.fire('reveal:start', REVEAL)],
+      ['end', () => fireEvent.click(screen.getByText('Continue'))],
+    ];
+    for (const [phase, go] of reach) {
+      go();
+      await settle();
+      expect(phases(container)).toEqual([phase]);
+      expect(background()).toBe('gis');
+    }
+  });
+
+  it("goes and comes back on every phone with the host's switch", async () => {
+    createPackRoom('?pack=dev', DEV_ON);
+    await settle();
+    expect(background()).toBe('dev');
+    switchPack(DEV_OFF);
+    expect(background()).toBe('doodle');
+    switchPack(DEV_ON);
+    expect(background()).toBe('dev');
+  });
+
+  it("reaches a joiner's phone with the room's pack", async () => {
+    setUrl('?room=WXYZ');
+    render(<App />);
+    expect(background()).toBe('doodle');
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'joiner' } });
+    fireEvent.click(screen.getByText('Join room'));
+    socketMock.ackFor('room:join')({
+      socketId: 's2',
+      hostId: 's1',
+      language: 'en',
+      multiLanguage: false,
+      players: [HOST],
+    });
+    await settle();
+    switchPack(DEV_ON);
+    expect(background()).toBe('dev');
+  });
+
+  it('keeps the squiggles on a plain Home, and in a room of no pack or of the Christmas one', async () => {
+    const home = render(<App />);
+    expect(background()).toBe('doodle');
+    home.unmount();
+
+    renderInLobby();
+    await settle();
+    expect(background()).toBe('doodle');
+    switchPack({ id: 'chr26', on: true, paid: false });
+    expect(background()).toBe('doodle');
   });
 });
 

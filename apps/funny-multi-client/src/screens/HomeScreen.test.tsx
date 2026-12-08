@@ -908,6 +908,33 @@ describe('a professional pack’s link (B-33)', () => {
     expect(screen.getByText('Funny Spatial Stories')).toBeTruthy();
   });
 
+  // B-33b: App shows the pack's own background while Home says so.
+  it('tells App the pack for its background, and no pack in another language', async () => {
+    setUrl('?pack=gis');
+    const onProPack = vi.fn();
+    render(<HomeScreen onJoined={vi.fn()} onProPack={onProPack} />);
+    expect(onProPack).toHaveBeenLastCalledWith('gis');
+    await chooseContentLanguage('de');
+    expect(onProPack).toHaveBeenLastCalledWith(null);
+    await chooseContentLanguage('en');
+    expect(onProPack).toHaveBeenLastCalledWith('gis');
+  });
+
+  it('tells App no pack on a join link or a plain Home', () => {
+    setUrl('?room=ABCD&pack=dev');
+    const onProPack = vi.fn();
+    const join = render(<HomeScreen onJoined={vi.fn()} onProPack={onProPack} />);
+    expect(onProPack).toHaveBeenCalledWith(null);
+    expect(onProPack).not.toHaveBeenCalledWith('dev');
+    join.unmount();
+    __resetProPackForTest();
+    setUrl('');
+    onProPack.mockClear();
+    render(<HomeScreen onJoined={vi.fn()} onProPack={onProPack} />);
+    expect(onProPack).toHaveBeenCalledWith(null);
+    expect(onProPack).toHaveBeenCalledTimes(1);
+  });
+
   it('ignores a link that names no professional pack, and a join link', () => {
     setUrl('?pack=chr26');
     const first = render(<HomeScreen onJoined={vi.fn()} />);

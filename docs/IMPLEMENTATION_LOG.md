@@ -9216,7 +9216,8 @@ socket is mocked). CI after the push.
 
 **Owed:** nothing for this step.
 
-**RESUME HERE (2026-12-07, after Step 137; not yet pushed).** Steps 122–135 are live (the game at
+~~RESUME HERE (2026-12-07, after Step 137; not yet pushed).~~ — carried into the note below. Its
+text, kept for the record: Steps 122–135 are live (the game at
 image `funny-multi:1739813`); Step 136 pushed. **B-33, the two free professional packs
 (`?pack=dev`, `?pack=gis`), is the build**, live before the 24 December freeze. Its packs are
 frozen; its code (B-33 step 3) is built and every gate passes; it sits uncommitted with its
@@ -9226,3 +9227,129 @@ has added Workers R2 Storage Edit to the Workers AI token (being done 2026-12-07
 deploy and the owner's game of each pack. No deploys 24–26 December, 31 December–1 January or
 6–7 January (#16). **Owed, the owner's:** itch.io support's reply; the real US$2 sponsorship (D4
 of Step 125); the live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.
+
+## Step 138 (task B-33) — the two professional packs' code (2026-12-07)
+
+**Owner decisions, 2026-12-07:** B-32 cancelled before any build step; B-33 as its block in
+tasks.md says — two free packs, «Dev Neuroslop Stories» (`dev`) and «Funny Spatial Stories»
+(`gis`), reached by link only, played in English, one pack a room, counted on the public route.
+Their 35 texts each were edited by the owner and frozen after the 1-cent test (B-33 steps 1–2).
+
+**Shipped:**
+
+- **Shared:** the two packs (`packages/shared/src/packs/{dev,gis}/options.ts` and `text/en.ts`);
+  `SeasonalPackId` (chr26) and `ProPackId` (dev, gis), each config its own kind; a story kind
+  `pro` (the whole pack, ending drawn, never golden); `proPackRoom`, `proGameContents`,
+  `isSeasonalContent`. Codes, prices, receipts and the pay API are typed to seasonal packs only.
+- **Server:** `room:create` takes `pack` (`rooms.ts` `proRoomPack`; ignored outside English and
+  under `PACK_ROOMS=off`); a pro room takes no paid code and previews as an ordinary room;
+  `pro_view` and `pro_game` counted by pack; `game.pro.test.ts`.
+- **Client:** `proPack.ts` reads `?pack=` once a page load; Home starts in English, names the
+  pack under the subtitle, sends it instead of a code, and drops it (and its name) in another
+  language; the lobby shows the pack's name as the host's switch; no snow, bell, Christmas
+  count, Christmas invite or edition footer in a pro room.
+- **Landing site:** `/dev/` and `/gis/` forward to `?pack=` (a plain link, no scripts;
+  `deploy/ship-funny-family.sh` checks both); /stats/ gains a "professional packs" table.
+- No new catalogue strings: the packs' names are English everywhere.
+
+The dev pack's `options.ts` carries the six fragments re-worded during the batch (Step 139).
+
+**Gates** (2026-12-08, the whole tree, Step 139's re-wording in it): typecheck 0, lint 0,
+format:check clean; `npm test` outside the sandbox — site 555, client 765, server 523, funny-one
+178, shared 485, cloudflare 88. In the full run one server test timed out connecting its real
+socket (`game.picture.socket.test.ts`); the server workspace alone then passed 523/523. `npm
+audit`: 17 (14 moderate, 3 high), all under the ids accepted in Step 137 — `ws`
+GHSA-37g9-w4hg-h9qr, glob GHSA-3g3m-2fjr-6pw4 and GHSA-c6wh-w8c3-cv3g, minimatch
+GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4, i18next GHSA-6jcc-5g8w-32mx. CI after the push.
+
+**Known, left:** a pro story whose ending picture fails shows the holly ending card.
+
+**Owed:** nothing for this step.
+
+## Step 139 (task B-33) — the batch: 2 × 650 pictures in the real bucket (2026-12-07 – 2026-12-08)
+
+**Owner decisions:**
+
+- **2026-12-07:** start step 4. The free Workers AI allowance (10,000 neurons a day) stopped the
+  batch after 129 pictures; option A — Workers Paid bought again.
+- **2026-12-08, "A":** Flux put an Apple logo on most laptops (a real product) and read "a big
+  red cross" as the Red Cross emblem. Four dev fragments re-worded — the junior's laptop and
+  the holiday laptop sticker-covered, the kitchen table with no laptop ("sticky notes, cables
+  and mugs"), "a big red X" — then 10 test pictures and the 238 affected redrawn. Each flagged
+  picture redrawn up to three times, then the bottom strip cut off any still signed; one
+  summary sheet for the owner at the end.
+- **2026-12-08, a second "A":** the senior's "giant mug" drew beer (flannel and beard read as a
+  pub) → "a giant coffee mug"; "a giant chatbot face on a screen" leaked robots into the
+  companions → "a giant smiley face on a wall screen". 10 test pictures, then the 225 affected
+  redrawn under the same rules.
+- **2026-12-08:** the owner spotted a doubled face (dev S027) and asked for every picture with a
+  similar defect — the sweep below. Then **"approved"**.
+
+**Owner ops, in order:** R2 Storage Edit added to the `funnyone-ai` token (2026-12-07); Workers
+Paid bought (2026-12-07); after the batch, R2 Edit removed (2026-12-08; checked from the PC
+without printing the token: R2 answers 403 "Authentication error", Workers AI 200, the token
+active until 18 February 2027) and Workers Paid cancelled (2026-12-08; it runs out on
+3 January 2027).
+
+**Shipped:** no code of its own — `cloudflare/packbatch.mjs` (Step 116) drew both packs as it
+is, `--pack dev|gis`, on 5189 (inspector 5182). Local copies, manifests and review sheets in the
+gitignored `.picture-review/packs/{dev,gis}/`. The six re-worded dev fragments are in Step 138's
+`options.ts`, its header recording why; the gis pack was not re-opened.
+
+**The batch:**
+
+- **dev:** 650 stored. About 1,520 draws: the first 650, then 238 and 225 redrawn for the two
+  re-wordings; the current wording took 996 draws (451 stored at the first, 102 the second, 63
+  the third, 28 the fourth, 6 later). **19 cut** for a signature: S043 S071 S116 S121 S124 S154
+  S159 S169 S202 S229 S231 S239 S242 S249 S334 S356 S481 S624 A21. **S172** keeps its 10th
+  draw of 11.
+- **gis:** 650 stored from 1,010 draws (422 at the first, 148 the second, 43 the third, 28 the
+  fourth, 9 later). **11 cut:** S031 S086 S223 S234 S284 S331 S584 S585 S596 S620 S621.
+- About 2,530 draws, ≈ **US$5.30** of Workers AI at packbatch's ≈ US$0.0021 a draw, on top of
+  the month of Workers Paid (US$5).
+
+**The anatomy sweep (2026-12-08).** The earlier review rounds, looking mainly for signatures,
+logos, merged pairs and people in the endings, had missed body faults. Four reviewer subagents
+went through all 1,300 pictures for them, the agent checking every call; each fault was
+redrawn until clean, under the same three-redraw rule.
+
+- **dev:** a doubled face or head S027, S366, S118 (a face merged into a device), S221 (two
+  caps); a bare foot with no leg, the barefoot coder at the kitchen table, S067, S318, S319,
+  S566 (its 7th draw), S567; a third or floating hand S298, S408, S528, S587; one arm shared
+  S245; characters drawn onto the whiteboard S150, S285; a head inside the smiley S101; S135,
+  S300, S481.
+- **gis:** a doubled face S036, S435; the held egg fused into a face or a back S514, S584,
+  S585, S586, S600; characters drawn onto the map S074, S084, S112, S184, S224; floating or
+  legless S053 (its 7th draw, the technician leaping off the cliff), S193, S298, S393, S520,
+  S593; a third hand S299, S377, S391, S437, S604; kangaroo tails on people S001, S089, S352,
+  S603; S063, S246.
+- **Left as minor, told to the owner:** dev S048, S073, S196, S381, S474, S478 (a stray shoe, a
+  floating bucket, an odd hood, a loose paper) and the coder standing on the kitchen table
+  (S068, S069, S193–S195); gis S020 and S030 (a beret over a cap's brim), S094, S212, S310,
+  S452, S455, S564, S588.
+
+The owner approved the summary sheets (`fixed-anatomy-{dev,gis}.jpg`) and the overview of each
+pack's 650.
+
+**Verified:** `status` — 650/650 in the bucket for each pack, none missing. After the approval,
+nine fetched from the public Worker (`/i/<key>.png`) — dev S001, S027, S481, S566, A01; gis
+S053, S089, S584, A25: 200 `image/webp`, each byte-identical to the local copy.
+
+**Known artefacts, for the next pack's prompts:** Flux Schnell puts an Apple logo on a laptop,
+stickers or not; a "giant mug" beside flannel and a beard is beer; a chatbot face turns other
+characters into robots; outdoor Australian scenes grow kangaroo tails on people; a held egg
+fuses into a face; "on a map" or a whiteboard pulls the characters into the drawing; a barefoot
+character at a table grows a loose foot or stands on the table; doubled faces and third hands
+in about one picture in thirty; signatures in about one draw in four.
+
+**Gates:** Step 138's — one commit for both.
+
+**Owed:** nothing for this step.
+
+**RESUME HERE (2026-12-08, after Steps 138–139; not yet pushed).** Steps 122–135 are live (the
+game at image `funny-multi:1739813`); Step 136 pushed; Steps 137–139 committed, not pushed. B-33's
+code and its 2 × 650 pictures are done. **Next:** one push of Steps 137–139 on the owner's word,
+then CI; B-33 step 5 — the deploy, outside the freeze, and the owner's game of each pack on the
+phone, before 24 December. No deploys 24–26 December, 31 December–1 January or 6–7 January
+(#16). **Owed, the owner's:** itch.io support's reply; the real US$2 sponsorship (D4 of Step
+125); the live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.

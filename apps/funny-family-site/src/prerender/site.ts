@@ -8,7 +8,9 @@
 
 import type { Language } from '@funny/shared';
 import {
+  PRO_FORWARDS,
   renderNotFound,
+  renderProForward,
   renderSitemap,
   renderStatsPage,
   renderXmasForward,
@@ -72,7 +74,7 @@ export function entryAssets(bundle: Record<string, BundleItem>, name: string): E
   return { scripts: [`/${entry.fileName}`], styles, preloads };
 }
 
-/** The 404 page and /x26/ have the landing page's look and none of its scripts. */
+/** The 404 page, /x26/, /dev/ and /gis/ have the landing page's look and none of its scripts. */
 function stylesOnly(assets: EntryAssets): EntryAssets {
   return { scripts: [], styles: assets.styles, preloads: [] };
 }
@@ -88,6 +90,9 @@ export function renderSite(assets: SiteAssets): Map<string, string> {
   files.set('stats/index.html', renderStatsPage(assets.stats));
   files.set('404.html', renderNotFound(stylesOnly(assets.main)));
   files.set('x26/index.html', renderXmasForward(stylesOnly(assets.main)));
+  for (const [id, name] of PRO_FORWARDS) {
+    files.set(`${id}/index.html`, renderProForward(id, name, stylesOnly(assets.main)));
+  }
   files.set('sitemap.xml', renderSitemap());
   return files;
 }
@@ -109,13 +114,16 @@ export function pageForPath(
   const match = /^\/([a-z0-9-]+)(?:(\/)(?:index\.html)?)?$/.exec(pathname);
   if (!match) return null;
   const [, segment = '', slash] = match;
+  const pro = PRO_FORWARDS.find(([id]) => id === segment);
   const isPage =
     segment === 'stats' ||
     segment === 'x26' ||
+    pro !== undefined ||
     (LANGUAGE_CODES as readonly string[]).includes(segment);
   if (!isPage || segment === 'en') return null;
   if (!slash) return { redirect: `/${segment}/` };
   if (segment === 'stats') return { html: renderStatsPage(assets.stats) };
   if (segment === 'x26') return { html: renderXmasForward(stylesOnly(assets.main)) };
+  if (pro) return { html: renderProForward(pro[0], pro[1], stylesOnly(assets.main)) };
   return { html: renderPage(segment as Language, assets.main) };
 }

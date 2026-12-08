@@ -57,17 +57,27 @@ export { POOL_TEXTS } from './pools/text/index.js';
 // played from, the first the Christmas 2026 edition (DD-16).
 // Step 117 brings them into rooms: which room is offered one and until when
 // (FM-PACK-5/6), its golden stories, and the display texts with the English
-// fallback (owner decision 4A).
+// fallback (owner decision 4A). B-33 adds the professional packs, free and
+// brought into a room by a link only.
 export {
   AFTERMATH_SLOTS,
   GOLDEN_STORIES,
   PACK_IDS,
   PACK_OPTIONS_PER_SLOT,
   PAY_RAILS,
+  PRO_PACK_IDS,
+  SEASONAL_PACK_IDS,
+  isProPackId,
+  isSeasonalPackId,
 } from './packs/schema.js';
 export type {
   PackConfig,
+  PackConfigOf,
   PackId,
+  ProPackConfig,
+  ProPackId,
+  SeasonalPackConfig,
+  SeasonalPackId,
   PackOption,
   PackPools,
   PayRail,
@@ -85,11 +95,14 @@ export {
   isGolden,
   isPackFree,
   isPackPaid,
+  isSeasonalContent,
   optionTexts,
   optionsFor,
   packForRoom,
   packHasLanguage,
   paidGameContents,
+  proGameContents,
+  proPackRoom,
 } from './packs/index.js';
 export type { PackTexts } from './packs/index.js';
 export { PACK_INVITES, inviteText } from './packs/invite.js';

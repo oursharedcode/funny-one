@@ -55,6 +55,14 @@
 // Step 132 (B-29, D4 A): a page App.tsx sends back here because its seat was
 // given up shows a line under the subtitle saying the player was away too
 // long, until the next room is made or joined.
+//
+// B-33 (owner decisions 2026-12-07): a professional pack's link (`?pack=dev`,
+// proPack.ts) starts the create screen in English and names the pack under the
+// subtitle; Create sends it, and the room plays the whole pack. Another
+// language turns it off — the name goes, the room is an ordinary one (with
+// its Christmas offer, if any) — and English brings it back. While it is on,
+// no Christmas dressing shows and no paid code goes with the room: one pack a
+// room.
 
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -72,19 +80,22 @@ import { hasAnyRail } from '../support';
 import { CONTENT_LANGUAGES, isAuthoredLanguage } from '../storyLanguage';
 import { forgetPackCode, giftArrival, linkCodeRefused, readPackCode } from '../packCode';
 import { lastPaidDay } from '../packDay';
+import { proPackLink } from '../proPack';
 import {
   LANGUAGES,
   NICKNAME_MAX,
   NICKNAME_MIN,
+  PACKS,
   isLanguage,
   isPackPaid,
   packForRoom,
+  proPackRoom,
 } from '@funny/shared';
 import type { LobbyState } from '../App';
 import type {
   AuthoredLanguage,
   Language,
-  PackId,
+  SeasonalPackId,
   StatsPayload,
   SupportConfig,
 } from '@funny/shared';
@@ -103,7 +114,7 @@ interface Props {
   /** Step 133: whether the Christmas dressing shows, for App's snow. */
   onChristmas?: (on: boolean) => void;
   /** Step 134: the pack on sale and the way to give it; null where nothing is sold. */
-  gift?: { pack: PackId; open: () => void } | null;
+  gift?: { pack: SeasonalPackId; open: () => void } | null;
 }
 
 const NO_SNOW_TOLD = (): void => {};
@@ -127,6 +138,8 @@ export default function HomeScreen({
   const urlMulti = params.get('multi') === '1';
 
   const [mode, setMode] = useState<'create' | 'join'>(urlRoom ? 'join' : 'create');
+  // B-33: the professional pack this page's link names; a join link has none.
+  const proLink = urlRoom ? null : proPackLink();
   const [nickname, setNickname] = useState('');
   // Typed `AuthoredLanguage`, not `Language`: this value becomes the room's
   // content language, so the narrower type makes the server's constraint a
@@ -134,11 +147,13 @@ export default function HomeScreen({
   // the interface's (the device's since Step 88), so the flag shown pressed is
   // the language on screen.
   const [language, setLanguage] = useState<AuthoredLanguage>(
-    isAuthoredLanguage(urlLang)
-      ? urlLang
-      : isAuthoredLanguage(i18n.language)
-        ? i18n.language
-        : 'en',
+    proLink
+      ? 'en'
+      : isAuthoredLanguage(urlLang)
+        ? urlLang
+        : isAuthoredLanguage(i18n.language)
+          ? i18n.language
+          : 'en',
   );
   const [multiLanguage, setMultiLanguage] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -151,8 +166,11 @@ export default function HomeScreen({
   // Step 122: the paid code, and the same code while it still works.
   const [packCode, setPackCode] = useState(readPackCode);
   const liveCode = packCode && isPackPaid(packCode.pack, Date.now()) ? packCode : null;
+  // B-33: the professional pack a room created now would play.
+  const proPack = mode === 'create' ? proPackRoom(proLink, language) : null;
   // B-29: the Christmas dressing, while a new room here gets the free pack.
-  const christmas = mode === 'create' && packForRoom(language, Date.now()) !== null;
+  const christmas =
+    mode === 'create' && proPack === null && packForRoom(language, Date.now()) !== null;
   useEffect(() => {
     onChristmas(christmas);
   }, [christmas, onChristmas]);
@@ -161,8 +179,9 @@ export default function HomeScreen({
   // render the join screen in that language immediately rather than waiting for
   // the join ack to arrive.
   useEffect(() => {
-    if (isLanguage(urlLang)) void i18n.changeLanguage(urlLang);
-  }, [urlLang, i18n]);
+    if (proLink) void i18n.changeLanguage('en');
+    else if (isLanguage(urlLang)) void i18n.changeLanguage(urlLang);
+  }, [proLink, urlLang, i18n]);
 
   // Create mode is the host's screen (spec §8) — fetch server stats once so
   // the host sees the open-room counter and the day's image usage (§13, §15),
@@ -227,7 +246,7 @@ export default function HomeScreen({
         nickname: nickname.trim(),
         language,
         multiLanguage,
-        ...(liveCode ? { code: liveCode.code } : {}),
+        ...(proPack ? { pack: proPack } : liveCode ? { code: liveCode.code } : {}),
       },
       (ack) => {
         setBusy(false);
@@ -323,6 +342,14 @@ export default function HomeScreen({
       <Wordmark />
       <p className="text-center text-gray-700">{t('home.subtitle')}</p>
       {christmas && <ChristmasPeek />}
+      {proPack && (
+        <p
+          className="w-full break-words rounded border-2 border-pink-300 bg-white p-3 text-center font-display text-xl font-semibold text-pink-600"
+          data-pro-pack={proPack}
+        >
+          {PACKS[proPack].name}
+        </p>
+      )}
       {/* Step 134: a gift link brought this visit; the pack card follows below. */}
       {liveCode && giftArrival() && (
         <p
@@ -395,8 +422,9 @@ export default function HomeScreen({
             </span>
           </label>
 
-          {/* Step 122: the paid code this phone keeps; Remove forgets it. */}
-          {packCode ? (
+          {/* Step 122: the paid code this phone keeps; Remove forgets it. Not
+              while a professional pack is on (B-33): it would not go. */}
+          {proPack ? null : packCode ? (
             <div className="flex w-full items-start gap-3 rounded border border-amber-300 bg-white p-3">
               <div className="min-w-0 flex-1 break-words">
                 {liveCode ? (

@@ -32,11 +32,11 @@ import { createHmac, randomInt, timingSafeEqual } from 'node:crypto';
 import {
   CODE_ALPHABET,
   CODE_BODY_LENGTH,
-  PACK_IDS,
+  SEASONAL_PACK_IDS,
   formatCode,
   isPackPaid,
   parseCode,
-  type PackId,
+  type SeasonalPackId,
 } from '@funny/shared';
 import type { ErrorCode } from './types.js';
 import type { BlockReason, IssueRecord, ReceiptLog } from './receipts.js';
@@ -58,7 +58,7 @@ export type CodeError = Extract<
 >;
 
 export type CodeVerdict =
-  { ok: true; code: string; pack: PackId } | { ok: false; error: CodeError };
+  { ok: true; code: string; pack: SeasonalPackId } | { ok: false; error: CodeError };
 
 /** What an issue records beside the code itself (receipts.ts). */
 export type IssueDetails = Omit<IssueRecord, 'type' | 'at' | 'code' | 'state'> & {
@@ -72,7 +72,7 @@ export interface PackCodes {
   /** The verdict on a code as typed, pasted or linked. */
   check(raw: unknown): CodeVerdict;
   /** A new good code of `pack` whose id the log does not hold yet. Logs nothing. */
-  mint(pack: PackId): string;
+  mint(pack: SeasonalPackId): string;
   /** Mints a code and logs its issue; returns the code. */
   issue(details: IssueDetails): string;
   /** The buyer's "I've paid" on a pending PayID code. False for any other code, or a second claim. */
@@ -124,7 +124,7 @@ export function createPackCodes(options: PackCodesOptions): PackCodes {
       ? options.secret
       : null;
 
-  function tagOf(pack: PackId, id: number): Buffer {
+  function tagOf(pack: SeasonalPackId, id: number): Buffer {
     return createHmac('sha256', secret ?? '')
       .update(`${pack}:${id}`)
       .digest()
@@ -132,7 +132,7 @@ export function createPackCodes(options: PackCodesOptions): PackCodes {
   }
 
   /** The code's canonical form and pack when its tag is right, else null. */
-  function verify(raw: unknown): { code: string; pack: PackId; id: number } | null {
+  function verify(raw: unknown): { code: string; pack: SeasonalPackId; id: number } | null {
     if (!secret) return null;
     const parsed = parseCode(raw);
     if (!parsed) return null;
@@ -147,7 +147,9 @@ export function createPackCodes(options: PackCodesOptions): PackCodes {
   // Each code's standing and each pack's used ids, replayed from the log once
   // and kept up to date by the writes below.
   const standings = new Map<string, Standing>();
-  const usedIds = new Map<PackId, Set<number>>(PACK_IDS.map((id) => [id, new Set<number>()]));
+  const usedIds = new Map<SeasonalPackId, Set<number>>(
+    SEASONAL_PACK_IDS.map((id) => [id, new Set<number>()]),
+  );
   function standingOf(code: string): Standing {
     let standing = standings.get(code);
     if (!standing) {
@@ -201,7 +203,7 @@ export function createPackCodes(options: PackCodesOptions): PackCodes {
     return { ok: true, code: good.code, pack: good.pack };
   }
 
-  function mint(pack: PackId): string {
+  function mint(pack: SeasonalPackId): string {
     if (!secret) throw new Error('PACK_CODE_SECRET is not set');
     const used = usedIds.get(pack)!;
     if (used.size >= ID_RANGE) throw new Error(`every ${pack} code id is used`);

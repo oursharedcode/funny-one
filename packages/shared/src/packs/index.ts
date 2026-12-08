@@ -4,7 +4,8 @@
 // texts, the one function that says which options a story offers, and the
 // rules that bring a pack into a room (Step 117): which room is offered one,
 // until when, and which of its stories are golden — or, in a game a code has
-// paid for, that every story is the pack's (Step 122).
+// paid for, that every story is the pack's (Step 122). B-33 added the
+// professional packs, which only a link brings into a room (`proPackRoom`).
 
 import { POOLS } from '../pools/options.js';
 import { PROSE_SLOTS } from '../pools/schema.js';
@@ -12,8 +13,12 @@ import type { AnswerOption, AuthoredLanguage, PoolTextMap, SlotIndex } from '../
 import { POOL_TEXTS } from '../pools/text/index.js';
 import { CHR26_POOLS } from './chr26/options.js';
 import { CHR26_TEXTS } from './chr26/text/index.js';
-import { GOLDEN_STORIES, PACK_IDS } from './schema.js';
-import type { PackConfig, PackId, StoryContent } from './schema.js';
+import { DEV_POOLS } from './dev/options.js';
+import { en as DEV_EN } from './dev/text/en.js';
+import { GIS_POOLS } from './gis/options.js';
+import { en as GIS_EN } from './gis/text/en.js';
+import { GOLDEN_STORIES, PACK_IDS, SEASONAL_PACK_IDS, isProPackId } from './schema.js';
+import type { PackConfigOf, PackId, ProPackId, SeasonalPackId, StoryContent } from './schema.js';
 
 /**
  * The Christmas 2026 edition's 20 languages, in B-29's order: every authored
@@ -44,9 +49,10 @@ export const CHR26_LANGUAGES: readonly AuthoredLanguage[] = [
   'ru',
 ];
 
-export const PACKS: Readonly<Record<PackId, PackConfig>> = {
+export const PACKS: { readonly [P in PackId]: PackConfigOf<P> } = {
   chr26: {
     id: 'chr26',
+    kind: 'seasonal',
     languages: CHR26_LANGUAGES,
     // A free room's ordinary story keeps every picture slot on the base pools,
     // so its picture is one the library already holds (B-29, 2026-11-05).
@@ -57,6 +63,22 @@ export const PACKS: Readonly<Record<PackId, PackConfig>> = {
     freeUntil: '2027-07-01',
     paidUntil: '2027-08-01',
     prices: { payid: 'A$2.60', sponsors: 'US$2' },
+  },
+  // B-33 (owner decisions 2026-12-07): free, English, link only. The names are
+  // the owner's and stay English in every interface language.
+  dev: {
+    id: 'dev',
+    kind: 'pro',
+    name: 'Dev Neuroslop Stories',
+    languages: ['en'],
+    pools: DEV_POOLS,
+  },
+  gis: {
+    id: 'gis',
+    kind: 'pro',
+    name: 'Funny Spatial Stories',
+    languages: ['en'],
+    pools: GIS_POOLS,
   },
 };
 
@@ -80,6 +102,8 @@ export type PackTexts = Readonly<
 /** Each pack's display texts, in the languages drafted so far. */
 export const PACK_TEXTS: Readonly<Record<PackId, PackTexts>> = {
   chr26: CHR26_TEXTS,
+  dev: { en: DEV_EN },
+  gis: { en: GIS_EN },
 };
 
 /**
@@ -89,9 +113,10 @@ export const PACK_TEXTS: Readonly<Record<PackId, PackTexts>> = {
  */
 export function optionsFor(slot: SlotIndex, content: StoryContent): readonly AnswerOption[] {
   if (content.kind === 'base') return POOLS[slot];
-  const pack = PACKS[content.pack];
-  if (content.kind === 'slice' && !pack.sliceSlots.includes(slot)) return POOLS[slot];
-  return pack.pools[slot];
+  if (content.kind === 'slice' && !PACKS[content.pack].sliceSlots.includes(slot)) {
+    return POOLS[slot];
+  }
+  return PACKS[content.pack].pools[slot];
 }
 
 /** A base story's content, the one every room without a pack plays. */
@@ -106,14 +131,38 @@ export function isGolden(content: StoryContent): boolean {
   return content.kind === 'full';
 }
 
-/** A story whose ending is drawn as an aftermath: a golden one or a paid one. */
+/**
+ * A seasonal pack's story — the slice, a golden one or a paid one — as against
+ * a base story or a professional pack's (B-33): what names the edition on a
+ * game's video and counts as a Christmas game.
+ */
+export function isSeasonalContent(content: StoryContent): boolean {
+  return content.kind === 'slice' || content.kind === 'full' || content.kind === 'paid';
+}
+
+/** A story whose ending is drawn as an aftermath: a golden, a paid or a professional one. */
 export function drawsEnding(content: StoryContent): boolean {
-  return content.kind === 'full' || content.kind === 'paid';
+  return content.kind === 'full' || content.kind === 'paid' || content.kind === 'pro';
 }
 
 /** Every story of a game a code has paid for (Step 122): the whole pack. */
-export function paidGameContents(pack: PackId, storyCount: number): StoryContent[] {
+export function paidGameContents(pack: SeasonalPackId, storyCount: number): StoryContent[] {
   return Array.from({ length: storyCount }, (): StoryContent => ({ kind: 'paid', pack }));
+}
+
+/** Every story of a game in a professional pack's room (B-33): the whole pack. */
+export function proGameContents(pack: ProPackId, storyCount: number): StoryContent[] {
+  return Array.from({ length: storyCount }, (): StoryContent => ({ kind: 'pro', pack }));
+}
+
+/**
+ * The professional pack a room made from `?pack=<id>` plays, or null (B-33,
+ * owner decisions 2026-12-07): the link's pack when it names one and the room
+ * is in a language the pack has, English today. A host who picked another
+ * language plays the ordinary game; a seasonal pack's name is no link.
+ */
+export function proPackRoom(link: unknown, language: AuthoredLanguage): ProPackId | null {
+  return isProPackId(link) && packHasLanguage(link, language) ? link : null;
 }
 
 // ---------------------------------------------------------------------------
@@ -136,12 +185,12 @@ export function cutoffOf(lastDay: string): number {
 }
 
 /** True while a pack's free part is on: the slice and the golden stories. */
-export function isPackFree(id: PackId, now: number): boolean {
+export function isPackFree(id: SeasonalPackId, now: number): boolean {
   return now < cutoffOf(PACKS[id].freeUntil);
 }
 
 /** True while a pack's paid codes work (FM-PACK-6): a month past the free part for chr26. */
-export function isPackPaid(id: PackId, now: number): boolean {
+export function isPackPaid(id: SeasonalPackId, now: number): boolean {
   return now < cutoffOf(PACKS[id].paidUntil);
 }
 
@@ -167,8 +216,8 @@ export function packHasLanguage(id: PackId, language: AuthoredLanguage): boolean
  * Since Step 118 chr26 has all 20 of its languages, so the check guards the
  * next pack.
  */
-export function packForRoom(language: AuthoredLanguage, now: number): PackId | null {
-  for (const id of PACK_IDS) {
+export function packForRoom(language: AuthoredLanguage, now: number): SeasonalPackId | null {
+  for (const id of SEASONAL_PACK_IDS) {
     if (!packHasLanguage(id, language)) continue;
     if (!isPackFree(id, now)) continue;
     return id;
@@ -185,7 +234,7 @@ export function packForRoom(language: AuthoredLanguage, now: number): PackId | n
  * returns — a stubbed one included.
  */
 export function freeGameContents(
-  pack: PackId,
+  pack: SeasonalPackId,
   storyCount: number,
   random: () => number = Math.random,
 ): StoryContent[] {

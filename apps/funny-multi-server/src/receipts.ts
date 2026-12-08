@@ -30,7 +30,7 @@
 
 import { appendFileSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import type { PackId } from '@funny/shared';
+import type { SeasonalPackId } from '@funny/shared';
 
 /** How a code was paid: PayID in Australia, Sponsors abroad, or the owner's gift. */
 export type ReceiptRail = 'payid' | 'sponsors' | 'owner';
@@ -42,7 +42,7 @@ export interface IssueRecord {
   type: 'issue';
   at: string;
   code: string;
-  pack: PackId;
+  pack: SeasonalPackId;
   rail: ReceiptRail;
   /**
    * For a code the owner gives by hand, the code it replaces, or the id of

@@ -35,7 +35,7 @@
 // D-6's support rails (`SupportConfig` below) before either shipped.
 
 import type { Language } from './languages.js';
-import type { PackId, PayRail, StoryContent } from './packs/schema.js';
+import type { PackId, PayRail, ProPackId, SeasonalPackId, StoryContent } from './packs/schema.js';
 import type { OptionId } from './pools/schema.js';
 
 // ============================================================================
@@ -220,6 +220,9 @@ export interface RoomCreatePayload {
   // Step 122: the paid code the website remembers or its link carries. Never
   // sent by the Android app. A refused code still creates the room, unpaid.
   code?: string;
+  // B-33: the professional pack a `?pack=` link asked for. The server plays it
+  // only in a language the pack has (English); otherwise the room is ordinary.
+  pack?: ProPackId;
 }
 
 export interface RoomCreateAck {
@@ -323,7 +326,7 @@ export interface SupportConfig {
  * route is never cached.
  */
 export interface PayConfig {
-  pack: PackId;
+  pack: SeasonalPackId;
   rail: PayRail;
 }
 
@@ -350,7 +353,7 @@ export type PayError =
 
 /** POST /pay/payid (Step 124): the buyer pressed "Pay by PayID". */
 export interface PayIdRequest {
-  pack: PackId;
+  pack: SeasonalPackId;
   /** The refund policy the buyer read: REFUND_POLICY_VERSION. */
   policy: string;
   /**
@@ -383,7 +386,7 @@ export type PayClaimAnswer = { ok: true } | { ok: false; error: PayError };
  * 2026-11-25) — how GitHub's webhook finds the code.
  */
 export interface PaySponsorsRequest {
-  pack: PackId;
+  pack: SeasonalPackId;
   /** The refund policy the buyer read: REFUND_POLICY_VERSION. */
   policy: string;
   login: string;

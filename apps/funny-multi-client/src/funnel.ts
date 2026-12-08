@@ -36,12 +36,17 @@
 //
 // Step 135 (B-29 #7, owner decision D4 A): a video of the whole game made
 // (`fm_video`), Christmas games and ordinary ones apart.
+//
+// B-33 (owner decisions 2026-12-07): a visit by a professional pack's link,
+// `?pack=dev` or `?pack=gis` (`pro_view`), and a game started in such a
+// room with the pack on (`pro_game`), each by pack, once per page load.
 
-import { isLanguage, type Language, type PayRail } from '@funny/shared';
+import { isLanguage, type Language, type PayRail, type ProPackId } from '@funny/shared';
 import i18n from './i18n';
 import { serverOrigin, withBase } from './basePath';
 import { isStoreShell } from './storeShell';
 import type { PayDoor } from './pay';
+import { __resetProPackForTest, proPackLink } from './proPack';
 
 export type GiftRail = 'payid' | 'sponsors' | 'lightning' | 'kofi' | 'bmc' | 'donate';
 
@@ -57,6 +62,7 @@ let payPageSent = false;
 let payPressSent = false;
 let giftPressSent = false;
 let gameVideoSent = false;
+let proGameSent = false;
 
 function trackingRefused(): boolean {
   const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
@@ -100,7 +106,10 @@ export function initFunnel(): void {
   // link's language is read here rather than the one i18next started in (the
   // device's, Step 88).
   const urlLanguage = url.searchParams.get('lang');
-  send({ e: 'fm_view' }, isLanguage(urlLanguage) ? urlLanguage : currentLanguage());
+  const visitLanguage = isLanguage(urlLanguage) ? urlLanguage : currentLanguage();
+  send({ e: 'fm_view' }, visitLanguage);
+  const pro = proPackLink();
+  if (pro) send({ e: 'pro_view', t: pro }, visitLanguage);
 }
 
 /** The support sheet opened — from Home's ♥ or from the end screen. */
@@ -130,6 +139,13 @@ export function trackChristmasGame(on: boolean, withBots = false): void {
   christmasGameSent = true;
   send({ e: 'xm_game', t: on ? 'on' : 'off' });
   if (withBots) send({ e: 'xm_bots' });
+}
+
+/** B-33: a game started in a professional pack's room, the pack on. */
+export function trackProGame(pack: ProPackId): void {
+  if (proGameSent) return;
+  proGameSent = true;
+  send({ e: 'pro_game', t: pack });
 }
 
 /** A golden story's cartoon on screen, in the reveal or the gallery. */
@@ -194,4 +210,6 @@ export function __resetFunnelForTest(): void {
   payPressSent = false;
   giftPressSent = false;
   gameVideoSent = false;
+  proGameSent = false;
+  __resetProPackForTest();
 }

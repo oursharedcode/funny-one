@@ -19,12 +19,39 @@
 //     and what is left there, no characters. The model draws every picture
 //     from its prompt alone, so a second picture of the same characters would
 //     never match the first; an empty place cannot fail to match.
+//
+// Two kinds of pack since B-33 (owner decisions 2026-12-07). A **seasonal**
+// pack (chr26) is dated and sold: offered to every new room in its languages,
+// a free slice and one golden story, a paid code for the rest. A
+// **professional** pack (`dev`, `gis`) is free, undated and never offered
+// by itself: only a link (`?pack=dev`) puts one in a room, an English one,
+// where every story is the whole pack with its ending drawn (`pro`). Codes,
+// prices, sales and the Christmas dressing are the seasonal packs' alone.
 
 import type { AnswerOption, AuthoredLanguage, SlotIndex } from '../pools/schema.js';
 
-export type PackId = 'chr26';
+/** The dated, sold packs: offered to rooms by language and date, opened by a code. */
+export type SeasonalPackId = 'chr26';
 
-export const PACK_IDS: readonly PackId[] = ['chr26'];
+/** The free professional packs (B-33): a link puts one in a room, nothing else does. */
+export type ProPackId = 'dev' | 'gis';
+
+export type PackId = SeasonalPackId | ProPackId;
+
+export const SEASONAL_PACK_IDS: readonly SeasonalPackId[] = ['chr26'];
+
+export const PRO_PACK_IDS: readonly ProPackId[] = ['dev', 'gis'];
+
+/** Every pack: what the prompt builder, the texts and the batch read. */
+export const PACK_IDS: readonly PackId[] = [...SEASONAL_PACK_IDS, ...PRO_PACK_IDS];
+
+export function isProPackId(value: unknown): value is ProPackId {
+  return typeof value === 'string' && (PRO_PACK_IDS as readonly string[]).includes(value);
+}
+
+export function isSeasonalPackId(value: unknown): value is SeasonalPackId {
+  return typeof value === 'string' && (SEASONAL_PACK_IDS as readonly string[]).includes(value);
+}
 
 /**
  * How a pack is paid for (B-29, owner decisions 2026-11-22): PayID inside
@@ -46,13 +73,27 @@ export interface PackOption extends AnswerOption {
 /** A pack's seven pools, indexed by slot. */
 export type PackPools = Readonly<Record<SlotIndex, readonly PackOption[]>>;
 
-export interface PackConfig {
-  readonly id: PackId;
+/** What every pack has. */
+interface PackConfigBase {
   /** The languages the pack is offered in; a room in any other plays the base pools. */
   readonly languages: readonly AuthoredLanguage[];
+  readonly pools: PackPools;
+}
+
+/** A professional pack (B-33): free, undated, English, link only. */
+export interface ProPackConfig extends PackConfigBase {
+  readonly id: ProPackId;
+  readonly kind: 'pro';
+  /** Its name as the link's Home screen shows it, in every interface language. */
+  readonly name: string;
+}
+
+/** A seasonal pack: dated and sold (B-29). */
+export interface SeasonalPackConfig extends PackConfigBase {
+  readonly id: SeasonalPackId;
+  readonly kind: 'seasonal';
   /** The slots a free room's ordinary story takes from the pack. */
   readonly sliceSlots: readonly SlotIndex[];
-  readonly pools: PackPools;
   /**
    * The last day of the pack's free part, `YYYY-MM-DD` (FM-PACK-6): the slice
    * and the golden stories. Honoured through the whole of that day anywhere on
@@ -72,6 +113,13 @@ export interface PackConfig {
   readonly prices: Readonly<Record<PayRail, string>>;
 }
 
+/** Each pack id's own config: a seasonal one's or a professional one's. */
+export type PackConfigOf<P extends PackId> = P extends SeasonalPackId
+  ? SeasonalPackConfig
+  : ProPackConfig;
+
+export type PackConfig = SeasonalPackConfig | ProPackConfig;
+
 /**
  * Where one story's options come from (DD-16, FM-PACK-4):
  *
@@ -85,13 +133,17 @@ export interface PackConfig {
  *   paid  — the same options and the same drawn ending, in every story of a
  *           game a code has paid for (Step 122). Not golden: a golden story is
  *           the free game's sample, and its downloads carry the edition's
- *           address; a paid story's carry the buyer's thank-you line.
+ *           address; a paid story's carry the buyer's thank-you line;
+ *   pro   — the same again, in every story of a room a professional pack's
+ *           link made (B-33): free, nothing to unlock, nothing to thank for.
  *
  * So a client reads "golden" off the content alone (`isGolden`), and "drawn
  * ending" off `drawsEnding`.
  */
 export type StoryContent =
-  { readonly kind: 'base' } | { readonly kind: 'slice' | 'full' | 'paid'; readonly pack: PackId };
+  | { readonly kind: 'base' }
+  | { readonly kind: 'slice' | 'full' | 'paid'; readonly pack: SeasonalPackId }
+  | { readonly kind: 'pro'; readonly pack: ProPackId };
 
 /**
  * Options per slot in every pack slot. B-29 sized the picture batch to it:

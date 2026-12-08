@@ -35,6 +35,11 @@
 // its seat up at once instead, so nobody waits on a seat that will not return.
 // A page kept for Back (`persisted`) keeps it: Back may bring it straight in.
 //
+// B-33 (owner decisions 2026-12-07): a professional pack's room shows the
+// pack's name — the owner's English name, the same in every interface
+// language, so no catalogue grows — and the host's switch beside it. No
+// Christmas line, no Christmas invitation: Copy link invites as ever.
+//
 // The cap banner is carried as-is. At T-3.2 it was inert — no server
 // `stats:get` handler, so the ack never fired and `isCapReached(null)` was
 // false. T-5.3 wired the handler; this file did not need to change.
@@ -49,7 +54,14 @@ import QRCode from '../components/QRCode';
 import PackUnlock from '../components/PackUnlock';
 import { hoursUntilUtcMidnight, isCapReached } from '../capReset';
 import type { LobbyState } from '../App';
-import { inviteText, isLanguage, seatBotsNeeded, type StatsPayload } from '@funny/shared';
+import {
+  PACKS,
+  inviteText,
+  isLanguage,
+  isProPackId,
+  seatBotsNeeded,
+  type StatsPayload,
+} from '@funny/shared';
 
 interface Props {
   lobby: LobbyState;
@@ -122,6 +134,11 @@ export default function LobbyScreen({ lobby, onLeave }: Props) {
     }
   }
 
+  // B-33: one pack a room — a professional one, or the seasonal one.
+  const proPack =
+    lobby.pack && isProPackId(lobby.pack.id) ? { id: lobby.pack.id, on: lobby.pack.on } : null;
+  const christmasPack = proPack ? null : lobby.pack;
+
   async function invite(): Promise<void> {
     const text = inviteText(isLanguage(i18n.language) ? i18n.language : 'en');
     if (typeof navigator.share === 'function') {
@@ -175,11 +192,37 @@ export default function LobbyScreen({ lobby, onLeave }: Props) {
         {copied ? t('lobby.copied') : t('lobby.copyLink')}
       </button>
 
-      {lobby.pack && (lobby.pack.on || isHost) && (
+      {proPack && (proPack.on || isHost) && (
         <div className="flex flex-col gap-2 rounded border border-amber-300 bg-white p-3">
-          {lobby.pack.on && (
+          {isHost ? (
+            <label className="flex items-center gap-3 text-gray-800">
+              <input
+                type="checkbox"
+                className="h-5 w-5 flex-shrink-0 accent-pink-500"
+                checked={proPack.on}
+                onChange={(e) => setPack(e.target.checked)}
+              />
+              <span className="font-semibold text-pink-600" data-pro-pack={proPack.id}>
+                {PACKS[proPack.id].name}
+              </span>
+            </label>
+          ) : (
+            <p
+              className="text-center font-semibold text-pink-600"
+              role="status"
+              data-pro-pack={proPack.id}
+            >
+              {PACKS[proPack.id].name}
+            </p>
+          )}
+        </div>
+      )}
+
+      {christmasPack && (christmasPack.on || isHost) && (
+        <div className="flex flex-col gap-2 rounded border border-amber-300 bg-white p-3">
+          {christmasPack.on && (
             <p className="text-center font-semibold text-pink-600" role="status">
-              {lobby.pack.paid ? t('lobby.christmasPaid') : t('lobby.christmasOn')}
+              {christmasPack.paid ? t('lobby.christmasPaid') : t('lobby.christmasOn')}
             </p>
           )}
           {isHost && (
@@ -187,13 +230,13 @@ export default function LobbyScreen({ lobby, onLeave }: Props) {
               <input
                 type="checkbox"
                 className="h-5 w-5 flex-shrink-0 accent-pink-500"
-                checked={lobby.pack.on}
+                checked={christmasPack.on}
                 onChange={(e) => setPack(e.target.checked)}
               />
               <span>{t('lobby.christmasSwitch')}</span>
             </label>
           )}
-          {lobby.pack.on && (
+          {christmasPack.on && (
             <button
               className="rounded bg-pink-500 py-2 font-semibold text-white"
               onClick={() => void invite()}

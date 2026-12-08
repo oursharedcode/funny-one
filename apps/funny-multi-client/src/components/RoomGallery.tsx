@@ -58,7 +58,7 @@ import {
 import { trackGameVideo, trackGoldenCartoon } from '../funnel';
 import { canShareFiles, downloadFile, shareFiles } from '../share';
 import { endingText, storyIn } from '../storyLanguage';
-import { BASE_CONTENT, isGolden } from '@funny/shared';
+import { BASE_CONTENT, isGolden, isSeasonalContent } from '@funny/shared';
 import type { AuthoredLanguage, GalleryEntry } from '@funny/shared';
 
 interface Props {
@@ -123,7 +123,8 @@ export default function RoomGallery({ entries, roomLanguage, defaultLanguage, on
   if (!entry) return null;
   const language = languages[safeIndex] ?? defaultLanguage;
   const story = storyIn(entry, roomLanguage, language);
-  const christmas = content.kind !== 'base';
+  // Every pack story has an ending under its scene (B-33's too).
+  const hasEnding = content.kind !== 'base';
   const ending = entry.ending ?? null;
   // A seat bot's name in the interface's language, and in the story's on its
   // exports (Step 130); a person's (or a person's bot's) nickname as it is.
@@ -181,7 +182,8 @@ export default function RoomGallery({ entries, roomLanguage, defaultLanguage, on
   const gameKey = JSON.stringify(gameStories);
   const gameMade = gameVideo?.key === gameKey ? gameVideo.file : null;
   const gamePaid = entries.some((item) => item.content?.kind === 'paid');
-  const gameChristmas = entries.some((item) => (item.content ?? BASE_CONTENT).kind !== 'base');
+  // A Christmas game's: a professional pack's (B-33) is no edition to name.
+  const gameChristmas = entries.some((item) => isSeasonalContent(item.content ?? BASE_CONTENT));
 
   function step(delta: number): void {
     setIndex((safeIndex + delta + entries.length) % entries.length);
@@ -326,7 +328,7 @@ export default function RoomGallery({ entries, roomLanguage, defaultLanguage, on
         </div>
       )}
 
-      {christmas && (
+      {hasEnding && (
         <StoryEnding
           ending={ending}
           text={endingText(story, language)}

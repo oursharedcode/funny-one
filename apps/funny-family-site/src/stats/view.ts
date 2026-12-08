@@ -623,6 +623,30 @@ function videoSection(rows: readonly Row[], names: Record<string, string>): HTML
   );
 }
 
+// B-33: the professional packs, free and reached by their links only. Their
+// names as the game shows them; the server's analytics.ts takes these ids.
+const PRO_PACKS: readonly (readonly [string, string])[] = [
+  ['dev', 'Dev Neuroslop Stories'],
+  ['gis', 'Funny Spatial Stories'],
+];
+
+function proPackSection(rows: readonly Row[], names: Record<string, string>): HTMLElement {
+  const columns: Column[] = PRO_PACKS.flatMap(([id]): Column[] => [
+    (match) => total(rows, { ...match, e: 'pro_view', t: id }),
+    (match) => total(rows, { ...match, e: 'pro_game', t: id }),
+  ]);
+  return section(
+    'The professional packs',
+    table(
+      ['Language', ...PRO_PACKS.flatMap(([, name]) => [`${name}: link visits`, `${name}: games`])],
+      byLanguage(rows, names, columns, [1, 3, 0, 2]),
+    ),
+    note(
+      'Website only. Each tab counts a visit by a pack’s link (?pack=dev or ?pack=gis) once, and a game once, when its first round starts in a room playing that pack with the switch on. The language is the one each player’s screen is in.',
+    ),
+  );
+}
+
 /** The whole page below the period buttons. */
 export function renderStats(summary: Summary, names: Record<string, string>): DocumentFragment {
   const rows = rowsOf(summary);
@@ -708,6 +732,7 @@ export function renderStats(summary: Summary, names: Record<string, string>): Do
 
   fragment.append(christmasSection(rows, names));
   fragment.append(videoSection(rows, names));
+  fragment.append(proPackSection(rows, names));
 
   const arms = (['a', 'b'] as const).map((v) => ({
     v,

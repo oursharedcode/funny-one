@@ -11,7 +11,7 @@
 // I or L for 1, as a person copying from a bank statement might write them.
 // No date is inside the code (FM-PACK-6): the pack's `paidUntil` decides.
 
-import type { PackId } from './schema.js';
+import type { SeasonalPackId } from './schema.js';
 
 /** Crockford's base32 alphabet: digits, then letters without I, L, O and U. */
 export const CODE_ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
@@ -20,13 +20,13 @@ export const CODE_ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 export const CODE_BODY_LENGTH = 8;
 
 /** Each pack's printed prefix; the one part of a code that names its pack. */
-export const CODE_PREFIXES: Readonly<Record<PackId, string>> = {
+export const CODE_PREFIXES: Readonly<Record<SeasonalPackId, string>> = {
   chr26: 'XMAS26',
 };
 
 /** A code as the server and the client hold it: its pack and its canonical form. */
 export interface PackCode {
-  readonly pack: PackId;
+  readonly pack: SeasonalPackId;
   /** The eight body characters, upper case, without separators. */
   readonly body: string;
   /** `XMAS26-K7QM-3FPA`: what is printed, remembered and sent. */
@@ -36,7 +36,7 @@ export interface PackCode {
 const LOOKALIKES: Readonly<Record<string, string>> = { O: '0', I: '1', L: '1' };
 
 /** The canonical printed form of a pack's code body. */
-export function formatCode(pack: PackId, body: string): string {
+export function formatCode(pack: SeasonalPackId, body: string): string {
   return `${CODE_PREFIXES[pack]}-${body.slice(0, 4)}-${body.slice(4, 8)}`;
 }
 
@@ -50,8 +50,8 @@ export function formatCode(pack: PackId, body: string): string {
 export function parseCode(raw: unknown): PackCode | null {
   if (typeof raw !== 'string' || raw.length > 64) return null;
   let rest = raw.toUpperCase().replace(/[\s._-]+/gu, '');
-  let pack: PackId | null = null;
-  for (const [id, prefix] of Object.entries(CODE_PREFIXES) as [PackId, string][]) {
+  let pack: SeasonalPackId | null = null;
+  for (const [id, prefix] of Object.entries(CODE_PREFIXES) as [SeasonalPackId, string][]) {
     if (rest.startsWith(prefix) && rest.length === prefix.length + CODE_BODY_LENGTH) {
       pack = id;
       rest = rest.slice(prefix.length);
@@ -61,6 +61,6 @@ export function parseCode(raw: unknown): PackCode | null {
   if (rest.length !== CODE_BODY_LENGTH) return null;
   const body = [...rest].map((c) => LOOKALIKES[c] ?? c).join('');
   if (![...body].every((c) => CODE_ALPHABET.includes(c))) return null;
-  const id = pack ?? (Object.keys(CODE_PREFIXES)[0] as PackId);
+  const id = pack ?? (Object.keys(CODE_PREFIXES)[0] as SeasonalPackId);
   return { pack: id, body, code: formatCode(id, body) };
 }

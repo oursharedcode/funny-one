@@ -25,6 +25,7 @@ import {
   readPackCode,
   rememberPackCode,
 } from '../packCode';
+import { __resetProPackForTest } from '../proPack';
 
 const NO_RAILS: SupportConfig = {
   payId: null,
@@ -851,5 +852,70 @@ describe('the Christmas dressing (B-29, 2026-11-26)', () => {
     );
     renderHome();
     expect(() => fireEvent.click(screen.getByRole('button', { name: PEEK }))).not.toThrow();
+  });
+});
+
+describe('a professional pack’s link (B-33)', () => {
+  const CODE = 'XMAS26-K7QM-3FPA';
+
+  beforeEach(() => {
+    __resetProPackForTest();
+    forgetPackCode();
+    __resetPackCodeForTest();
+    vi.useFakeTimers({ now: Date.parse('2026-12-20T09:00:00Z'), toFake: ['Date'] });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    __resetProPackForTest();
+    forgetPackCode();
+    __resetPackCodeForTest();
+  });
+
+  it('names the pack, starts in English and sends it with room:create, not the code', async () => {
+    setUrl('?pack=dev&lang=ru');
+    rememberPackCode(CODE);
+    await act(async () => {
+      await i18n.changeLanguage('ru');
+    });
+    const { onJoined, onChristmas } = renderHome();
+    await act(async () => {});
+    expect(i18n.language).toBe('en');
+    expect(screen.getByText('Dev Neuroslop Stories')).toBeTruthy();
+    expect(screen.queryByText(CODE)).toBeNull();
+    expect(onChristmas).toHaveBeenLastCalledWith(false);
+
+    typeNickname('hostie');
+    fireEvent.click(screen.getByText('Create room'));
+    const [payload] = socketMock.onlyEmitOf('room:create').args;
+    expect(payload).toMatchObject({ language: 'en', pack: 'dev' });
+    expect(payload).not.toHaveProperty('code');
+    const pack = { id: 'dev', on: true, paid: false };
+    socketMock.ackFor('room:create')({ roomCode: 'WXYZ', socketId: 's1', pack });
+    expect(onJoined.mock.calls[0][0]).toMatchObject({ language: 'en', pack });
+  });
+
+  it('turns the pack off in another language, and on again in English', async () => {
+    setUrl('?pack=gis');
+    renderHome();
+    expect(screen.getByText('Funny Spatial Stories')).toBeTruthy();
+    await chooseContentLanguage('de');
+    expect(screen.queryByText('Funny Spatial Stories')).toBeNull();
+    typeNickname('hostie');
+    fireEvent.click(screen.getByText(/./, { selector: 'button.bg-pink-500' }));
+    expect(socketMock.onlyEmitOf('room:create').args[0]).not.toHaveProperty('pack');
+    socketMock.reset();
+    await chooseContentLanguage('en');
+    expect(screen.getByText('Funny Spatial Stories')).toBeTruthy();
+  });
+
+  it('ignores a link that names no professional pack, and a join link', () => {
+    setUrl('?pack=chr26');
+    const first = render(<HomeScreen onJoined={vi.fn()} />);
+    expect(document.querySelector('[data-pro-pack]')).toBeNull();
+    first.unmount();
+    __resetProPackForTest();
+    setUrl('?room=ABCD&pack=dev');
+    renderHome();
+    expect(document.querySelector('[data-pro-pack]')).toBeNull();
   });
 });

@@ -5,7 +5,7 @@
 // this server's handler takes no payload at all.
 
 import { afterEach, describe, expect, it, beforeEach, vi } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, fireEvent, waitFor } from '@testing-library/react';
 import type { Player } from '@funny/shared';
 import { createSocketMock, setUrl } from '../testutils/socketMock';
 import type { LobbyState } from '../App';
@@ -548,5 +548,27 @@ describe('the paid code (Step 122)', () => {
     setUrl('?shell=android');
     renderLobby({ pack: ON });
     expect(screen.queryByText(USE)).toBeNull();
+  });
+});
+
+describe('a professional pack’s room (B-33)', () => {
+  const DEV = { id: 'dev' as const, on: true, paid: false };
+
+  it('shows the host the pack’s name as its switch, and no Christmas line or invitation', () => {
+    renderLobby({ pack: DEV });
+    const toggle = screen.getByLabelText<HTMLInputElement>('Dev Neuroslop Stories');
+    expect(toggle.checked).toBe(true);
+    expect(screen.queryByText(/Christmas/)).toBeNull();
+    fireEvent.click(toggle);
+    expect(socketMock.onlyEmitOf('room:setPack').args).toEqual([{ on: false }]);
+  });
+
+  it('shows a guest the name while it is on, and nothing once it is off', () => {
+    renderLobby({ pack: DEV, socketId: 's1', hostId: 's0' });
+    expect(screen.getByText('Dev Neuroslop Stories').tagName).toBe('P');
+    expect(screen.queryByRole('checkbox')).toBeNull();
+    cleanup();
+    renderLobby({ pack: { ...DEV, on: false }, socketId: 's1', hostId: 's0' });
+    expect(screen.queryByText('Dev Neuroslop Stories')).toBeNull();
   });
 });

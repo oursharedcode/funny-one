@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 // Step 72: the site's other files — the statistics page's shell, the 404 page
-// and the sitemap; (Step 119) /x26/.
+// and the sitemap; (Step 119) /x26/; (B-33) /dev/ and /gis/.
 
 import { xmasForwardScript } from './headScript.ts';
 import { esc } from './html.ts';
@@ -98,6 +98,37 @@ ${siteHeader('en', false)}
 <h1>Christmas stories</h1>
 <p>Pick a language to go to the home page:</p>
 ${languageList(null, 'Languages')}
+</main>
+</body>
+</html>
+`;
+}
+
+/**
+ * B-33 (owner decisions 2026-12-07): the professional packs' short addresses,
+ * for posting in a chat. Each id is a `?pack=` value Funny Multi takes; the
+ * names are the ones the game shows.
+ */
+export const PRO_FORWARDS: readonly (readonly [id: string, name: string])[] = [
+  ['dev', 'Dev Neuroslop Stories'],
+  ['gis', 'Funny Spatial Stories'],
+];
+
+/**
+ * /dev/ and /gis/ (B-33): straight on to Funny Multi with the pack's link, in
+ * English — the packs are English only. Without scripts, a link does the same.
+ * Not in the sitemap: a door, not a page.
+ */
+export function renderProForward(id: string, name: string, assets: EntryAssets): string {
+  const target = `${FM_ORIGIN}/?pack=${id}`;
+  return `<!doctype html>
+<html lang="en" dir="ltr" data-code="en">
+${plainHead(`${name} — Funny Family`, assets, `location.replace(${JSON.stringify(target)});`)}
+<body>
+${siteHeader('en', false)}
+<main id="main" class="not-found">
+<h1>${esc(name)}</h1>
+<p><a href="${esc(target)}">Play ${esc(name)}</a></p>
 </main>
 </body>
 </html>

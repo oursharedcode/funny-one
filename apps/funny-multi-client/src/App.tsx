@@ -37,7 +37,7 @@ import { Snowfall } from './components/art/ChristmasDressing';
 import PayScreen from './components/PayScreen';
 import SupportScreen from './components/SupportScreen';
 import { hasAnyRail } from './support';
-import { trackChristmasGame, trackSupportOpen } from './funnel';
+import { trackChristmasGame, trackProGame, trackSupportOpen } from './funnel';
 import { clearPayLink, payLinkPack, type PayDoor } from './pay';
 import { isStoreShell } from './storeShell';
 import { canUnlockRoom } from './packCode';
@@ -54,7 +54,7 @@ import type {
   GalleryReadyPayload,
   GameRestartReadyPayload,
   LobbyUpdatePayload,
-  PackId,
+  SeasonalPackId,
   PayConfig,
   Player,
   PlayerLostPayload,
@@ -64,7 +64,14 @@ import type {
   RoundWaitingPayload,
   SupportConfig,
 } from '@funny/shared';
-import { BASE_CONTENT, SLOT_COUNT, isGolden, isPackFree, seatBotNumber } from '@funny/shared';
+import {
+  BASE_CONTENT,
+  SLOT_COUNT,
+  isGolden,
+  isPackFree,
+  isProPackId,
+  seatBotNumber,
+} from '@funny/shared';
 
 export type GamePhase = 'home' | 'lobby' | 'writing' | 'waiting' | 'reveal' | 'end';
 
@@ -163,7 +170,7 @@ export default function App() {
   // first render for a pay link (`?pay=x26`, where the landing site's /x26
   // forwards), later from the end screen's pay card. Never in the Android app.
   const [pay, setPay] = useState<PayConfig | null | undefined>(undefined);
-  const [payPage, setPayPage] = useState<{ pack: PackId; door: PayDoor } | null>(() => {
+  const [payPage, setPayPage] = useState<{ pack: SeasonalPackId; door: PayDoor } | null>(() => {
     const linked = payLinkPack();
     return linked ? { pack: linked, door: 'link' } : null;
   });
@@ -317,12 +324,20 @@ export default function App() {
   // funnel counts it once per page load.
   // Step 130: and whether bots took empty seats — the roster with them reaches
   // every player before round 0 does.
-  const pack = lobby?.pack ?? null;
+  // B-33: a professional pack's room is no Christmas room — no snow, no
+  // bell, no Christmas count — and counts a game of its own while it is on.
+  const roomPack = lobby?.pack ?? null;
+  const proPack = roomPack && isProPackId(roomPack.id) ? roomPack : null;
+  const pack = proPack ? null : roomPack;
   const roundNumber = round?.roundNumber ?? null;
   const withBots = lobby?.players.some((p) => seatBotNumber(p.id) !== null) ?? false;
   useEffect(() => {
     if (phase === 'writing' && roundNumber === 0 && pack) trackChristmasGame(pack.on, withBots);
   }, [phase, roundNumber, pack, withBots]);
+  const proGameId = proPack?.on && isProPackId(proPack.id) ? proPack.id : null;
+  useEffect(() => {
+    if (phase === 'writing' && roundNumber === 0 && proGameId) trackProGame(proGameId);
+  }, [phase, roundNumber, proGameId]);
 
   // Step 133: the snow, and the bell readied at every tap, while the pack is on.
   const packOn = pack?.on === true;

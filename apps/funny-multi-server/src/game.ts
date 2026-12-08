@@ -76,9 +76,12 @@ import {
   isGolden,
   isPackFree,
   isPackPaid,
+  isProPackId,
+  isSeasonalPackId,
   optionTexts,
   optionsFor,
   paidGameContents,
+  proGameContents,
   polishProse,
   renderProse,
   requireAuthoredLanguage,
@@ -139,14 +142,21 @@ function optionIdsFor(slot: SlotIndex, content: StoryContent): ReadonlySet<Optio
  * Step 122: the whole pack in every story when a code has opened it and its
  * paid part has not ended — the code itself is checked again by the caller
  * just before (index.ts), for one blocked or lapsed since.
+ *
+ * B-33: a professional pack's room plays the whole pack in every story while
+ * its switch is on — free and undated, nothing golden, every ending drawn.
  */
 function contentsFor(room: Room): StoryContent[] {
   const pack = room.pack;
   const now = Date.now();
-  if (pack?.on && pack.paid && isPackPaid(pack.id, now)) {
+  if (pack?.on && isProPackId(pack.id)) {
+    return proGameContents(pack.id, room.players.length);
+  }
+  if (!pack?.on || !isSeasonalPackId(pack.id)) return room.players.map(() => BASE_CONTENT);
+  if (pack.paid && isPackPaid(pack.id, now)) {
     return paidGameContents(pack.id, room.players.length);
   }
-  if (pack?.on && isPackFree(pack.id, now)) {
+  if (isPackFree(pack.id, now)) {
     return freeGameContents(pack.id, room.players.length);
   }
   return room.players.map(() => BASE_CONTENT);

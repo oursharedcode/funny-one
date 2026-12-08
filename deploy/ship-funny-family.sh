@@ -57,7 +57,7 @@ echo "==> build funny-family-site"
 npm run build -w packages/shared >/dev/null
 npm run build -w apps/funny-family-site >/dev/null
 DIST="apps/funny-family-site/dist"
-for f in index.html ru/index.html stats/index.html 404.html x26/index.html sitemap.xml media/clip.mp4; do
+for f in index.html ru/index.html stats/index.html 404.html x26/index.html dev/index.html gis/index.html sitemap.xml media/clip.mp4; do
   [ -f "$DIST/$f" ] || { echo "build produced no $f" >&2; exit 1; }
 done
 

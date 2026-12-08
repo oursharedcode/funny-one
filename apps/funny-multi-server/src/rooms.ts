@@ -12,7 +12,8 @@
 //
 // Since then (Step 120, B-29, D3 A): the nickname minimum is 2, not SRC's 3,
 // and both bounds come from @funny/shared. Step 117 added the room's pack,
-// Step 122 a paid code that opens it (`openPaidPack`).
+// Step 122 a paid code that opens it (`openPaidPack`), B-33 a professional
+// pack that a link brings (`proRoomPack`).
 //
 // NOT here: the §17 rate limiter. SRC's spec mandates it and SRC's own
 // DEPLOYMENT.md documents it, but SRC never implemented it — see rateLimit.ts,
@@ -23,12 +24,14 @@ import {
   AUTHORED_LANGUAGES,
   NICKNAME_MAX,
   NICKNAME_MIN,
-  PACK_IDS,
+  SEASONAL_PACK_IDS,
   isPackFree,
+  isProPackId,
   packForRoom,
   packHasLanguage,
+  proPackRoom,
   type AuthoredLanguage,
-  type PackId,
+  type SeasonalPackId,
 } from '@funny/shared';
 import type { ErrorCode, Language, Player, Room, RoomPack } from './types.js';
 
@@ -131,14 +134,26 @@ export function packOffer(language: Language, now = Date.now()): RoomPack | null
 }
 
 /**
+ * The professional pack a room made from a `?pack=` link plays (B-33, owner
+ * decisions 2026-12-07), or null: the link's pack, in a language it has
+ * (English), switched on. It replaces the seasonal offer — one pack a room.
+ * `PACK_ROOMS=off` turns these rooms ordinary too.
+ */
+export function proRoomPack(language: Language, link: unknown): RoomPack | null {
+  if (process.env.PACK_ROOMS === 'off' || !isValidLanguage(language)) return null;
+  const id = proPackRoom(link, language);
+  return id ? { id, on: true, paid: false } : null;
+}
+
+/**
  * The pack on sale (Step 123), or null: the first whose free part is on.
  * Sales stop with the free part (FM-PACK-6), so every buyer gets at least the
  * paid part's extra month, and the pay card only ever follows a free Christmas
  * game. `PACK_ROOMS=off` stops sales with the rooms.
  */
-export function packOnSale(now = Date.now()): PackId | null {
+export function packOnSale(now = Date.now()): SeasonalPackId | null {
   if (process.env.PACK_ROOMS === 'off') return null;
-  return PACK_IDS.find((id) => isPackFree(id, now)) ?? null;
+  return SEASONAL_PACK_IDS.find((id) => isPackFree(id, now)) ?? null;
 }
 
 /**
@@ -149,9 +164,16 @@ export function packOnSale(now = Date.now()): PackId | null {
  * no texts of it (ar, he and fa for chr26), or `PACK_ROOMS=off`. A room past
  * the free part's end was offered no pack at its creation; a paid code still
  * opens one there, until its own last day (FM-PACK-6, checked by the caller).
+ * A professional pack's room (B-33) takes no code: it already plays a whole
+ * pack, and one pack a room.
  */
-export function openPaidPack(room: Room, pack: PackId, code: string): 'opened' | 'already' | false {
+export function openPaidPack(
+  room: Room,
+  pack: SeasonalPackId,
+  code: string,
+): 'opened' | 'already' | false {
   if (process.env.PACK_ROOMS === 'off') return false;
+  if (room.pack && isProPackId(room.pack.id)) return false;
   if (!isValidLanguage(room.language) || !packHasLanguage(pack, room.language)) return false;
   if (room.pack?.paid) return 'already';
   room.pack = { id: pack, on: true, paid: true };
@@ -164,6 +186,7 @@ export function createRoom(
   language: Language,
   hostSocketId: string,
   multiLanguage = false,
+  packLink: unknown = null,
 ): Room {
   if (rooms.size >= getMaxRooms()) {
     throw new RoomError('SERVER_BUSY', 'Server at capacity. Please try again later.');
@@ -177,7 +200,7 @@ export function createRoom(
     hostId: hostSocketId,
     language,
     multiLanguage,
-    pack: packOffer(language),
+    pack: proRoomPack(language, packLink) ?? packOffer(language),
     packCode: null,
     paidGame: null,
     players: [player],

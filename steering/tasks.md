@@ -1351,6 +1351,116 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
     fa, he, ta, te) keep Google's pre-2022 Play logo, since that is what Google's own badge page
     hands out for them and the owner chose not to override it with the English artwork; Yoruba
     shows the English badge, Google having none of its own.
+- **B-32** — **cancelled 2026-12-07 (owner), before any build step**, in favour of B-33. The
+  Android app still takes no payments; B-29's rails stand unchanged. *For the record, the plan
+  was:* Funny Multi's Android app sells the pack through Google Play: a Capacitor app with
+  Adapty (owner decisions 2026-12-03, started the same day). **Amends B-29:** the app took no
+  payments (Play's payments policy; `packCode.ts` ignores codes in the app). From the Christmas
+  2026 season it sells chr26 at A$2.60 through Play Billing. Decisions: **D1 A** in-app payment
+  this season; **D2 A** the game's files ship inside the app, so every change is a store release
+  (no live-update service, no remote URL); **D3 A** a code bought on the website also works in
+  the app, once the agent has checked that Play's payments policy allows it. Why Capacitor and
+  not the Bubblewrap TWA: Adapty's Refund Saver answers Play's Review Refund API with usage
+  evidence (free under US$5K a month, then 1%), and Adapty has no web SDK, so it cannot run in a
+  TWA. Steps, with the agent's session estimates:
+  1. *The shell* (1–1.5): a Capacitor Android project for `apps/funny-multi-client`, package
+     `com.oursharedcode.funny37`, the existing upload key, so it ships as an update to the
+     listing; a native check replaces `storeShell.ts`'s two signals; the server's CORS admits the
+     app's origin; no service worker in the app build.
+  2. *Phone fixes* (1.5–2): the back button; invitation links open the app (App Links, the same
+     `assetlinks.json`); share, download and copy through Capacitor plugins; the video
+     recording, sound and screen edges checked on the phone.
+  3. *Selling* (1.5–2): the Play product; Adapty's SDK; a pack screen with the price, "one time"
+     and "Did a child buy this? Write to us, we refund"; the server checks the purchase, mints a
+     code and logs it in the receipt log.
+  4. *Refunds* (1): a refund or a lost dispute blocks the code (`CODE_BLOCKED`); Refund Saver
+     on; a per-buyer preference from the admin page.
+  5. *Paperwork and release* (0.5–1): the privacy page names Adapty and Google; Play's Data
+     safety form; a licence tester's purchase and refund; the production release and its review.
+  - *The owner's:* the Adapty account and its Play connection; Play's payments profile; the
+    real-time notifications (Pub/Sub) and a service account for Adapty; the product; a licence
+    tester; the Data safety form. Secrets never pass through the chat.
+  - *Done:* the six gates; on the owner's phone a test purchase opens the pack, a test refund
+    blocks the code, an invitation opens the app, share and video work.
+  - *Risks:* Play's review takes days or rejects, close to 23 December (no deploys 24–26
+    December); WebView differences add work; a lost dispute still costs about A$30; Play's fee
+    on every sale.
+  - *Working rule (owner, 2026-12-03):* the smallest operation at a time, explained in under 50
+    words with who does what; the agent automates first; the owner says "done" before the next.
+- **B-33** Two free professional packs for Funny Multi, as marketing to office teams (owner
+  request and decisions 2026-12-07; replaces B-32 as the next build). Live **before the 24
+  December freeze** (#16), for office Christmas parties.
+  - *The packs:* **«Dev Neuroslop Stories»** (id `dev`; the owner keeps "neuroslop" over "AI
+    slop") — software developers working with AI: DBAs, juniors, seniors, team leads, PMs,
+    testers, infrastructure architects, vibe coders, AI fleet managers, neuroslop fixers.
+    **«Funny Spatial Stories»** (id `gis`) — cartographers, surveyors, spatial analysts,
+    cadastral engineers, GIS specialists, registered surveyors, survey technicians, imagery
+    specialists. Each "who" carries a funny epithet ("a sleep-deprived DBA").
+  - *Decisions:* **free** — no code, no price, no slice and no golden story: every story of a
+    pack room plays the whole pack, with its drawn aftermath; **no agency name** — the spatial
+    pack names no real organisation, Spatial Services NSW included, and has no logo (a
+    government name implies endorsement), but its jokes are **Australian, mostly NSW** (trig
+    stations, GDA94 vs GDA2020, bushfire mapping, real NSW places); **English only**;
+    **5 options per slot**, like chr26 (35 ids, 20 costumed picture fragments, 5 aftermaths
+    per pack; 625 scenes + 25 aftermaths = 650 pictures each, about US$1.36 by packbatch's
+    plan); **work-safe tone** — roles and habits,
+    never a real person, company or product, no swearing; **link only** — `?pack=dev` and
+    `?pack=gis` open a room with the pack on, no lobby picker; **a link room plays in
+    English** (a player who switches the room's language turns the pack off); **one pack per
+    room** — a link replaces chr26 in that room; **counters** — link visits and games
+    started per pack on the public counter route.
+  - *Steps, with the agent's session estimates:*
+    1. *Content* (0.5 + the owner's edit): both packs' 35 texts each, the picture and
+       aftermath fragments within the 500-character prompt budget, checked against chr26's
+       known artefacts (Step 116's list). The owner edits; ids freeze after the edit.
+       **Drafted 2026-12-07** in `packages/shared/src/packs/{dev,gis}/` (options and
+       `text/en.ts`, not yet registered). Owner's edit the same day: **Australian spelling**
+       in both packs' display texts (the base game stays US); the spatial places "a country
+       office in Bathurst" and "a crowded beach at Bondi" replaced — now a dusty basement of
+       paper maps and a ferry crossing Sydney Harbour; the rest kept.
+    2. *The 1-cent test* (0.25): Step 104's method per pack — 5 aftermaths plus a few
+       scenes. **Done 2026-12-07:** 10 pictures per pack (5 aftermaths, place *i* with ending
+       *i*; 5 scenes drawing every character, place and action fragment once, scene 1 the
+       worst case), then 21 redraws — 41 pictures, a few cents — straight from the Workers AI
+       REST API with the Step 114 token (no wrangler, no port), steps 4 as `worker.js`;
+       pictures in the gitignored `.screens/b33-test/`. 14 of 20 passed first time. Re-worded
+       after two failed draws each: the DBA (drew a faceless ghost), the home office and
+       the hackathon (their endings drew a person and a crowd); after one merged scene: the
+       cadastral engineer (brown vest) and the imagery expert (silver space suit). The
+       ending "the map was printed upside down" never drew upside down in four tries; the
+       owner picked its replacement, "the plotter printed the map forty metres long" (a long
+       map unrolled to the horizon, good in four places of four). Worst cases now 482 (dev)
+       and 485 (gis) of 500. **Approved by the owner and frozen 2026-12-07.**
+    3. *Code* (1–1.5): `PackId` gains `dev` and `gis`; `PackConfig` gains a free kind (no
+       prices, codes, slice or dates), so chr26's paid paths ignore it; the `?pack=` link
+       creates an English room with the pack; the server checks the pack on room creation
+       and game start; the counters; tests. **Built 2026-12-07, not yet committed.**
+       Shared: `SeasonalPackId` (chr26) and `ProPackId` (dev, gis), each config its own
+       kind; a story kind `pro` (the whole pack, ending drawn, never golden); `proPackRoom`,
+       `proGameContents`, `isSeasonalContent`. Codes, prices, receipts and the pay API are
+       typed to seasonal packs only. Server: `room:create` takes `pack` (rooms.ts
+       `proRoomPack`; ignored outside English, and under `PACK_ROOMS=off`); a pro room takes no
+       paid code and previews as an ordinary room; `pro_view` and `pro_game` counted by
+       pack. Client: `proPack.ts` reads `?pack=` once a page load; Home starts in English,
+       names the pack under the subtitle, sends it instead of a code, and drops it (and its
+       name) in another language; the lobby shows the pack's name as the host's switch; no
+       snow, bell, Christmas count, Christmas invite or edition footer in a pro room. The
+       landing site gained `/dev/` and `/gis/` (forward to `?pack=`, a plain link without
+       scripts; the ship script checks both) and /stats/ a "professional packs" table. No new
+       catalogue strings: the packs' names are English everywhere. Known, left: a pro
+       story whose ending picture fails shows the holly ending card. **Step 138.**
+    4. *The batch* (0.5): 2 × 625 pictures plus the aftermaths into R2, as Step 116 did.
+       **Done 2026-12-08 (Step 139):** 650 per pack in the real bucket, approved by the owner.
+       The dev pack re-opened twice on the owner's "A" — six fragments re-worded (Apple
+       logos on laptops, the Red Cross, beer in the mug, robots leaking from the chatbot
+       face) and frozen again; the gis pack unchanged. Cut for a signature: dev 19, gis 11;
+       an anatomy sweep of all 1,300 after the owner spotted a doubled face (dev S027).
+    5. *Deploy and look* (0.25): the six gates, the push on the owner's word, the deploy
+       outside the freeze; the owner plays one game of each pack on the phone.
+  - *Open, the agent's defaults unless the owner says otherwise:* a short address each
+    on the landing site (`/dev/`, `/gis/`, redirecting to the game's link, as `/x26/` is a
+    page there) for posting in chats; no change to the landing page or
+    the Play listing.
 
 ## Dependency notes
 

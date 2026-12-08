@@ -67,13 +67,15 @@ describe('renderSite', () => {
   };
   const files = renderSite(assets);
 
-  it('writes one page per language, /stats/, the 404 page, /x26/ and the sitemap', () => {
+  it('writes one page per language, /stats/, the 404 page, /x26/, /dev/, /gis/ and the sitemap', () => {
     expect([...files.keys()].sort()).toEqual(
       [
         ...CODES.map((code) => (code === 'en' ? 'index.html' : `${code}/index.html`)),
         'stats/index.html',
         '404.html',
         'x26/index.html',
+        'dev/index.html',
+        'gis/index.html',
         'sitemap.xml',
       ].sort(),
     );
@@ -91,6 +93,21 @@ describe('renderSite', () => {
     expect(xmas).toContain('href="/assets/main-1.css"');
     expect(xmas).not.toContain('<script src');
     expect(xmas).toContain('location.replace');
+  });
+
+  it('sends /dev/ and /gis/ straight on to their pack in Funny Multi, a link without scripts (B-33)', () => {
+    for (const [id, name] of [
+      ['dev', 'Dev Neuroslop Stories'],
+      ['gis', 'Funny Spatial Stories'],
+    ]) {
+      const html = files.get(`${id}/index.html`) ?? '';
+      const target = `https://www.funny37.oursharedcode.com/?pack=${id}`;
+      expect(html).toContain(`location.replace("${target}")`);
+      expect(html).toContain(`<a href="${target}">Play ${name}</a>`);
+      expect(html).toContain('href="/assets/main-1.css"');
+      expect(html).not.toContain('<script src');
+      expect(files.get('sitemap.xml')).not.toContain(`/${id}/`);
+    }
   });
 
   it('lists every language page in the sitemap, each with all its alternates', () => {
@@ -140,6 +157,15 @@ describe('pageForPath (the dev server)', () => {
     }
     expect(page('/x26')).toBe('→ /x26/');
     expect(pageForPath('/x26/x')).toBeNull();
+  });
+
+  it('answers /dev/ and /gis/, with a redirect to the trailing slash (B-33)', () => {
+    for (const id of ['dev', 'gis']) {
+      expect(pageForPath(`/${id}/`), id).toMatchObject({
+        html: expect.stringContaining(`?pack=${id}`),
+      });
+      expect(page(`/${id}`)).toBe(`→ /${id}/`);
+    }
   });
 
   it('leaves everything else to Vite', () => {

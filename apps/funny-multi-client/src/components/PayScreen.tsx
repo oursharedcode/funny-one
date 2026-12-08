@@ -55,7 +55,7 @@ import {
   REFUND_POLICY_VERSION,
   isPackFree,
   isPackPaid,
-  type PackId,
+  type SeasonalPackId,
   type PayConfig,
   type PayRail,
 } from '@funny/shared';
@@ -88,7 +88,7 @@ export const SPONSORS_POLL_FOR_MS = 15 * 60_000;
 
 interface Props {
   /** The pack the card or the link named. */
-  pack: PackId;
+  pack: SeasonalPackId;
   /** The server's `/config` answer: what is on sale and by which rail; undefined until it answers. */
   pay: PayConfig | null | undefined;
   door: PayDoor;
@@ -113,7 +113,7 @@ function claimErrorKey(result: ClaimResult): string {
  * adds — "Deutsch", not "Deutsch (Deutschland)" — so the two Spanishes read as
  * one.
  */
-function languageNames(pack: PackId): string[] {
+function languageNames(pack: SeasonalPackId): string[] {
   const codes: readonly string[] = PACKS[pack].languages;
   const names = LANGUAGES.filter((l) => codes.includes(l.code)).map((l) =>
     l.name.replace(/\s*\(.*\)$/u, ''),

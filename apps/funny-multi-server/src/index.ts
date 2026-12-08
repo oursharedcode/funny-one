@@ -8,7 +8,7 @@ import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest }
 import fastifyCors from '@fastify/cors';
 import fastifyStatic from '@fastify/static';
 import { Server as SocketIOServer } from 'socket.io';
-import { isPackFree, normalizeBasePath } from '@funny/shared';
+import { isPackFree, isSeasonalPackId, normalizeBasePath } from '@funny/shared';
 import type {
   ClientConfig,
   ClientToServerEvents,
@@ -538,7 +538,9 @@ export async function buildServer({
   function recheckCode(room: Room): boolean {
     if (!room.pack?.paid) return false;
     if (room.packCode && codes.check(room.packCode).ok) return false;
-    room.pack = isPackFree(room.pack.id, Date.now()) ? { ...room.pack, paid: false } : null;
+    const { id } = room.pack;
+    room.pack =
+      isSeasonalPackId(id) && isPackFree(id, Date.now()) ? { ...room.pack, paid: false } : null;
     room.packCode = null;
     return true;
   }
@@ -659,6 +661,7 @@ export async function buildServer({
           payload.language,
           socket.id,
           payload.multiLanguage === true,
+          payload.pack,
         );
         socket.join(room.code);
         // Step 122: a refused code still makes the room, a free one, and the

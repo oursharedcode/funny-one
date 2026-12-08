@@ -20,7 +20,7 @@
 
 import { readFile } from 'node:fs/promises';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
-import { PACK_INVITES, isLanguage } from '@funny/shared';
+import { PACK_INVITES, isLanguage, isSeasonalPackId } from '@funny/shared';
 import type { Room } from './types.js';
 import { getRoom } from './rooms.js';
 
@@ -55,9 +55,12 @@ export function requestOrigin(request: FastifyRequest): string | null {
   return `${proto}://${host}`;
 }
 
-/** The head tags for a Christmas room's link, or null for any other room. */
+/**
+ * The head tags for a Christmas room's link, or null for any other room — a
+ * professional pack's (B-33) included: its link previews as an ordinary room's.
+ */
 export function christmasPreviewTags(room: Room | undefined, imageUrl: string): string | null {
-  if (!room?.pack?.on) return null;
+  if (!room?.pack?.on || !isSeasonalPackId(room.pack.id)) return null;
   const { title, line } = PACK_INVITES[isLanguage(room.language) ? room.language : 'en'];
   return [
     `<meta property="og:type" content="website" />`,

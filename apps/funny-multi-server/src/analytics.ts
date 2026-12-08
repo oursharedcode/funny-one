@@ -30,7 +30,7 @@
 
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { LANGUAGES } from '@funny/shared';
+import { LANGUAGES, PRO_PACK_IDS } from '@funny/shared';
 
 export const STAT_EVENTS = [
   'hub_view',
@@ -46,6 +46,8 @@ export const STAT_EVENTS = [
   'xm_pay',
   'xm_giftpay',
   'fm_video',
+  'pro_view',
+  'pro_game',
 ] as const;
 export type StatEvent = (typeof STAT_EVENTS)[number];
 
@@ -110,6 +112,11 @@ const PACK_SWITCH = ['on', 'off'] as const;
 const VIDEO_GAMES = ['xm', 'base'] as const;
 const PAY_PAGE_DOORS = ['card', 'link'] as const;
 const PAY_RAILS = ['payid', 'sponsors'] as const;
+// B-33 (owner decisions 2026-12-07): the professional packs' marketing. A
+// visit by a pack's link, `?pack=dev` (`pro_view`), and a game started in
+// such a room with the pack on (`pro_game`), each by pack. Website only, as
+// above: the app sends the visit alone.
+const PRO_PACKS: readonly string[] = PRO_PACK_IDS;
 
 // Each event's own labels. Every one listed is required, except that a Funny
 // Multi event carries `v` only when it came through the hub — a visit that did
@@ -129,6 +136,8 @@ const SPEC: Record<StatEvent, Partial<Record<Field, readonly string[]>>> = {
   xm_pay: { v: VARIANTS, l: LANGUAGE_CODES, s: SOURCES, t: PAY_RAILS },
   xm_giftpay: { v: VARIANTS, l: LANGUAGE_CODES, s: SOURCES },
   fm_video: { v: VARIANTS, l: LANGUAGE_CODES, s: SOURCES, t: VIDEO_GAMES },
+  pro_view: { v: VARIANTS, l: LANGUAGE_CODES, s: SOURCES, t: PRO_PACKS },
+  pro_game: { v: VARIANTS, l: LANGUAGE_CODES, s: SOURCES, t: PRO_PACKS },
 };
 
 /** Step 79: the events whose country is counted — the visits. */

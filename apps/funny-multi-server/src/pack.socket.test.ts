@@ -134,3 +134,37 @@ describe('the Christmas switch (owner decision 3A)', () => {
     expect(getRoom(ar.roomCode)!.pack).toBeNull();
   });
 });
+
+describe('a professional pack’s link (B-33)', () => {
+  it('makes the room the pack’s, the ack and the lobby say so, and its game plays it', async () => {
+    const h = await startTestServer();
+    harness = h;
+    const host = await h.connect();
+    const lobby = collect<LobbyUpdatePayload>(host, 'lobby:update');
+    const ack = await emitWithAck<RoomCreateAck>(host, 'room:create', {
+      nickname: 'host',
+      language: 'en',
+      pack: 'dev',
+    });
+    expect(ack.pack).toEqual({ id: 'dev', on: true, paid: false });
+    await roundTrip(host);
+    expect(lobby.at(-1)?.pack).toEqual({ id: 'dev', on: true, paid: false });
+
+    const started = once<RoundStartPayload>(host, 'round:start');
+    host.emit('game:start');
+    expect((await started).content).toEqual({ kind: 'pro', pack: 'dev' });
+  });
+
+  it('is ignored in a room of another language', async () => {
+    const h = await startTestServer();
+    harness = h;
+    const host = await h.connect();
+    const ack = await emitWithAck<RoomCreateAck>(host, 'room:create', {
+      nickname: 'host',
+      language: 'ar',
+      pack: 'gis',
+    });
+    expect(ack.pack).toBeNull();
+    expect(getRoom(ack.roomCode)!.pack).toBeNull();
+  });
+});

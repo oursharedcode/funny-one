@@ -36,7 +36,7 @@ import {
   isPackPaid,
   parseCode,
   parseGitHubLogin,
-  type PackId,
+  type SeasonalPackId,
   type PayClaimAnswer,
   type PayError,
   type PayIdAnswer,
@@ -50,7 +50,7 @@ import { isStoreShell } from './storeShell';
 const PARAM = 'pay';
 
 /** The short names a pay link uses: the landing site's `/x26` is the Christmas 2026 edition's. */
-const LINK_PACKS: ReadonlyMap<string, PackId> = new Map([['x26', 'chr26']]);
+const LINK_PACKS: ReadonlyMap<string, SeasonalPackId> = new Map([['x26', 'chr26']]);
 
 /** How the pay page was reached: the end screen's card, or a link. */
 export type PayDoor = 'card' | 'link' | 'home';
@@ -60,12 +60,12 @@ export type PayDoor = 'card' | 'link' | 'home';
  * whatever language the guide around it is in, so the buyer finds the words
  * on the page they are sent to.
  */
-export const SPONSORS_TIERS: Readonly<Record<PackId, string>> = {
+export const SPONSORS_TIERS: Readonly<Record<SeasonalPackId, string>> = {
   chr26: 'Christmas 2026 edition',
 };
 
 /** The pack this page load's link asks to pay for, or null — always null in the Android app. */
-export function payLinkPack(): PackId | null {
+export function payLinkPack(): SeasonalPackId | null {
   if (isStoreShell()) return null;
   const name = new URLSearchParams(window.location.search).get(PARAM);
   return (name !== null && LINK_PACKS.get(name)) || null;
@@ -80,7 +80,7 @@ export function clearPayLink(): void {
 }
 
 export interface PaymentRequest {
-  pack: PackId;
+  pack: SeasonalPackId;
   rail: PayRail;
   /** The refund policy the buyer read: REFUND_POLICY_VERSION, for the receipt log. */
   policy: string;
@@ -92,7 +92,7 @@ export interface PaymentRequest {
 
 /** A PayID transfer to make: the server's answer, kept on the phone until claimed. */
 export interface PayIdTransfer {
-  pack: PackId;
+  pack: SeasonalPackId;
   /** The code, and the transfer's reference. */
   code: string;
   payId: string;
@@ -102,7 +102,7 @@ export interface PayIdTransfer {
 
 /** A Sponsors checkout: the server's answer, kept on the phone until its code works. */
 export interface SponsorsCheckout {
-  pack: PackId;
+  pack: SeasonalPackId;
   /** The code, waiting for the sponsorship of `login`. */
   code: string;
   /** GitHub's checkout of the pack's tier. */
@@ -152,7 +152,7 @@ function readTransfer(raw: unknown): PayIdTransfer | null {
  * gift's — or null; always null in the Android app.
  */
 export function readPendingPayId(
-  pack: PackId,
+  pack: SeasonalPackId,
   gift = false,
   now = Date.now(),
 ): PayIdTransfer | null {
@@ -191,7 +191,7 @@ const GIFTS_KEY = 'funny37.gifts';
 let giftsMemory: string[] = [];
 
 /** The gifts this phone has bought of `pack`, oldest first; none in the Android app. */
-export function readGifts(pack: PackId, now = Date.now()): string[] {
+export function readGifts(pack: SeasonalPackId, now = Date.now()): string[] {
   if (isStoreShell() || !isPackPaid(pack, now)) return [];
   let kept: unknown = giftsMemory;
   try {
@@ -208,7 +208,7 @@ export function readGifts(pack: PackId, now = Date.now()): string[] {
 }
 
 /** A gift claimed: kept so its link can be sent again. */
-export function keepGift(pack: PackId, code: string): void {
+export function keepGift(pack: SeasonalPackId, code: string): void {
   giftsMemory = [...readGifts(pack).filter((c) => c !== code), code];
   try {
     localStorage.setItem(GIFTS_KEY, JSON.stringify(giftsMemory));
@@ -236,7 +236,10 @@ function readCheckout(raw: unknown): SponsorsCheckout | null {
 }
 
 /** The Sponsors code this phone is waiting on for `pack`, or null; always null in the Android app. */
-export function readPendingSponsors(pack: PackId, now = Date.now()): SponsorsCheckout | null {
+export function readPendingSponsors(
+  pack: SeasonalPackId,
+  now = Date.now(),
+): SponsorsCheckout | null {
   if (isStoreShell() || !isPackPaid(pack, now)) return null;
   let kept: SponsorsCheckout | null = sponsorsMemory;
   try {

@@ -39,7 +39,13 @@
 
 import { createHash, timingSafeEqual } from 'node:crypto';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
-import { PACK_IDS, REFUND_POLICY_VERSION, isPackPaid, parseCode, type PackId } from '@funny/shared';
+import {
+  SEASONAL_PACK_IDS,
+  REFUND_POLICY_VERSION,
+  isPackPaid,
+  parseCode,
+  type SeasonalPackId,
+} from '@funny/shared';
 import { CLAIM_HOURS, type PackCodes } from './codes.js';
 import type {
   BlockReason,
@@ -649,10 +655,10 @@ export function registerAdminRoutes(
             .records()
             .find((r): r is SponsorshipRecord => r.type === 'sponsorship' && r.ref === wanted)
         : undefined;
-      const pack: PackId | undefined =
+      const pack: SeasonalPackId | undefined =
         replaced && isPackPaid(replaced.pack, at)
           ? replaced.pack
-          : PACK_IDS.find((id) => isPackPaid(id, at));
+          : SEASONAL_PACK_IDS.find((id) => isPackPaid(id, at));
       if (pack && codes.enabled) {
         shown = codes.issue({
           pack,

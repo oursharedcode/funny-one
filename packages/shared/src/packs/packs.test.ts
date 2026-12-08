@@ -42,14 +42,26 @@ import {
   PACKS,
   PACK_TEXTS,
   cutoffOf,
+  drawsEnding,
   freeGameContents,
   isGolden,
   isPackFree,
+  isSeasonalContent,
   optionTexts,
   optionsFor,
   packForRoom,
+  proGameContents,
+  proPackRoom,
 } from './index.js';
-import { GOLDEN_STORIES, PACK_IDS, PACK_OPTIONS_PER_SLOT } from './schema.js';
+import {
+  GOLDEN_STORIES,
+  PACK_IDS,
+  PACK_OPTIONS_PER_SLOT,
+  PRO_PACK_IDS,
+  SEASONAL_PACK_IDS,
+  isProPackId,
+  isSeasonalPackId,
+} from './schema.js';
 import type { StoryContent } from './schema.js';
 
 function expectFragment(id: OptionId, fragment: string | undefined): void {
@@ -72,7 +84,7 @@ describe('the pack registry (DD-16)', () => {
   });
 
   it('keeps every slice off the picture slots, so a free story gets a library picture', () => {
-    for (const id of PACK_IDS) {
+    for (const id of SEASONAL_PACK_IDS) {
       const pictured = PACKS[id].sliceSlots.filter((slot) => VISUAL_SLOTS.includes(slot));
       expect(pictured, `${id} slices a picture slot`).toEqual([]);
     }
@@ -484,6 +496,97 @@ describe('optionTexts (owner decision 4A)', () => {
   it('resolves every pack id to English in a language without its texts', () => {
     for (const language of ['ar', 'he', 'fa'] as const) {
       for (const id of packIds) expect(optionTexts(language)[id]).toBe(CHR26_TEXTS.en[id]);
+    }
+  });
+});
+
+// ---------------------------------------------------------------------------
+// B-33 — the professional packs: free, English, a link's only
+// ---------------------------------------------------------------------------
+
+describe.each(PRO_PACK_IDS)('the professional pack %s (B-33)', (packId) => {
+  const pack = PACKS[packId];
+  const en = PACK_TEXTS[packId].en;
+  const ids = SLOTS.flatMap((config) => pack.pools[config.slot].map((option) => option.id));
+
+  it('is a free English pack with a name, never a seasonal one', () => {
+    expect(pack.kind).toBe('pro');
+    expect(pack.languages).toEqual(['en']);
+    expect(pack.name.trim()).not.toBe('');
+    expect(Object.keys(PACK_TEXTS[packId])).toEqual(['en']);
+    expect(SEASONAL_PACK_IDS).not.toContain(packId);
+  });
+
+  it("covers exactly the pack's ids in English, each trimmed and within 70 chars", () => {
+    expect(Object.keys(en).sort()).toEqual([...ids].sort());
+    for (const [id, text] of Object.entries(en)) {
+      expect(text, id).toBe(text.trim());
+      expect(text, id).not.toBe('');
+      expect([...text].length, id).toBeLessThanOrEqual(OPTION_TEXT_MAX_LENGTH);
+    }
+  });
+
+  it('keeps its texts unique within each slot and opens every why with a connective', () => {
+    for (const config of SLOTS) {
+      const rendered = pack.pools[config.slot].map((option) => en[option.id]);
+      expect(new Set(rendered).size, `slot ${config.slot}`).toBe(rendered.length);
+    }
+    for (const option of pack.pools[5]) expect(en[option.id], option.id).toMatch(EN_WHY_CONNECTIVE);
+  });
+
+  it('tells its whole-pack stories with nothing left over', () => {
+    const content: StoryContent = { kind: 'pro', pack: packId };
+    for (let i = 0; i < PACK_OPTIONS_PER_SLOT; i++) {
+      const answers = SLOTS.map((config) => {
+        const id = optionsFor(config.slot, content)[i]?.id ?? 'none';
+        return en[id] ?? `<no text for ${id}>`;
+      });
+      const prose = polishProse('en', renderProse('en', answers));
+      expect(prose, `story ${i}`).not.toMatch(/\{[0-6]\}|<no text| {2}| ,/);
+    }
+  });
+
+  it('plays every slot from the pack, every ending drawn, nothing golden or seasonal', () => {
+    const content: StoryContent = { kind: 'pro', pack: packId };
+    for (const config of SLOTS) {
+      expect(optionsFor(config.slot, content)).toBe(pack.pools[config.slot]);
+    }
+    expect(drawsEnding(content)).toBe(true);
+    expect(isGolden(content)).toBe(false);
+    expect(isSeasonalContent(content)).toBe(false);
+    expect(proGameContents(packId, 4)).toEqual(Array.from({ length: 4 }, () => content));
+  });
+
+  it('comes into a room by its link alone, and only in English', () => {
+    const now = Date.parse('2026-12-10T00:00:00Z');
+    expect(proPackRoom(packId, 'en')).toBe(packId);
+    expect(proPackRoom(packId, 'ru')).toBeNull();
+    expect(proPackRoom(packId, 'de')).toBeNull();
+    for (const language of AUTHORED_LANGUAGES) expect(packForRoom(language, now)).not.toBe(packId);
+  });
+
+  it('resolves its ids to English in every language', () => {
+    for (const language of AUTHORED_LANGUAGES) {
+      for (const id of ids) expect(optionTexts(language)[id], `${language}/${id}`).toBe(en[id]);
+    }
+  });
+});
+
+describe('the professional pack link (B-33)', () => {
+  it('takes only a professional pack id', () => {
+    for (const link of ['chr26', 'x26', 'DEV', '', null, undefined, 7, 'dev ']) {
+      expect(proPackRoom(link, 'en'), String(link)).toBeNull();
+    }
+    expect(isProPackId('dev')).toBe(true);
+    expect(isProPackId('chr26')).toBe(false);
+    expect(isSeasonalPackId('chr26')).toBe(true);
+    expect(isSeasonalPackId('gis')).toBe(false);
+  });
+
+  it('tells a seasonal story from a base or a professional one', () => {
+    expect(isSeasonalContent({ kind: 'base' })).toBe(false);
+    for (const kind of ['slice', 'full', 'paid'] as const) {
+      expect(isSeasonalContent({ kind, pack: 'chr26' }), kind).toBe(true);
     }
   });
 });

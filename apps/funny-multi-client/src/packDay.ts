@@ -3,7 +3,7 @@
 // A pack's last paid day in words: Home's pack box (Step 122), and the pay
 // card and the pay page (Step 123), which must all name the same day.
 
-import { PACKS, type PackId } from '@funny/shared';
+import { PACKS, type SeasonalPackId } from '@funny/shared';
 
 /**
  * Where a browser has no dates of a language's own — Chrome, and so the
@@ -17,7 +17,7 @@ const DATE_FALLBACKS: Partial<Record<string, string>> = { yue: 'zh-HK' };
  * English, as the game's English is, and the Gregorian calendar in every
  * language (Persian would otherwise default to its own).
  */
-export function lastPaidDay(pack: PackId, language: string): string {
+export function lastPaidDay(pack: SeasonalPackId, language: string): string {
   const own = language === 'en' ? 'en-GB' : language;
   const locales = [own, DATE_FALLBACKS[language], 'en-GB'].filter((l): l is string => !!l);
   return new Intl.DateTimeFormat(

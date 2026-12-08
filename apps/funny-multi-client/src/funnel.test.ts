@@ -18,6 +18,7 @@ import {
   trackPayCard,
   trackPayPage,
   trackPayPress,
+  trackProGame,
   trackSupportOpen,
 } from './funnel';
 
@@ -264,5 +265,28 @@ describe('sends nothing', () => {
     Object.defineProperty(navigator, 'sendBeacon', { value: undefined, configurable: true });
     setUrl('');
     expect(() => initFunnel()).not.toThrow();
+  });
+});
+
+describe('the professional packs (B-33)', () => {
+  it('counts a visit by a pack’s link, with the visit, by pack', () => {
+    setUrl('?pack=gis');
+    initFunnel();
+    expect(sent()).toEqual([
+      { e: 'fm_view', s: 'direct', l: 'en' },
+      { e: 'pro_view', t: 'gis', s: 'direct', l: 'en' },
+    ]);
+  });
+
+  it('counts no pack visit for any other link', () => {
+    setUrl('?pack=chr26');
+    initFunnel();
+    expect(sent()).toEqual([{ e: 'fm_view', s: 'direct', l: 'en' }]);
+  });
+
+  it('counts a pack game once per page load', () => {
+    trackProGame('dev');
+    trackProGame('dev');
+    expect(sent()).toEqual([{ e: 'pro_game', t: 'dev', s: 'direct', l: 'en' }]);
   });
 });

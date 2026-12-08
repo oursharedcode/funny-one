@@ -47,7 +47,7 @@ import { readPackCode } from '../packCode';
 import { lastPaidDay } from '../packDay';
 import { isStoreShell } from '../storeShell';
 import { hasAnyRail } from '../support';
-import type { GalleryReadyPayload, PackId, PayConfig, SupportConfig } from '@funny/shared';
+import type { GalleryReadyPayload, SeasonalPackId, PayConfig, SupportConfig } from '@funny/shared';
 import type { LobbyState } from '../App';
 
 interface Props {
@@ -66,7 +66,7 @@ interface Props {
   // Step 123: what the server sells this visitor and by which rail (/config),
   // or null; and the pay card's button, which opens the pay page.
   pay?: PayConfig | null;
-  onOpenPay?: (pack: PackId) => void;
+  onOpenPay?: (pack: SeasonalPackId) => void;
 }
 
 export default function EndScreen({

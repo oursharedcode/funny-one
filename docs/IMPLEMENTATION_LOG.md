@@ -9509,7 +9509,7 @@ look at both packs on a phone and a laptop — that closes B-33b, which stays op
 ~~RESUME HERE (2026-12-09, after Step 142; pushed on the owner's confirm).~~ — carried into the
 note below; CI on that push passed (run 48167610094).
 
-## Step 143 (task B-33c) — both pictures in a pack story's still (2026-12-09)
+## Step 143 (tasks B-33c, B-33b) — both pictures in a pack story's still; both deployed and closed (2026-12-09)
 
 **Owner decisions, 2026-12-09 (/morning):** D1 — B-33b's deploy now; D2–D7 of B-27 "as
 recommended", now written under B-27 in `steering/tasks.md` (they were not recorded on
@@ -9561,7 +9561,6 @@ on phone and laptop, all ok — close both", 2026-12-09). B-33b and B-33c moved 
 **RESUME HERE (2026-12-09, after Step 143; B-33b and B-33c closed).** B-33 to B-33c are closed
 and live, the game at image `funny-multi:f377ddc`. **Next:** B-27 (a)+(b) — drain and notice —
 its decisions D2–D7 taken 2026-12-09 (tasks.md), to land before the 24 December freeze if it
-can, else after 7 January. No deploys 24–26
-December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** itch.io support's
-reply; the real US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader
-confirmation before 1 Feb 2027.
+can, else after 7 January. No deploys 24–26 December, 31 December–1 January or 6–7 January
+(#16). **Owed, the owner's:** itch.io support's reply; the real US$2 sponsorship (D4 of Step
+125); the live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.

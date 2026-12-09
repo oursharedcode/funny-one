@@ -1426,8 +1426,9 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
   story, does not. Of five drawn options the owner picked **1**, the classic Santa hat (red, a
   white fur brim, the tip flopping right to a white pompom), "ship it on its own" — not with
   B-27. **Code done 2026-12-09 (Step 146):** `WaitingMascot`'s `hat`, WaitingScreen's `content`
-  (round:start's, `kind: 'paid'`, pack `chr26`); design §8.5 amended. *Owed:* the push and the
-  deploy on the owner's word, then the owner's look.
+  (round:start's, `kind: 'paid'`, pack `chr26`); design §8.5 amended. **Pushed and deployed
+  2026-12-09 (Step 146)** — `1c76d21`, CI green, image `funny-multi:1c76d21`. *Owed:* the
+  owner's look in a paid Christmas game, which closes it.
 
 ## Dependency notes
 

@@ -9792,16 +9792,26 @@ story's round or a slice's; a dev room — none. Screenshots in `.screens/step14
   lockfile unchanged.
 - CI: after the push.
 
-**Owed:** the push and the deploy on the owner's word (no game in progress first — B-27's log
-check); then the owner's look in a paid Christmas game, which closes B-37.
+**Pushed and deployed** on the owner's "push and deploy": `79ef865..1c76d21`, CI green (run
+48316805416, 2 min). **Before the deploy (B-27):** the whole server log held 27 sockets, 3 of them
+open, connected 10:54–10:56Z with no socket event since (115 min at the check), and the server's
+own count (`stats:get`, from this PC) said one room was open; the log does not record a game's
+moves, so the agent held the deploy and asked. The owner: "deploy". `deploy/ship.sh` only, ending
+14:05Z, every check passed (health, assetlinks, the policy, the old address's 301, `/dev` and
+`/gis` → 302). Checked after: the running container's image is `funny-multi:1c76d21`'s, no
+restarts; the live bundle `index-DVi8_joM.js` (1,194,162 B) holds the hat and its viewBox.
 
-**RESUME HERE (2026-12-10, after Step 146; B-37 committed, not pushed).** The waiting face's
-Santa hat (B-37) is committed locally; **next:** the owner's word on the push and the deploy
-(`deploy/ship.sh` only, after the server log shows no game in progress), then the owner's look in
-a paid Christmas game. After it, B-27 (a)+(b) — drain and notice — with D8 (recommended C, live
-for 10 minutes after its end) and D9 (recommended B, refuse a game's start during a drain) still
-the owner's. It lands before the freeze if it can, else after 7 January; B-33d waits behind it.
-No deploys 24–26 December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:**
-B-35a, the lobby's pack name (stay, or the word); itch.io support's reply; the real US$2
-sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader confirmation before 1
-Feb 2027.
+**Owed:** the owner's look in a paid Christmas game, which closes B-37.
+
+~~RESUME HERE (2026-12-10, after Step 146; B-37 committed, not pushed).~~ — carried into the
+note below.
+
+**RESUME HERE (2026-12-10, after Step 146; B-37 live).** The waiting face's Santa hat (B-37) is
+live since 14:05Z on 2026-12-09 (`1c76d21`, CI green); **owed:** the owner's look in a paid
+Christmas game, which closes it. **Next:** B-27 (a)+(b) — drain and notice — with D8
+(recommended C, live for 10 minutes after its end) and D9 (recommended B, refuse a game's start
+during a drain) still the owner's. It lands before the freeze if it can, else after 7 January;
+B-33d waits behind it. No deploys 24–26 December, 31 December–1 January or 6–7 January (#16).
+**Owed, the owner's:** B-35a, the lobby's pack name (stay, or the word); itch.io support's reply;
+the real US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader
+confirmation before 1 Feb 2027.

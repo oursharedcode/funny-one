@@ -957,6 +957,17 @@ so the snow does not start over; the create ack brings the room's pack (§5) so 
 lobby has it at once. The host's switch takes it off every phone and brings it back. Under
 reduced motion the crystals lie still (`index.css`), as on Home.
 
+**The waiting face's Santa hat** (Step 146, B-37; the owner's pick 1 of five). In a whole
+Christmas game — the story this player just wrote in is a paid one (round:start's `content`,
+`kind: 'paid'`, pack `chr26`), as every story of a paid game is — WaitingScreen's mascot wears a
+red Santa hat with a white fur brim, its tip flopping right to a white pompom, tilted 8° with the
+face (`WaitingMascot`'s `hat`). The free game's golden story and its slices, a professional
+pack's room and the base game get none; a pack unlocked mid-game puts the hat on from the next
+game, whose stories the code opens. The hat reaches 12 units above the face's 100-unit box, so
+the box grows upward (`viewBox 0 -12 100 112`) and the element with it (h-36 for h-32): the face
+keeps its size. It is a still picture, hidden from screen readers like the rest of the mascot.
+RevealScreen's use of the same face, while a picture loads, has no hat.
+
 **The golden story's bell** (D3 A; `revealBell.ts`). RevealScreen rings it when the story it
 shows is golden: the first 2.5 s of `sounds/sleigh-bells.mp3` at 0.5, fading out from 1.8 s,
 once per reveal — under 3 s, so no control to stop it (WCAG 1.4.2). A paid story's reveal stays

@@ -9743,12 +9743,65 @@ pile.
 ~~RESUME HERE (2026-12-09, after Steps 144–145; pushed on the owner's word).~~ — carried into
 the note below.
 
-**RESUME HERE (2026-12-09, after Steps 144–145; B-34, B-35 and B-36 closed).** All three are
-live since 09:57Z (`177390e`, CI green) and closed on the owner's look. **Next:** B-27 (a)+(b) —
-drain and notice — its D2–D7 taken; **D8** (whether an ended room counts as live; recommended C,
-for 10 minutes after its end) and **D9** (a game's start during a drain; recommended B) are
-still the owner's. It lands before the freeze if it can, else after 7 January; B-33d (a pack
-game's video counted under its pack) waits behind it. No deploys 24–26 December, 31 December–1
-January or 6–7 January (#16). **Owed, the owner's:** B-35a, the lobby's pack name (stay, or the
-word); itch.io support's reply; the real US$2 sponsorship (D4 of Step 125); the live-badge look;
-Funny Multi's trader confirmation before 1 Feb 2027.
+~~RESUME HERE (2026-12-09, after Steps 144–145; B-34, B-35 and B-36 closed).~~ — carried into
+the note below.
+
+## Step 146 (task B-37) — the waiting face's Santa hat (2026-12-09)
+
+**Owner request and decision, 2026-12-09:** at /morning the agent proposed B-27 (a)+(b) with
+D8 and D9 still open (rebuilt options: D8 A live until everyone leaves, B not live, C live for
+10 min after the end — recommended; D9 A allow, B refuse with the updating message — recommended,
+C allow in the drain's first 5 min). The owner asked instead, with a screenshot of the waiting
+screen: in the Christmas pack's whole game only — every story the pack's, not the free game's
+one Christmas story — a Christmas hat on the waiting face, five options to pick from. The agent
+drew five on the real mascot (`.screens/xmas-hat/sheet.png`, gitignored: 1 classic Santa hat,
+2 the same slipping over one eye, 3 an elf hat with a bell, 4 a knitted bobble beanie, 5 a
+Christmas-cracker paper crown), recommending 1. The owner: "1, ship it on its own" — not with
+B-27. B-37 filed.
+
+**Shipped:**
+
+- `WaitingMascot.tsx`: `hat` — a red Santa hat, white fur brim, the tip flopping right to a white
+  pompom, tilted 8° with the face, the sheet's drawing exactly. With it the viewBox grows 12
+  units upward (`0 -12 100 112`).
+- `WaitingScreen.tsx`: `content`, the story this player just wrote in (round:start's); the hat
+  when it is `kind: 'paid'`, pack `chr26` — every story of a paid game, and only those. The
+  element is h-36 with the hat, h-32 without, so the face keeps its size. `App.tsx` passes
+  `round?.content`. RevealScreen's use of the same face is unchanged.
+- Design §8.5 amended; B-37 in `steering/tasks.md`.
+
+**Tests:** WaitingScreen — the hat and its box in a paid Christmas game; none for no content,
+base, a slice, a golden story, dev or gis. App — round:start's content reaches the waiting
+screen: a golden story's round has no hat, a paid one's has.
+
+**In a real browser** (`.screens/step146-check.mjs`, gitignored; the local production build,
+server on 3000, a code minted with a throwaway secret; 28 checks, no problem): a paid room in en
+and in ru at 360 px, host and first guest — the hat on both waiting screens, the face's box
+128×144, nothing wider than the screen; he at 320 px — outside the pack's languages, so as a
+guest of a multi-language paid room (B-15) — the same; a free Christmas room — no hat on a golden
+story's round or a slice's; a dev room — none. Screenshots in `.screens/step146/`.
+
+**Gates** (2026-12-09/10):
+- typecheck 0; lint 0; format:check clean, after prettier on the five changed files;
+- `npm test` outside the sandbox: server 533, funny-one 178 (alone, after 4 timeouts in the
+  full run), shared 800, cloudflare 88. Client: the full run had 3 failures, reruns 17 then 2 —
+  every one a timeout or "Failed to start forks worker", with the CPU at 100% from other work on
+  the machine; the known cold-start flake of "starts on Home" (Steps 88, 130, 137) among them.
+  `App.test.tsx` alone 71/71 at the default timeout, then the whole client workspace 807/807.
+- `npm audit`: 17 (14 moderate, 3 high), all under the six ids accepted in Step 137; the
+  lockfile unchanged.
+- CI: after the push.
+
+**Owed:** the push and the deploy on the owner's word (no game in progress first — B-27's log
+check); then the owner's look in a paid Christmas game, which closes B-37.
+
+**RESUME HERE (2026-12-10, after Step 146; B-37 committed, not pushed).** The waiting face's
+Santa hat (B-37) is committed locally; **next:** the owner's word on the push and the deploy
+(`deploy/ship.sh` only, after the server log shows no game in progress), then the owner's look in
+a paid Christmas game. After it, B-27 (a)+(b) — drain and notice — with D8 (recommended C, live
+for 10 minutes after its end) and D9 (recommended B, refuse a game's start during a drain) still
+the owner's. It lands before the freeze if it can, else after 7 January; B-33d waits behind it.
+No deploys 24–26 December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:**
+B-35a, the lobby's pack name (stay, or the word); itch.io support's reply; the real US$2
+sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader confirmation before 1
+Feb 2027.

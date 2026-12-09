@@ -1420,6 +1420,14 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
   answer.
 - **B-36** — **closed 2026-12-09 (Step 145)**, block in `steering/tasks-done.md`. Both
   professional packs in all 23 languages; a pack link opens in the visitor's own language.
+- **B-37** The waiting face's Santa hat (owner request 2026-12-09, with a screenshot of the
+  waiting screen): in a whole Christmas game only — a paid one, every story the pack's — the
+  bored mascot on the waiting screen wears a Christmas hat; the free game, with its one golden
+  story, does not. Of five drawn options the owner picked **1**, the classic Santa hat (red, a
+  white fur brim, the tip flopping right to a white pompom), "ship it on its own" — not with
+  B-27. **Code done 2026-12-09 (Step 146):** `WaitingMascot`'s `hat`, WaitingScreen's `content`
+  (round:start's, `kind: 'paid'`, pack `chr26`); design §8.5 amended. *Owed:* the push and the
+  deploy on the owner's word, then the owner's look.
 
 ## Dependency notes
 

@@ -36,6 +36,42 @@ describe('WaitingScreen', () => {
     expect(screen.getByText('1 / 4 отправили')).toBeTruthy();
   });
 
+  // B-37: the Santa hat in a whole Christmas game only.
+  it('puts the Santa hat on in a paid Christmas game', () => {
+    const { container } = render(
+      <WaitingScreen
+        waiting={{ submitted: 1, total: 3 }}
+        content={{ kind: 'paid', pack: 'chr26' }}
+      />,
+    );
+    expect(container.querySelector('[data-testid="christmas-hat"]')).toBeTruthy();
+    const svg = container.querySelector('svg')!;
+    // The box grows upward for the hat, the element with it, so the face keeps its size.
+    expect(svg.getAttribute('viewBox')).toBe('0 -12 100 112');
+    expect(svg.getAttribute('class')).toBe('h-36 w-32');
+  });
+
+  it('has no hat in a free Christmas game, a professional pack or the base game', () => {
+    const contents = [
+      undefined,
+      { kind: 'base' },
+      { kind: 'slice', pack: 'chr26' },
+      { kind: 'full', pack: 'chr26' },
+      { kind: 'pro', pack: 'dev' },
+      { kind: 'pro', pack: 'gis' },
+    ] as const;
+    for (const content of contents) {
+      const { container, unmount } = render(
+        <WaitingScreen waiting={{ submitted: 1, total: 3 }} content={content} />,
+      );
+      expect(container.querySelector('[data-testid="christmas-hat"]')).toBeNull();
+      const svg = container.querySelector('svg')!;
+      expect(svg.getAttribute('viewBox')).toBe('0 0 100 100');
+      expect(svg.getAttribute('class')).toBe('h-32 w-32');
+      unmount();
+    }
+  });
+
   it('shows no countdown', () => {
     // Deliberate: the 60 s deadline belongs to RoundScreen, where a player can
     // still act on it. TimerBar pins itself to the top of the viewport, so its

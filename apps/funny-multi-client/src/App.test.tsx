@@ -156,6 +156,26 @@ describe('phase routing', () => {
     expect(screen.getByText('2 / 3 submitted')).toBeTruthy();
   });
 
+  it("hands the round's story content on to the waiting screen (B-37's hat)", () => {
+    const { container } = renderInLobby();
+    const hat = () => container.querySelector('[data-testid="christmas-hat"]');
+    const start = { question: 'Who?', deadline: Date.now() };
+    socketMock.fire('round:start', {
+      ...start,
+      roundNumber: 0,
+      content: { kind: 'full', pack: 'chr26' },
+    });
+    socketMock.fire('round:waiting', { submitted: 1, total: 3 });
+    expect(hat()).toBeNull();
+    socketMock.fire('round:start', {
+      ...start,
+      roundNumber: 0,
+      content: { kind: 'paid', pack: 'chr26' },
+    });
+    socketMock.fire('round:waiting', { submitted: 1, total: 3 });
+    expect(hat()).toBeTruthy();
+  });
+
   it('routes reveal:start to the reveal screen', () => {
     renderInLobby();
     socketMock.fire('round:start', { roundNumber: 0, question: 'Who?', deadline: Date.now() });

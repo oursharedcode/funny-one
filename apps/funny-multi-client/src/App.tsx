@@ -411,7 +411,7 @@ export default function App() {
       />
     );
   } else if (phase === 'waiting' && waiting) {
-    body = <WaitingScreen waiting={waiting} />;
+    body = <WaitingScreen waiting={waiting} content={round?.content} />;
   } else if (phase === 'lobby' && lobby) {
     body = (
       <LobbyScreen

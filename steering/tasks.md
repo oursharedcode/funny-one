@@ -1428,7 +1428,9 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
   - *The AI bug's source:* the owner made the picture ("a, I made it", 2026-12-09), so it is the
     project's own, as the README and `dev.svg`'s notice say.
   - *Done:* the six gates; a local browser check of both packs; the deploy on the owner's word,
-    before the 24 December freeze (#16).
+    before the 24 December freeze (#16). **Deployed 2026-12-09 (Step 143)**, image
+    `funny-multi:f377ddc`; *owed, the owner's:* the look at `/dev/` and `/gis/` on a phone and a
+    laptop; then close.
 - **B-33c** A professional pack's downloaded still carries both pictures (owner request
   2026-12-09: "add pictures 1 and 2 … only one picture added. The video has two pictures"). The
   still drew the ending picture only for a golden or a paid story, so a dev or gis story's still
@@ -1439,8 +1441,8 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
   **Code done 2026-12-09 (Step 143):** +1 test (the pro story's two pictures and the prose under
   them; a story without an ending fetches one picture); a Chromium build of both stills through
   the real module (512 × 1330 with two pictures, 512 × 818 with one).
-  - *Done:* the six gates; the deploy on the owner's word, before the 24 December freeze (#16);
-    the owner's download of a dev or gis story on a phone.
+  - **Deployed 2026-12-09 (Step 143)** with B-33b, image `funny-multi:f377ddc`.
+  - *Owed, the owner's:* a dev or gis story downloaded on a phone; then close.
 
 ## Dependency notes
 

@@ -9542,15 +9542,22 @@ The owner then said "commit, push and deploy": one deploy carries B-33b and B-33
 failures. `npm audit`: 17 (14 moderate, 3 high), the ids accepted in Step 137. CI after the
 push.
 
-**Owed:** the deploy (B-33b and B-33c), then the owner's look at `/dev/` and `/gis/` on a phone
-and a laptop and one dev or gis story downloaded on a phone — that closes both.
+**Pushed and deployed** on the owner's "commit, push and deploy": `39fc43d..f377ddc`, CI green
+(run 48195329188). **Before the deploy (B-27):** the whole server log held 3 sockets, none open,
+the last event about 118 min old. `deploy/ship.sh`: every check passed (health, assetlinks, the
+policy, the old address's 301, `/dev` and `/gis` → 302 to their links). Checked after: the
+running container's image is `funny-multi:f377ddc`'s; `/backgrounds/dev.svg` (18,015 B) and
+`gis.svg` (12,980 B) answer 200 `image/svg+xml`; the live bundle `index-m9uDnF5z.js` names them.
 
-**RESUME HERE (2026-12-09, after Step 143; pushed on the owner's "commit, push and deploy").**
-B-33 and B-33a are live (the game at image `funny-multi:5146425`). B-33b (the packs'
-backgrounds) and B-33c (both pictures in a pack story's still) are in this push. **Next:** CI on
-the push; the server's log checked for a game in progress; `ship.sh`; then the owner's look at
-`/dev/` and `/gis/` on a phone and a laptop, and a dev or gis story downloaded — that closes
-both. Then B-27 (a)+(b), its decisions D2–D7 taken 2026-12-09 (tasks.md). No deploys 24–26
+**Owed:** the owner's look at `/dev/` and `/gis/` on a phone and a laptop and one dev or gis story
+downloaded on a phone — that closes B-33b and B-33c.
+
+**RESUME HERE (2026-12-09, after Step 143; pushed and deployed).** B-33, B-33a, B-33b (the
+packs' backgrounds) and B-33c (both pictures in a pack story's still) are live, the game at image
+`funny-multi:f377ddc`. **Next:** the owner's look at `/dev/` and `/gis/` on a phone and a laptop,
+and a dev or gis story downloaded — that closes B-33b and B-33c. Then B-27 (a)+(b), its
+decisions D2–D7 taken 2026-12-09 (tasks.md), to land before the 24 December freeze if it can,
+else after 7 January. No deploys 24–26
 December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** itch.io support's
 reply; the real US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader
 confirmation before 1 Feb 2027.

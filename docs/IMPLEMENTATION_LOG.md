@@ -9627,11 +9627,15 @@ is in Step 145's entry.
 **Seen, not caused here:** a pack game's whole-game video counts as `fm_video` `base` on
 `/stats/`, as its beacon names no pack. Filed as B-33d.
 
-**Owed:** CI on the push; the deploy before the 24 December freeze (#16), the server's log read
-first for games in progress (B-27 has not landed); the owner's look on a phone — a dev or gis
-video's laugh, an invitation opened on a second phone — which closes B-34 and B-35; and the
-owner's answer on the lobby's pack name, the label of the host's switch: stay, or become the
-word too.
+**Pushed and deployed** with Step 145, in one commit: its entry has the record.
+
+**Owed:** the owner's look on a phone — a dev or gis video's laugh, an invitation opened on a
+second phone — which closes B-34 and B-35; and the owner's answer on the lobby's pack name, the
+label of the host's switch: stay, or become the word too.
+
+**Closed:** the owner's look on a phone ("checked, all ok — close all three", 2026-12-09). B-34
+and B-35 moved to `steering/tasks-done.md`; the lobby's pack name, still the owner's to answer,
+is now B-35a.
 
 ## Step 145 (task B-36) — the professional packs in every language (2026-12-09)
 
@@ -9711,26 +9715,40 @@ change asked; both `ru.ts` headers and design §4.4 say so.
   That file alone passed three times (21/21), and the server workspace alone 533/533.
 - `npm audit`: 17 (14 moderate, 3 high), all under the six ids accepted in Step 137; the
   lockfile unchanged.
-- CI after the push.
+- CI green after the push (run 48274053371).
 
 **Size:** the texts add about 100 KB to the client's code (1.2 MB of JavaScript in all); the
 precache is 83 entries, 1,711 KiB.
 
+**Pushed and deployed, with Step 144,** on the owner's "Commit and push", then "Deploy now":
+`421fd1a..177390e`, CI green (run 48274053371, 2 min). **Before the deploy (B-27):** the whole
+server log held 19 sockets, none open; the last event, 09:46Z, was 7 min old at the check, under
+the 12 min a page may come back in, and the owner said "please proceed with the deploy now".
+`deploy/ship.sh` only — the landing site's change is a comment, and Funny One is untouched —
+ending 09:57Z, every check passed (health, assetlinks, the policy, the old address's 301, `/dev`
+and `/gis` → 302 to their links). Checked after: the running container's image is
+`funny-multi:177390e`'s, no restarts; `/sounds/sitcom-laugh.mp3` answers 200 `audio/mpeg`,
+60,857 B, the repo's bytes; the live bundle `index-CJrox9p3.js` (1,193,469 B) holds "AI SLOP",
+"SPATIAL", the laugh's path, every pack id in 23 languages and the Russian texts.
+
 **Owed:**
-- CI on the push;
-- the deploy, with Step 144's, then the owner's look in a language or two, which closes B-36;
+- the owner's look in a language or two, which closes B-36;
 - B-3's native review of the 21 drafts. For B-3, seen here: the base Indonesian pool writes
   «selasa» in lower case, where the pack capitalises day names as Indonesian spelling does.
 
-**RESUME HERE (2026-12-09, after Steps 144–145; pushed on the owner's word).** B-34 (the laugh),
-B-35 (every player's pack look, the title's word) and B-36 (the packs in every language) are code
-done and checked locally, in one commit, `Steps 144–145`; the owner read the Russian ("ok
-tested"). **Next:** that push's CI; the deploy before the 24 December freeze, the server's log
-read first for games in progress; the owner's look, which closes B-34 to B-36. Then B-27 (a)+(b)
-— drain and notice — its D2–D7 taken; **D8** (whether an ended room counts as live; recommended
-C, for 10 minutes after its end) and **D9** (a game's start during a drain; recommended B) are
+**Closed:** the owner's look, in the same message as B-34's and B-35's ("checked, all ok — close
+all three", 2026-12-09). B-36 moved to `steering/tasks-done.md`; the 21 drafts stay on B-3's
+pile.
+
+~~RESUME HERE (2026-12-09, after Steps 144–145; pushed on the owner's word).~~ — carried into
+the note below.
+
+**RESUME HERE (2026-12-09, after Steps 144–145; B-34, B-35 and B-36 closed).** All three are
+live since 09:57Z (`177390e`, CI green) and closed on the owner's look. **Next:** B-27 (a)+(b) —
+drain and notice — its D2–D7 taken; **D8** (whether an ended room counts as live; recommended C,
+for 10 minutes after its end) and **D9** (a game's start during a drain; recommended B) are
 still the owner's. It lands before the freeze if it can, else after 7 January; B-33d (a pack
 game's video counted under its pack) waits behind it. No deploys 24–26 December, 31 December–1
-January or 6–7 January (#16). **Owed, the owner's:** the lobby's pack name (stay, or the word);
-itch.io support's reply; the real US$2 sponsorship (D4 of Step 125); the live-badge look; Funny
-Multi's trader confirmation before 1 Feb 2027.
+January or 6–7 January (#16). **Owed, the owner's:** B-35a, the lobby's pack name (stay, or the
+word); itch.io support's reply; the real US$2 sponsorship (D4 of Step 125); the live-badge look;
+Funny Multi's trader confirmation before 1 Feb 2027.

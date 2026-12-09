@@ -1663,3 +1663,38 @@ unless they carry advisories:
   - **Deployed 2026-12-09 (Step 143)** with B-33b, image `funny-multi:f377ddc`.
   - *Owed, the owner's:* a dev or gis story downloaded on a phone; then close.
   - **Closed 2026-12-09 (Step 143)**, on the owner's "checked on phone and laptop, all ok".
+- [x] **B-34** A laugh in the professional packs' videos (owner request 2026-12-09: "Add music to
+  the final downloadable video 4 or 5 seconds … funny melody or sound … for each package gis and
+  dev"). The owner picked Kinoton's "Sitcom Laughter 9x, Small Audience" (Freesound 383207, CC0)
+  from 35 s; decisions E1 B (start 34.4 s, so the laugh peaks 2.0–2.8 s, on the ending) and E2
+  (both packs, the 5 s clip and every part of the whole-game video). 5.0 s, −19 LUFS like the
+  bells; the monkey keeps "ha-ha" and no voice (design §8.3, amended 2026-12-09). README credit.
+  **Code done 2026-12-09 (Step 144).**
+  - **Deployed 2026-12-09 (Steps 144–145)**, image `funny-multi:177390e`.
+  - **Closed 2026-12-09 (Step 144)**, on the owner's "checked, all ok — close all three".
+- [x] **B-35** Every player's pack look, and the title's word (owner request 2026-12-09, with a
+  screenshot): an invited player's join screen wore the standard background; Home's name box
+  goes, and the word "AI SLOP" (dev) or "SPATIAL" (gis) sits under "Multi". The invitation
+  carries `&pack=`, the join ack names the room's pack, an invitation's pack counts no visit and
+  makes no room of the invitee's the pack's (design §5 and §8.6, amended 2026-12-09).
+  **Code done 2026-12-09 (Step 144).**
+  - **Deployed 2026-12-09 (Steps 144–145)**, image `funny-multi:177390e`.
+  - **Closed 2026-12-09 (Step 144)**, on the owner's "checked, all ok — close all three". The
+    question asked in Step 144 — should the lobby's pack name, the label of the host's switch,
+    become the word too? — is B-35a, the owner's answer owed.
+- [x] **B-36** The professional packs in every language, as the standard Funny Multi (owner request
+  2026-12-09). Until then both packs were English only (B-33: a pack link opened in English;
+  another language turned the pack off). **Decisions 2026-12-09 (owner, on the plan): F1 A** all
+  23 languages, ar, he and fa included; **F2 A** the agent drafts them, each file
+  `needs-<code>-review` and on B-3's pile, and the owner reads the Russian before the deploy;
+  **F3 A** the trade's own words in each language (often its English loanwords), each scene kept
+  so the pictures still fit; **F4 A** a pack link opens in the visitor's own language and plays
+  in any; **F5 A** the names and the title's word stay English; **F6 A** B-36 next (Step 145),
+  then B-27. **Code done 2026-12-09 (Step 145)** — design §4.4 "Languages and texts" and §8.6,
+  amended: 22 languages × 2 packs × 35 = 1,540 texts (ru the agent's, read by the owner
+  2026-12-09: "ok tested"; 21 machine drafts on B-3's pile, the drafters' doubts in each file's
+  header), `DEV_TEXTS`/`GIS_TEXTS` typed by every language, the link no longer forced to
+  English, the title's word under the reading end in right-to-left languages.
+  - **Deployed 2026-12-09 (Steps 144–145)**, image `funny-multi:177390e`.
+  - **Closed 2026-12-09 (Step 145)**, on the owner's "checked, all ok — close all three". The 21
+    drafts stay on B-3's pile for native review.

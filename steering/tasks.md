@@ -1410,36 +1410,16 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
 - **B-33d** A pack game's whole-game video counted under its pack on `/stats/` (seen in Step
   144's check, not caused there): `fm_video` knows only `xm` and `base` (Step 135, B-29 #7), so
   a dev or gis game's video counts as `base`. *Open, not planned;* after B-27.
-- **B-34** A laugh in the professional packs' videos (owner request 2026-12-09: "Add music to the
-  final downloadable video 4 or 5 seconds … funny melody or sound … for each package gis and
-  dev"). The owner picked Kinoton's "Sitcom Laughter 9x, Small Audience" (Freesound 383207, CC0)
-  from 35 s; decisions E1 B (start 34.4 s, so the laugh peaks 2.0–2.8 s, on the ending) and E2
-  (both packs, the 5 s clip and every part of the whole-game video). 5.0 s, −19 LUFS like the
-  bells; the monkey keeps "ha-ha" and no voice (design §8.3, amended 2026-12-09). README credit.
-  **Code done 2026-12-09 (Step 144)**; *open:* the six gates' CI, a deploy and the owner's look
-  (a dev or gis video downloaded on a phone), which closes it.
-- **B-35** Every player's pack look, and the title's word (owner request 2026-12-09, with a
-  screenshot): an invited player's join screen wore the standard background; Home's name box
-  goes, and the word "AI SLOP" (dev) or "SPATIAL" (gis) sits under "Multi". The invitation
-  carries `&pack=`, the join ack names the room's pack, an invitation's pack counts no visit and
-  makes no room of the invitee's the pack's (design §5 and §8.6, amended 2026-12-09).
-  **Code done 2026-12-09 (Step 144)**; *open:* the six gates' CI, a deploy and the owner's look
-  (an invitation opened on a second phone), which closes it; and the owner's answer, asked in
-  Step 144: should the lobby's pack name — the label of the host's switch — become the word too?
-- **B-36** The professional packs in every language, as the standard Funny Multi (owner request
-  2026-12-09). Until then both packs were English only (B-33: a pack link opened in English;
-  another language turned the pack off). **Decisions 2026-12-09 (owner, on the plan): F1 A** all
-  23 languages, ar, he and fa included; **F2 A** the agent drafts them, each file
-  `needs-<code>-review` and on B-3's pile, and the owner reads the Russian before the deploy;
-  **F3 A** the trade's own words in each language (often its English loanwords), each scene kept
-  so the pictures still fit; **F4 A** a pack link opens in the visitor's own language and plays
-  in any; **F5 A** the names and the title's word stay English; **F6 A** B-36 next (Step 145),
-  then B-27. **Code done 2026-12-09 (Step 145)** — design §4.4 "Languages and texts" and §8.6,
-  amended: 22 languages × 2 packs × 35 = 1,540 texts (ru the agent's, read by the owner
-  2026-12-09: "ok tested"; 21 machine drafts on B-3's pile, the drafters' doubts in each file's
-  header), `DEV_TEXTS`/`GIS_TEXTS` typed by every language, the link no longer forced to
-  English, the title's word under the reading end in right-to-left languages. *Open:* the six
-  gates' CI; a deploy and the owner's look in a language or two, which closes it.
+- **B-34** — **closed 2026-12-09 (Step 144)**, block in `steering/tasks-done.md`. A sitcom laugh
+  in the professional packs' 5 s clips and whole-game videos.
+- **B-35** — **closed 2026-12-09 (Step 144)**, block in `steering/tasks-done.md`. Every player
+  wears the pack's look, the invitation carrying the pack; the word "AI SLOP" or "SPATIAL" under
+  the title in place of Home's name box.
+- **B-35a** The lobby's pack name (asked in Step 144, split from B-35 at its close): should the
+  label of the host's switch become the word too, or stay the pack's name? *Open:* the owner's
+  answer.
+- **B-36** — **closed 2026-12-09 (Step 145)**, block in `steering/tasks-done.md`. Both
+  professional packs in all 23 languages; a pack link opens in the visitor's own language.
 
 ## Dependency notes
 

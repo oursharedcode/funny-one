@@ -1426,24 +1426,9 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
   professional packs in all 23 languages; a pack link opens in the visitor's own language.
 - **B-37** — **closed 2026-12-10 (Step 146)**, block in `steering/tasks-done.md`. The waiting
   face wears a Santa hat in a paid Christmas game.
-- **B-38** The professional packs' buttons on the landing page (owner request 2026-12-10, with a
-  screenshot: beside "Christmas pack — try it free", at the top and at the foot, "Play GIS
-  stories" and "Play AI Slop stories"; five designs to pick from, drawn on the real page at
-  /morning, `.screens/landing-pro-buttons/sheet.png`, gitignored). **Owner decisions
-  2026-12-10:** design **2** — white pills in each pack's colour (GIS teal 🗺️, AI Slop violet
-  🤖), quieter than the red Christmas button — **plus a small "FREE" tag** on each one's corner;
-  **G1 A** the owner's words on the buttons ("GIS", "AI Slop"), not the game's pack names;
-  **G2 A** "Play … stories" and the tag in all 23 languages, the two words English, the owner
-  reading the Russian; **G3 A** the buttons stay all year — the Christmas ones go at the cut-off,
-  these stay. Each opens Funny Multi with the pack's link in the page's language
-  (`?lang=…&pack=gis&from=hub&hv=…`); the game counts it as a visit from the landing page and one
-  by the pack's link; the clicks (`gis-top`, `gis-foot`, `dev-top`, `dev-foot`) are the page's
-  own and need the game server's matching list (`analytics.ts`), live with its next deploy.
-  **Code done 2026-12-10 (Step 147).** The owner, 2026-12-10: "Russian ok, A — commit, push and
-  deploy" — the Russian read; **H1 A** the landing page shipped alone, no game touched; the click
-  counts wait for the game server's next deploy (B-27's first). Pushed as `d6f8c8d`, CI green,
-  the landing page deployed the same day.
-  - *Owed, the owner's:* a look on a phone and a laptop, which closes B-38.
+- **B-38** — **closed 2026-12-10 (Step 147)**, block in `steering/tasks-done.md`. "Play GIS
+  stories" and "Play AI Slop stories" on the landing page, all year; their click counts go live
+  with B-27's first deploy.
 
 ## Dependency notes
 

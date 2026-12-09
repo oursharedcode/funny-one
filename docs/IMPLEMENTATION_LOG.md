@@ -9884,7 +9884,8 @@ on a 390 px touch phone, ru on the phone, ar at 1280 px — all four buttons on 
 link in the page's language with its pack, the Russian labels as read, nothing past the screen's
 edge.
 
-**Owed:** the owner's look on a phone and a laptop, which closes B-38.
+**Closed:** the owner's look ("close B-38", 2026-12-10). B-38 moved to
+`steering/tasks-done.md`.
 
 ~~RESUME HERE (2026-12-10, after Step 147; B-38 code done, not committed).~~ — carried into the
 note below.
@@ -9892,11 +9893,12 @@ note below.
 ~~RESUME HERE (2026-12-10, after Step 147; B-38 committed, not pushed).~~ — carried into the note
 below.
 
-**RESUME HERE (2026-12-10, after Step 147; B-38 live).** The professional packs' buttons are on
-the live landing page (B-38; H1 A). **Next:** the owner's look on a phone and a laptop closes
-B-38 (move it to `steering/tasks-done.md`); the game server's half of the click counts rides with
-B-27's first deploy. Then B-27 (a)+(b) — drain and
-notice — its D2–D7 taken; **D8** (whether an ended room counts as live; recommended C, for 10
+~~RESUME HERE (2026-12-10, after Step 147; B-38 live).~~ — carried into the note below.
+
+**RESUME HERE (2026-12-10, after Step 147; B-38 closed).** The professional packs' buttons are
+live on the landing page; their click counts go live with the game server's next deploy, B-27's
+first (`analytics.ts`'s four ids, already in `main`). **Next:** B-27 (a)+(b) — drain and notice —
+its D2–D7 taken; **D8** (whether an ended room counts as live; recommended C, for 10
 minutes after its end) and **D9** (a game's start during a drain; recommended B, refused with the
 updating message) are still the owner's. Its first deploy cannot drain: the log check as today,
 then `--force`. It lands before the freeze if it can, else after 7 January; B-33d waits behind it.

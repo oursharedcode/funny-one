@@ -1707,3 +1707,22 @@ unless they carry advisories:
   (round:start's, `kind: 'paid'`, pack `chr26`); design §8.5 amended.
   - **Deployed 2026-12-09 (Step 146)**, image `funny-multi:1c76d21`.
   - **Closed 2026-12-10 (Step 146)**, on the owner's "checked, all ok — close B-37".
+- [x] **B-38** The professional packs' buttons on the landing page (owner request 2026-12-10, with a
+  screenshot: beside "Christmas pack — try it free", at the top and at the foot, "Play GIS
+  stories" and "Play AI Slop stories"; five designs to pick from, drawn on the real page at
+  /morning, `.screens/landing-pro-buttons/sheet.png`, gitignored). **Owner decisions
+  2026-12-10:** design **2** — white pills in each pack's colour (GIS teal 🗺️, AI Slop violet
+  🤖), quieter than the red Christmas button — **plus a small "FREE" tag** on each one's corner;
+  **G1 A** the owner's words on the buttons ("GIS", "AI Slop"), not the game's pack names;
+  **G2 A** "Play … stories" and the tag in all 23 languages, the two words English, the owner
+  reading the Russian; **G3 A** the buttons stay all year — the Christmas ones go at the cut-off,
+  these stay. Each opens Funny Multi with the pack's link in the page's language
+  (`?lang=…&pack=gis&from=hub&hv=…`); the game counts it as a visit from the landing page and one
+  by the pack's link; the clicks (`gis-top`, `gis-foot`, `dev-top`, `dev-foot`) are the page's
+  own and need the game server's matching list (`analytics.ts`). **Code done 2026-12-10 (Step
+  147)**; the owner: "Russian ok, A — commit, push and deploy" — **H1 A** the landing page
+  shipped alone, no game touched; the click counts go live with the game server's next deploy
+  (B-27's first, noted there).
+  - **Deployed 2026-12-10 (Step 147)**, `d6f8c8d`, `deploy/ship-funny-family.sh`.
+  - **Closed 2026-12-10 (Step 147)**, on the owner's "close B-38". The 21 drafts stay on B-3's
+    pile for native review.

@@ -1619,3 +1619,47 @@ unless they carry advisories:
   query (the Android app's `shell=android`); before, the SPA fallback served an ordinary Home
   there. `ship.sh` checks both. **Built 2026-12-08 (Step 141); pushed (`5146425`, CI green) and
   deployed the same day, `ship.sh`'s two new checks passing. Closed 2026-12-08 (Step 141).**
+- [x] **B-33b** The professional packs' own backgrounds (owner request 2026-12-09, with pictures of
+  each trade attached): the same faint lines on the same cream, but pictures of the trade in
+  place of the squiggles and the star. Six candidates on a preview page (three each); **the
+  owner's picks, "DEV 1, GIS 2"**, after one change ("replace the bug with" an AI bug picture
+  the owner supplied, "zoom and rotate as you decide"):
+  - *dev* — about a dozen scattered pictures (a head with an idea, a 1001/0101 file, an AI bulb,
+    an org chart, code, a terminal, git branches, braces, a chip, a robot, a database) on a
+    phone's screen. The owner's AI bug, traced (lines thickened to the others' weight, legs and
+    feelers filled, the letters 10% smaller to clear the body line), twice: top centre tilted
+    up, bottom tilted down, where the screens' middle leaves it seen.
+  - *gis* — a wallpaper of small pictures (a pin, a pin on layers, a compass, a globe, a
+    satellite, a dish, a contour map, an SHP file, a folded map, a crosshair, a mountain, layers,
+    a route, a polygon, a drone).
+  - *Both* are seamless tiles (400 × 800 and 400 × 720) repeated at their own size: a phone shows
+    one, as picked; a laptop more of them, not one blown up — the agent's change after the local
+    check, where `cover` (the squiggles' way) left both bugs off a laptop's screen; the owner kept
+    it ("keeping the repeating pattern", 2026-12-09).
+  - *Where:* on Home while a room made there would play the pack (its link, in English), and in
+    the room from the lobby to the end screen while the pack is on — the host's switch takes it
+    off every phone and brings it back, as the snow. A joiner gets it with the room's pack.
+  - *How:* `public/backgrounds/dev.svg` and `gis.svg` (each picture defined once and placed with
+    `<use>`; 18 and 13 KB; most pictures are Tabler Icons, MIT, the licence inside each file);
+    `BackgroundDoodle`'s `pack`; Home tells App the pack (`onProPack`). Design §8.6. **Code done
+    2026-12-09 (Step 142).**
+  - *The AI bug's source:* the owner made the picture ("a, I made it", 2026-12-09), so it is the
+    project's own, as the README and `dev.svg`'s notice say.
+  - *Done:* the six gates; a local browser check of both packs; the deploy on the owner's word,
+    before the 24 December freeze (#16). **Deployed 2026-12-09 (Step 143)**, image
+    `funny-multi:f377ddc`; *owed, the owner's:* the look at `/dev/` and `/gis/` on a phone and a
+    laptop; then close.
+  - **Closed 2026-12-09 (Step 143)**, on the owner's "checked on phone and laptop, all ok".
+- [x] **B-33c** A professional pack's downloaded still carries both pictures (owner request
+  2026-12-09: "add pictures 1 and 2 … only one picture added. The video has two pictures"). The
+  still drew the ending picture only for a golden or a paid story, so a dev or gis story's still
+  had the scene alone while its video showed the scene and then the ending. Now the still draws
+  any ending the story has — the server gives one only where `drawsEnding` — under the scene,
+  the text and the footer below (owner pick 2026-12-09: "pictures on top", the order the end
+  screen and the Christmas stills already use). `downloadStory.ts`; design §4.4's client line.
+  **Code done 2026-12-09 (Step 143):** +1 test (the pro story's two pictures and the prose under
+  them; a story without an ending fetches one picture); a Chromium build of both stills through
+  the real module (512 × 1330 with two pictures, 512 × 818 with one).
+  - **Deployed 2026-12-09 (Step 143)** with B-33b, image `funny-multi:f377ddc`.
+  - *Owed, the owner's:* a dev or gis story downloaded on a phone; then close.
+  - **Closed 2026-12-09 (Step 143)**, on the owner's "checked on phone and laptop, all ok".

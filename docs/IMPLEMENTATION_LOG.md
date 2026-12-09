@@ -9552,12 +9552,16 @@ running container's image is `funny-multi:f377ddc`'s; `/backgrounds/dev.svg` (18
 **Owed:** the owner's look at `/dev/` and `/gis/` on a phone and a laptop and one dev or gis story
 downloaded on a phone — that closes B-33b and B-33c.
 
-**RESUME HERE (2026-12-09, after Step 143; pushed and deployed).** B-33, B-33a, B-33b (the
-packs' backgrounds) and B-33c (both pictures in a pack story's still) are live, the game at image
-`funny-multi:f377ddc`. **Next:** the owner's look at `/dev/` and `/gis/` on a phone and a laptop,
-and a dev or gis story downloaded — that closes B-33b and B-33c. Then B-27 (a)+(b), its
-decisions D2–D7 taken 2026-12-09 (tasks.md), to land before the 24 December freeze if it can,
-else after 7 January. No deploys 24–26
+**Closed:** the owner checked both packs on a phone and a laptop, the download included ("checked
+on phone and laptop, all ok — close both", 2026-12-09). B-33b and B-33c moved to
+`steering/tasks-done.md`.
+
+~~RESUME HERE (2026-12-09, after Step 143; pushed and deployed).~~ — carried into the note below.
+
+**RESUME HERE (2026-12-09, after Step 143; B-33b and B-33c closed).** B-33 to B-33c are closed
+and live, the game at image `funny-multi:f377ddc`. **Next:** B-27 (a)+(b) — drain and notice —
+its decisions D2–D7 taken 2026-12-09 (tasks.md), to land before the 24 December freeze if it
+can, else after 7 January. No deploys 24–26
 December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** itch.io support's
 reply; the real US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader
 confirmation before 1 Feb 2027.

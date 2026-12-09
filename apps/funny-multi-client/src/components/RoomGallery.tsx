@@ -38,6 +38,9 @@
 // sheet needs a tap of its own). And "Video of the whole game" records every
 // story's clip, one after another, in the gallery's order and in the language
 // each is shown in.
+//
+// B-34: a professional pack's story (B-33) tells its video so (`pro`), and the
+// video laughs.
 
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -160,6 +163,7 @@ export default function RoomGallery({ entries, roomLanguage, defaultLanguage, on
       language: shown,
       golden: isGolden(kind),
       paid: kind.kind === 'paid',
+      pro: kind.kind === 'pro',
       ending:
         kind.kind === 'base'
           ? null

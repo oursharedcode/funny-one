@@ -6,6 +6,8 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+// The real catalogue, so the title reads as players see it (B-35).
+import '../../i18n';
 import Wordmark from './Wordmark';
 
 const ROOM = 272; // a 320 px screen less the column's 24 px padding each side
@@ -49,5 +51,20 @@ describe('Wordmark', () => {
   it('never shrinks below 24 px', () => {
     perPx = 40;
     expect(renderInColumn().style.fontSize).toBe('24px');
+  });
+
+  // B-35 (owner request 2026-12-09).
+  it('shows no tag of its own', () => {
+    perPx = 5;
+    const title = renderInColumn();
+    expect(title.textContent).toBe('Funny Multi');
+    expect(title.querySelector('[data-pro-pack]')).toBeNull();
+  });
+
+  it('puts a professional pack’s word under the title, read after it', () => {
+    render(<Wordmark tag={{ pack: 'gis', text: 'SPATIAL' }} />);
+    const title = screen.getByRole('heading', { level: 1 });
+    expect(title.textContent).toBe('Funny Multi SPATIAL');
+    expect(title.querySelector('[data-pro-pack="gis"]')?.textContent).toBe('SPATIAL');
   });
 });

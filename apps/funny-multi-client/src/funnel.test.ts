@@ -284,6 +284,13 @@ describe('the professional packs (B-33)', () => {
     expect(sent()).toEqual([{ e: 'fm_view', s: 'direct', l: 'en' }]);
   });
 
+  // B-35: a pack room's invitation carries the pack for the join screen's look.
+  it('counts no pack visit for a pack room’s invitation', () => {
+    setUrl('?room=WXYZ&lang=en&pack=dev');
+    initFunnel();
+    expect(sent()).toEqual([{ e: 'fm_view', s: 'direct', l: 'en' }]);
+  });
+
   it('counts a pack game once per page load', () => {
     trackProGame('dev');
     trackProGame('dev');

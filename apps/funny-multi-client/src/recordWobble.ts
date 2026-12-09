@@ -43,9 +43,18 @@
 // after another, in one file (`buildGameVideoFile`). Both videos record MP4
 // first on Apple devices (Photos takes no WebM, B-14) and have their length
 // written into a WebM that lacks it (webmDuration.ts).
+// B-34 (owner decisions 2026-12-09): a professional pack's story's clip
+// (B-33) laughs — a small studio audience (clipSound.ts) — with the monkey,
+// alone and in the whole-game video; an ordinary or slice clip stays silent.
 
 import { footerTarget, type FooterTarget } from './landingUrl';
-import { openClipSound, type ClipSound, type SoundPart } from './clipSound';
+import {
+  openClipSound,
+  SITCOM_LAUGH_PATH,
+  SLEIGH_BELLS_PATH,
+  type ClipSound,
+  type SoundPart,
+} from './clipSound';
 import { withBase } from './basePath';
 import { downloadFile } from './share';
 import { setWebmDuration } from './webmDuration';
@@ -187,19 +196,21 @@ export interface WobbleVideoOptions {
   paid?: boolean;
   /** Step 117: a Christmas story's ending, shown for the clip's second half. */
   ending?: VideoEnding | null;
+  /** B-34: a professional pack's story (B-33), whose clip laughs. */
+  pro?: boolean;
 }
 
 export async function buildWobbleVideoFile(opts: WobbleVideoOptions): Promise<File> {
   if (!pickMime()) throw new Error('MediaRecorder not supported in this browser');
   // The character first — the monkey, or a festive clip's reindeer or Santa —
   // because the voice is its own.
-  const festive = isFestive(opts);
-  const rig = nextCharacter(festive);
+  const rig = nextCharacter(isFestive(opts));
+  const audio = clipAudio(opts);
   // Opened before the first await, while the tap that asked for the clip still
   // counts as the user's gesture (Safari's rule, clipSound.ts).
-  const sound = festive ? openClipSound(rig.voice ? [rig.voice] : []) : null;
+  const sound = audio ? openClipSound([audio], rig.voice ? [rig.voice] : []) : null;
   try {
-    const clip = await loadClip(opts, rig, festive, makeLoader());
+    const clip = await loadClip(opts, rig, audio, makeLoader());
     return await recordClips([clip], {
       target: footerTarget(opts.golden === true, opts.paid === true),
       fileName: (ext) => safeFileName(opts.nickname, ext),
@@ -231,19 +242,25 @@ export class RecordingStopped extends Error {
 
 /**
  * The whole game in one video (Step 135): each story's own 5 s clip, one after
- * another — its character, its ending, and the sleigh bells where its clip
- * rings. A story whose picture cannot be had is left out.
+ * another — its character, its ending, and its sound where its clip has one
+ * (the bells, the laugh). A story whose picture cannot be had is left out.
  */
 export async function buildGameVideoFile(opts: GameVideoOptions): Promise<File> {
   if (!pickMime()) throw new Error('MediaRecorder not supported in this browser');
-  const cast = opts.stories.map((story) => {
-    const festive = isFestive(story);
-    return { story, festive, rig: nextCharacter(festive) };
-  });
+  const cast = opts.stories.map((story) => ({
+    story,
+    audio: clipAudio(story),
+    rig: nextCharacter(isFestive(story)),
+  }));
   // One sound for the whole video, opened inside the tap as a clip's is.
-  const sound = cast.some((c) => c.festive)
-    ? openClipSound(cast.flatMap((c) => (c.rig.voice ? [c.rig.voice] : [])))
-    : null;
+  const audios = cast.flatMap((c) => (c.audio ? [c.audio] : []));
+  const sound =
+    audios.length > 0
+      ? openClipSound(
+          audios,
+          cast.flatMap((c) => (c.rig.voice ? [c.rig.voice] : [])),
+        )
+      : null;
 
   // A hidden page draws no frames, so leaving it gives the attempt up; and a
   // phone that locks hides the page, so the screen is kept on.
@@ -263,7 +280,7 @@ export async function buildGameVideoFile(opts: GameVideoOptions): Promise<File> 
     // would freeze the video.
     const load = makeLoader();
     const loaded = await Promise.all(
-      cast.map((c) => loadClip(c.story, c.rig, c.festive, load).catch(() => null)),
+      cast.map((c) => loadClip(c.story, c.rig, c.audio, load).catch(() => null)),
     );
     const clips = loaded.filter((clip): clip is Clip => clip !== null);
     if (clips.length === 0) throw new Error('No story picture could be loaded');
@@ -292,9 +309,19 @@ async function keepScreenOn(): Promise<{ release(): Promise<void> } | null> {
   }
 }
 
-/** The clips with sound and a Christmas character: a golden story's and a paid story's. */
+/** The clips with the bells and a Christmas character: a golden story's and a paid story's. */
 function isFestive(opts: WobbleVideoOptions): boolean {
   return opts.golden === true || opts.paid === true;
+}
+
+/**
+ * What a story's clip sounds with, null for silence: the sleigh bells for a
+ * festive one (Step 126), the studio audience's laugh for a professional
+ * pack's (B-34). An ordinary story's and a slice story's stay silent.
+ */
+function clipAudio(opts: WobbleVideoOptions): string | null {
+  if (isFestive(opts)) return SLEIGH_BELLS_PATH;
+  return opts.pro === true ? SITCOM_LAUGH_PATH : null;
 }
 
 type ImageLoader = (src: string) => Promise<HTMLImageElement>;
@@ -317,7 +344,8 @@ interface Clip {
   nickname: string;
   prose: string;
   language: AuthoredLanguage;
-  festive: boolean;
+  /** What the part sounds with (`clipAudio`), null for silence. */
+  audio: string | null;
   rig: CharacterRig;
   picture: HTMLImageElement;
   logo: HTMLImageElement | null;
@@ -329,7 +357,7 @@ interface Clip {
 async function loadClip(
   opts: WobbleVideoOptions,
   rig: CharacterRig,
-  festive: boolean,
+  audio: string | null,
   load: ImageLoader,
 ): Promise<Clip> {
   const { nickname, prose, pictureUrl, language } = opts;
@@ -348,7 +376,7 @@ async function loadClip(
     nickname,
     prose,
     language,
-    festive,
+    audio,
     rig,
     picture,
     logo,
@@ -565,11 +593,19 @@ async function recordClips(clips: Clip[], opts: RecordOptions): Promise<File> {
   };
   signal?.addEventListener('abort', onAbort);
   recorder.start();
-  // The voice comes as each ringing part's balloon goes up.
+  // Each part with a sound has it from its first frame; a voice comes as its
+  // balloon goes up.
   sound?.play(
     clips.flatMap((clip, i): SoundPart[] =>
-      clip.festive
-        ? [{ atMs: i * DURATION_MS, voice: clip.rig.voice, voiceAtMs: POINT_START_MS }]
+      clip.audio
+        ? [
+            {
+              atMs: i * DURATION_MS,
+              audio: clip.audio,
+              voice: clip.rig.voice,
+              voiceAtMs: POINT_START_MS,
+            },
+          ]
         : [],
     ),
   );

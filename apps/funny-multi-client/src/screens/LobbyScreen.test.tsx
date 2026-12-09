@@ -571,4 +571,17 @@ describe('a professional pack’s room (B-33)', () => {
     renderLobby({ pack: { ...DEV, on: false }, socketId: 's1', hostId: 's0' });
     expect(screen.queryByText('Dev Neuroslop Stories')).toBeNull();
   });
+
+  // B-35: the invitation dresses the join screen as the room is dressed.
+  it('puts the pack in the invitation while it is on, and not once it is off', () => {
+    const writeText = vi.fn((_text: string) => Promise.resolve());
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    renderLobby({ roomCode: 'WXYZ', pack: DEV });
+    fireEvent.click(screen.getByText('Copy link'));
+    expect(writeText.mock.calls[0]![0]).toMatch(/\?room=WXYZ&lang=en&pack=dev$/);
+    cleanup();
+    renderLobby({ roomCode: 'WXYZ', pack: { ...DEV, on: false } });
+    fireEvent.click(screen.getByText('Copy link'));
+    expect(writeText.mock.calls[1]![0]).toMatch(/\?room=WXYZ&lang=en$/);
+  });
 });

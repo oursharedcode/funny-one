@@ -135,9 +135,9 @@ export function packOffer(language: Language, now = Date.now()): RoomPack | null
 
 /**
  * The professional pack a room made from a `?pack=` link plays (B-33, owner
- * decisions 2026-12-07), or null: the link's pack, in a language it has
- * (English), switched on. It replaces the seasonal offer — one pack a room.
- * `PACK_ROOMS=off` turns these rooms ordinary too.
+ * decisions 2026-12-07), or null: the link's pack, in a language it has —
+ * every authored language since B-36 — switched on. It replaces the seasonal
+ * offer — one pack a room. `PACK_ROOMS=off` turns these rooms ordinary too.
  */
 export function proRoomPack(language: Language, link: unknown): RoomPack | null {
   if (process.env.PACK_ROOMS === 'off' || !isValidLanguage(language)) return null;

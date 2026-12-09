@@ -39,6 +39,8 @@
 // pack's name — the owner's English name, the same in every interface
 // language, so no catalogue grows — and the host's switch beside it. No
 // Christmas line, no Christmas invitation: Copy link invites as ever.
+// B-35: the invitation carries the pack while it is on (`&pack=`), for the
+// join screen's look.
 //
 // The cap banner is carried as-is. At T-3.2 it was inert — no server
 // `stats:get` handler, so the ack never fired and `isCapReached(null)` was
@@ -99,13 +101,19 @@ export default function LobbyScreen({ lobby, onLeave }: Props) {
     };
   }, []);
 
+  // B-33: one pack a room — a professional one, or the seasonal one.
+  const proPack =
+    lobby.pack && isProPackId(lobby.pack.id) ? { id: lobby.pack.id, on: lobby.pack.on } : null;
+  const christmasPack = proPack ? null : lobby.pack;
+
   // Carry the room language so the invitee's join screen renders in it from the
   // first paint (HomeScreen reads `?lang=`), and `&multi=1` for a
   // multi-language room (B-15) so that screen can tell the invitee to pick
-  // their own language first. The QR code encodes the same URL.
+  // their own language first. B-35: and `&pack=` while a professional pack is
+  // on, so that screen wears the pack's look. The QR code encodes the same URL.
   const joinUrl = `${homeUrl()}?room=${lobby.roomCode}&lang=${lobby.language}${
     lobby.multiLanguage ? '&multi=1' : ''
-  }`;
+  }${proPack?.on ? `&pack=${proPack.id}` : ''}`;
   const isHost = lobby.socketId === lobby.hostId;
   // The lobby holds people only: seat bots join at the start (Step 130).
   const bots = seatBotsNeeded(lobby.players.length);
@@ -133,11 +141,6 @@ export default function LobbyScreen({ lobby, onLeave }: Props) {
       flash();
     }
   }
-
-  // B-33: one pack a room — a professional one, or the seasonal one.
-  const proPack =
-    lobby.pack && isProPackId(lobby.pack.id) ? { id: lobby.pack.id, on: lobby.pack.on } : null;
-  const christmasPack = proPack ? null : lobby.pack;
 
   async function invite(): Promise<void> {
     const text = inviteText(isLanguage(i18n.language) ? i18n.language : 'en');

@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 // B-33 (owner decisions 2026-12-07) — the professional packs in rooms,
-// in-process: a `?pack=` link's room plays its pack (English only, one pack a
-// room, `PACK_ROOMS=off` included), every story the whole pack with its ending
+// in-process: a `?pack=` link's room plays its pack (in every language since
+// B-36, one pack a room, `PACK_ROOMS=off` included), every story the whole
+// pack with its ending
 // drawn and none golden, no paid code opens anything there, its link previews
 // as an ordinary room's, and the two counters take the packs.
 
@@ -83,17 +84,24 @@ afterEach(() => {
 });
 
 describe('a professional pack’s room (B-33)', () => {
-  it('plays the link’s pack in an English room, switched on, in place of Christmas', () => {
+  it('plays the link’s pack in a room of any language, switched on, in place of Christmas', () => {
     expect(makeRoom('dev').pack).toEqual({ id: 'dev', on: true, paid: false });
     expect(makeRoom('gis').pack).toEqual({ id: 'gis', on: true, paid: false });
+    // B-36: Christmas's languages and the three it skips alike.
+    for (const language of ['de', 'ru', 'ja', 'ta', 'yo', 'ar', 'he', 'fa'] as const) {
+      expect(makeRoom('gis', 2, language).pack, language).toEqual({
+        id: 'gis',
+        on: true,
+        paid: false,
+      });
+    }
   });
 
-  it('is an ordinary room, with its Christmas offer, in any other language or link', () => {
-    expect(makeRoom('dev', 3, 'de').pack).toEqual({ id: 'chr26', on: true, paid: false });
-    expect(makeRoom('dev', 3, 'ar').pack).toBeNull();
+  it('is an ordinary room, with its Christmas offer, for any other link', () => {
     for (const link of ['chr26', 'x26', 'DEV', 7, null, undefined]) {
       expect(makeRoom(link).pack, String(link)).toEqual({ id: 'chr26', on: true, paid: false });
     }
+    expect(makeRoom('x26', 3, 'ar').pack).toBeNull();
   });
 
   it('is ordinary with PACK_ROOMS=off', () => {

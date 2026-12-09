@@ -115,9 +115,11 @@ export const PRO_FORWARDS: readonly (readonly [id: string, name: string])[] = [
 ];
 
 /**
- * /dev/ and /gis/ (B-33): straight on to Funny Multi with the pack's link, in
- * English — the packs are English only. Without scripts, a link does the same.
- * Not in the sitemap: a door, not a page.
+ * /dev/ and /gis/ (B-33): straight on to Funny Multi with the pack's link.
+ * The door itself is English, as the packs' names are in every language; the
+ * game behind it opens in the visitor's own language since B-36 (owner
+ * decision F4 A), so the link names none. Without scripts, a link does the
+ * same. Not in the sitemap: a door, not a page.
  */
 export function renderProForward(id: string, name: string, assets: EntryAssets): string {
   const target = `${FM_ORIGIN}/?pack=${id}`;

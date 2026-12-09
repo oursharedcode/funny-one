@@ -5,18 +5,19 @@
 // rules that bring a pack into a room (Step 117): which room is offered one,
 // until when, and which of its stories are golden — or, in a game a code has
 // paid for, that every story is the pack's (Step 122). B-33 added the
-// professional packs, which only a link brings into a room (`proPackRoom`).
+// professional packs, which only a link brings into a room (`proPackRoom`),
+// and B-36 gave them every authored language, as the standard game has.
 
 import { POOLS } from '../pools/options.js';
-import { PROSE_SLOTS } from '../pools/schema.js';
+import { AUTHORED_LANGUAGES, PROSE_SLOTS } from '../pools/schema.js';
 import type { AnswerOption, AuthoredLanguage, PoolTextMap, SlotIndex } from '../pools/schema.js';
 import { POOL_TEXTS } from '../pools/text/index.js';
 import { CHR26_POOLS } from './chr26/options.js';
 import { CHR26_TEXTS } from './chr26/text/index.js';
 import { DEV_POOLS } from './dev/options.js';
-import { en as DEV_EN } from './dev/text/en.js';
+import { DEV_TEXTS } from './dev/text/index.js';
 import { GIS_POOLS } from './gis/options.js';
-import { en as GIS_EN } from './gis/text/en.js';
+import { GIS_TEXTS } from './gis/text/index.js';
 import { GOLDEN_STORIES, PACK_IDS, SEASONAL_PACK_IDS, isProPackId } from './schema.js';
 import type { PackConfigOf, PackId, ProPackId, SeasonalPackId, StoryContent } from './schema.js';
 
@@ -64,20 +65,25 @@ export const PACKS: { readonly [P in PackId]: PackConfigOf<P> } = {
     paidUntil: '2027-08-01',
     prices: { payid: 'A$2.60', sponsors: 'US$2' },
   },
-  // B-33 (owner decisions 2026-12-07): free, English, link only. The names are
-  // the owner's and stay English in every interface language.
+  // B-33 (owner decisions 2026-12-07): free, link only. Every authored
+  // language since B-36 (owner decisions F1 A and F4 A, 2026-12-09), as the
+  // standard game. The names are the owner's and stay English in every
+  // interface language; so do the tags under Home's title (B-35, owner request
+  // 2026-12-09; B-36 F5 A).
   dev: {
     id: 'dev',
     kind: 'pro',
     name: 'Dev Neuroslop Stories',
-    languages: ['en'],
+    tag: 'AI SLOP',
+    languages: AUTHORED_LANGUAGES,
     pools: DEV_POOLS,
   },
   gis: {
     id: 'gis',
     kind: 'pro',
     name: 'Funny Spatial Stories',
-    languages: ['en'],
+    tag: 'SPATIAL',
+    languages: AUTHORED_LANGUAGES,
     pools: GIS_POOLS,
   },
 };
@@ -102,8 +108,8 @@ export type PackTexts = Readonly<
 /** Each pack's display texts, in the languages drafted so far. */
 export const PACK_TEXTS: Readonly<Record<PackId, PackTexts>> = {
   chr26: CHR26_TEXTS,
-  dev: { en: DEV_EN },
-  gis: { en: GIS_EN },
+  dev: DEV_TEXTS,
+  gis: GIS_TEXTS,
 };
 
 /**
@@ -158,8 +164,8 @@ export function proGameContents(pack: ProPackId, storyCount: number): StoryConte
 /**
  * The professional pack a room made from `?pack=<id>` plays, or null (B-33,
  * owner decisions 2026-12-07): the link's pack when it names one and the room
- * is in a language the pack has, English today. A host who picked another
- * language plays the ordinary game; a seasonal pack's name is no link.
+ * is in a language the pack has — every authored language since B-36, so the
+ * room's language no longer turns it off. A seasonal pack's name is no link.
  */
 export function proPackRoom(link: unknown, language: AuthoredLanguage): ProPackId | null {
   return isProPackId(link) && packHasLanguage(link, language) ? link : null;

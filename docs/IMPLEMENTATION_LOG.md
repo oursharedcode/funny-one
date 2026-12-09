@@ -9558,9 +9558,179 @@ on phone and laptop, all ok — close both", 2026-12-09). B-33b and B-33c moved 
 
 ~~RESUME HERE (2026-12-09, after Step 143; pushed and deployed).~~ — carried into the note below.
 
-**RESUME HERE (2026-12-09, after Step 143; B-33b and B-33c closed).** B-33 to B-33c are closed
-and live, the game at image `funny-multi:f377ddc`. **Next:** B-27 (a)+(b) — drain and notice —
-its decisions D2–D7 taken 2026-12-09 (tasks.md), to land before the 24 December freeze if it
-can, else after 7 January. No deploys 24–26 December, 31 December–1 January or 6–7 January
-(#16). **Owed, the owner's:** itch.io support's reply; the real US$2 sponsorship (D4 of Step
-125); the live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.
+~~RESUME HERE (2026-12-09, after Step 143; B-33b and B-33c closed).~~ — carried into the note
+below.
+
+## Step 144 (tasks B-34, B-35) — a laugh in the packs' videos; every player's pack look, and the title's word (2026-12-09)
+
+**Owner decisions, 2026-12-09:** at /morning the agent proposed B-27 (a)+(b) with two more
+decisions, D8 (whether an ended room counts as live; recommended C, for 10 minutes after its end)
+and D9 (a game's start during a drain; recommended B), both still open. The owner asked instead
+for "music to the final downloadable video 4 or 5 seconds", with ten free-licence options for
+each of gis and dev, a funny melody or sound. The agent suggested 5.0 s, a clip's length, and ten
+CC0 or public-domain sounds a pack; the owner picked Kinoton's "Sitcom Laughter 9x, Small
+Audience" (Freesound 383207, CC0), "start 35 sec + length 5 sec", then "B, both": **E1 B**, start
+at 34.4 s so the laugh peaks 2.0–2.8 s, on the ending; **E2**, both packs, the 5 s clip and
+every part of the whole-game video (B-34). Mid-step, with a screenshot (B-35): an invited
+player's join screen wore the standard background; Home's name box goes ("Dev Neuroslop
+Stories", "Funny Spatial Stories") and the word "AI SLOP" or "SPATIAL" goes under "Multi". The
+same message asked for the packs in every language: B-36, Step 145.
+
+**Shipped (B-34):**
+
+- `apps/funny-multi-client/public/sounds/sitcom-laugh.mp3` (new): the recording from 34.4 s,
+  5.000 s, mono 44.1 kHz 96 kbps, 60,857 B, −19.0 LUFS like the bells, faded over its last 0.3 s;
+  precached with the app (`vite.config.ts`'s note).
+- `clipSound.ts`: `SITCOM_LAUGH_PATH`; a part's sound is a path, and `openClipSound(audioPaths,
+  voicePaths)` loads each file once — every one must load, as the bells had to. `recordWobble.ts`:
+  `WobbleVideoOptions.pro`; `clipAudio` gives a festive story the bells, a professional pack's
+  the laugh and any other none, in the 5 s clip and in every part of the whole-game video.
+  `RoomGallery.tsx` passes `pro` from the story's content.
+- README credits the laugh (Kinoton, Freesound, CC0 1.0); design §8.3 amended.
+
+**Shipped (B-35):**
+
+- **Shared and server:** `ProPackConfig.tag` — dev "AI SLOP", gis "SPATIAL", English in every
+  interface language. The join ack names the room's pack (`RoomJoinAck.pack`, §5 amended), as the
+  create ack has since Step 133.
+- **Client:** `Wordmark` takes a `tag`, the word on a pink tab under the title's end and inside
+  the heading ("Funny Multi AI SLOP"); Home's name box is gone. LobbyScreen's invitation — Copy
+  link, its QR code, the join screen's own QR code — carries `&pack=<id>` while the pack is on.
+  `proPack.ts`: `invitePack` dresses the join screen (the word, the pack's background), and
+  `proPackLink` ignores a `pack` beside `room`, so an invitation counts no `pro_view` and makes
+  none of the invitee's own rooms the pack's; App's `leaveJoinLink` takes it off the address with
+  the invitation. The join takes the room's pack from the ack, so the look runs on into the lobby
+  with no frame of squiggles. Design §5 and §8.6 amended.
+
+**Tests:** server 531 → 533 (`pack.socket.test.ts`: a joiner's ack says what the lobby then
+says, off too; a room with no pack says so). Client 786 → 803: Wordmark's tag; Home's word and
+the invitation's look, the join payload unchanged and the pack taken from the ack, an older
+server's ack, start-over; App: the look on an invitation's join screen and into its room, a lost
+seat's plain Home, a pack link's page kept; LobbyScreen's invitation with the pack on and off; the
+funnel's no visit for an invitation; the laugh in RoomGallery and recordWobble.
+
+**The local checks** (Chromium against the production build on 3000, the worker stand-in on 5185
+over the live library), both scripts gitignored:
+
+- `.screens/step144-check.mjs`, 54 of 54, for dev and gis: Home's word under "Multi", no name
+  box, the pack's background; the host's invitation `?room=…&lang=en&pack=<id>`; each guest's join
+  screen in the pack's look, never a frame of squiggles on the way into the lobby; a full
+  three-phone game. The whole-game videos 14.83 s and 14.93 s, opus, every part loudest at 2.4 s
+  (−11.5 dB); the clips 4.93 s and 4.94 s, loudest at 2.4 s (−11.3 dB). Counters: one
+  `pro_view` per pack, none for the four invitations, three `pro_game` each.
+- `.screens/step135-check.mjs A C`, 20 of 20: an ordinary story's clip is silent, with no audio
+  track; a paid one rings in every part.
+
+**Gates** (2026-12-09): clean before Step 145 began; the final run, of both steps on one tree,
+is in Step 145's entry.
+
+**Seen, not caused here:** a pack game's whole-game video counts as `fm_video` `base` on
+`/stats/`, as its beacon names no pack. Filed as B-33d.
+
+**Owed:** CI on the push; the deploy before the 24 December freeze (#16), the server's log read
+first for games in progress (B-27 has not landed); the owner's look on a phone — a dev or gis
+video's laugh, an invitation opened on a second phone — which closes B-34 and B-35; and the
+owner's answer on the lobby's pack name, the label of the host's switch: stay, or become the
+word too.
+
+## Step 145 (task B-36) — the professional packs in every language (2026-12-09)
+
+**Owner decisions, 2026-12-09 (on the plan: "F1 A, F2 A, F3 A, F4 A, F5 A, F6 A"):** **F1 A** all
+23 languages, ar, he and fa included — nothing in these packs is a festival; **F2 A** the agent
+drafts them, each file `needs-<code>-review` and on B-3's pile, and the owner reads the Russian
+before the deploy; **F3 A** each trade's own words in each language, often its English
+loanwords, every scene kept so the one set of pictures fits; **F4 A** a pack link opens in the
+visitor's own language, and the pack plays in any; **F5 A** the names and the title's word stay
+English; **F6 A** B-36 now, then B-27.
+
+**Shipped:**
+
+- **Texts:** `packages/shared/src/packs/{dev,gis}/text/<code>.ts` for the 22 other languages, 35
+  a file — 1,540 texts. ru is the agent's own, for the owner's read. The other 21 were drafted by
+  six agents by language family (fr, it, es-es, es-419, pt-br; de, uk; zh, yue, ja, ko; ar, he,
+  fa; hi, bn, ta, te; id, sw, yo), each to its language's base template and slot rules, the
+  reviewer's notes and the drafter's doubts in each file's header. The lead agent settled two:
+  zh's burnt-out senior is 被加班掏空, "hollowed out by overtime", not 被996掏空, a
+  labour-politics term too pointed for a work-safe pack; pt-br's outback is «sertão
+  australiano», as «outback» names a steakhouse chain to Brazilian ears. Local turns for a
+  reviewer's eye: the Friday release moves to the week's last working day (Thursday at five in
+  he, the week's last hour in ar and fa); ja and ko open every slot-4 text with an adverb, so the
+  template's と / 와(과) reads "with" and not "and".
+- **Registry:** `DEV_TEXTS` and `GIS_TEXTS` (`{dev,gis}/text/index.ts`) are keyed by every
+  `AuthoredLanguage`, so TypeScript refuses a missing one; `PACKS.dev` and `PACKS.gis` take
+  `languages: AUTHORED_LANGUAGES`, and `PACK_TEXTS` both maps. `proPackRoom` is unchanged — the
+  link's pack where the pack has the language — and now holds in every language.
+- **Client:** the pack link no longer forces English. The create screen starts in the link's
+  `&lang=`, else the device's language, as a plain Home does, and no flag turns the pack off.
+  Wordmark's tab sits under the title's reading end (`text-end`): the left in ar, he and fa.
+- **Comments brought up to date:** `rooms.ts` (`proRoomPack`), `proPack.ts`, the packs'
+  `schema.ts`, and the landing site's `/dev/` and `/gis/` door (`extra.ts`): the door stays
+  English, as the names are, and the game behind it opens in the visitor's language.
+- **Docs:** design §4.4 "Languages and texts" and §8.6 amended; B-36's decisions and state in
+  tasks.md; B-3's list gains the 21 × 70.
+
+**Tests:** shared 485 → 800. Every pack's texts now run through one per-language suite: ids,
+trimmed, at most 70 characters, unique in a slot, NFC, no punctuation of their own, the Russian,
+Ukrainian and Yoruba rules, each language's slot shapes, and every story told with nothing left
+over. Three new slot shapes: he slot 1 carries «ו», fa slot 1 opens with «با» and slot 4 ends in
+«ند», ar slot 1 leaves «و» to the template. The professional packs: every language theirs, the
+link's pack in every language, each id resolving to its language's own text. Client 803 → 804:
+Home keeps a pack link's `&lang=`, opens in the device's language, keeps the pack through de and
+ar and tells App so in every language (four tests in place of three English-only ones). Server,
+533 still: rooms in eight languages, ar, he and fa among them, play the link's pack, and an ar
+room's create ack says so (in place of "ignored in another language").
+
+**The local check** (`.screens/step145-check.mjs`, gitignored; Chromium at 320 × 640 against the
+production build on 3000, the worker stand-in on 5185 over the live library): 420 of 420. dev
+and gis, each in ru, ar and ta:
+
+- the pack link on a phone in that language opened Home in it (ar right to left), the word under
+  the title's reading end (the left in ar), the pack's background, nothing wider than 320 px;
+- `room:create` sent the language and the pack, and the invitation carried both
+  (`?room=…&lang=ar&pack=gis`); two guests' English phones read its join screen in the room's
+  language, in the pack's look;
+- every round offered exactly the pack's five options in that language, on every phone; no
+  reveal showed an English pack text; all three stories pictured and the pack's;
+- the 5 s clip: 4.7–4.9 s, with sound;
+- counters: one `pro_view` and three `pro_game` per pack and language, filed under ru, ar and ta.
+
+The texts' own checker (`.screens/step145-lint.mts`, gitignored) finds no problem in any of the
+46 files.
+
+**The owner's read of the Russian** (decision F2 A), from `.screens/step145/ru-stories.txt`
+(gitignored), the ten stories that use each of the 70 texts once: "ok tested", 2026-12-09, no
+change asked; both `ru.ts` headers and design §4.4 say so.
+
+**Gates** (2026-12-09):
+- typecheck 0, after one leftover type in `packs.test.ts`;
+- lint 0;
+- format:check clean, after prettier on `packs.test.ts`;
+- `npm test` outside the sandbox — site 555, client 804, server 533, funny-one 178, shared 800,
+  cloudflare 88. The full run had one server failure, `disconnect.socket.test.ts`'s "gives a
+  page back after the lobby's window a fresh connection": the known load flake of Step 27 on.
+  That file alone passed three times (21/21), and the server workspace alone 533/533.
+- `npm audit`: 17 (14 moderate, 3 high), all under the six ids accepted in Step 137; the
+  lockfile unchanged.
+- CI after the push.
+
+**Size:** the texts add about 100 KB to the client's code (1.2 MB of JavaScript in all); the
+precache is 83 entries, 1,711 KiB.
+
+**Owed:**
+- CI on the push;
+- the deploy, with Step 144's, then the owner's look in a language or two, which closes B-36;
+- B-3's native review of the 21 drafts. For B-3, seen here: the base Indonesian pool writes
+  «selasa» in lower case, where the pack capitalises day names as Indonesian spelling does.
+
+**RESUME HERE (2026-12-09, after Steps 144–145; pushed on the owner's word).** B-34 (the laugh),
+B-35 (every player's pack look, the title's word) and B-36 (the packs in every language) are code
+done and checked locally, in one commit, `Steps 144–145`; the owner read the Russian ("ok
+tested"). **Next:** that push's CI; the deploy before the 24 December freeze, the server's log
+read first for games in progress; the owner's look, which closes B-34 to B-36. Then B-27 (a)+(b)
+— drain and notice — its D2–D7 taken; **D8** (whether an ended room counts as live; recommended
+C, for 10 minutes after its end) and **D9** (a game's start during a drain; recommended B) are
+still the owner's. It lands before the freeze if it can, else after 7 January; B-33d (a pack
+game's video counted under its pack) waits behind it. No deploys 24–26 December, 31 December–1
+January or 6–7 January (#16). **Owed, the owner's:** the lobby's pack name (stay, or the word);
+itch.io support's reply; the real US$2 sponsorship (D4 of Step 125); the live-badge look; Funny
+Multi's trader confirmation before 1 Feb 2027.

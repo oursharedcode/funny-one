@@ -715,6 +715,8 @@ export async function buildServer({
           language: room.language,
           hostId: room.hostId,
           multiLanguage: room.multiLanguage,
+          // B-35: as the create ack does (Step 133).
+          pack: room.pack,
         });
         broadcastLobby(room);
       } catch (err) {

@@ -24,9 +24,10 @@
 // pack (chr26) is dated and sold: offered to every new room in its languages,
 // a free slice and one golden story, a paid code for the rest. A
 // **professional** pack (`dev`, `gis`) is free, undated and never offered
-// by itself: only a link (`?pack=dev`) puts one in a room, an English one,
-// where every story is the whole pack with its ending drawn (`pro`). Codes,
-// prices, sales and the Christmas dressing are the seasonal packs' alone.
+// by itself: only a link (`?pack=dev`) puts one in a room, in any authored
+// language since B-36 (English only before), where every story is the whole
+// pack with its ending drawn (`pro`). Codes, prices, sales and the Christmas
+// dressing are the seasonal packs' alone.
 
 import type { AnswerOption, AuthoredLanguage, SlotIndex } from '../pools/schema.js';
 
@@ -80,12 +81,17 @@ interface PackConfigBase {
   readonly pools: PackPools;
 }
 
-/** A professional pack (B-33): free, undated, English, link only. */
+/** A professional pack (B-33): free, undated, link only; every language since B-36. */
 export interface ProPackConfig extends PackConfigBase {
   readonly id: ProPackId;
   readonly kind: 'pro';
-  /** Its name as the link's Home screen shows it, in every interface language. */
+  /** Its name as the lobby's switch shows it, in every interface language. */
   readonly name: string;
+  /**
+   * B-35 (owner request 2026-12-09): the word under Home's "Funny Multi" while
+   * a room made or joined there plays the pack, in every interface language.
+   */
+  readonly tag: string;
 }
 
 /** A seasonal pack: dated and sold (B-29). */

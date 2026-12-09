@@ -553,11 +553,14 @@ describe('the clip’s sound: sleigh bells and the ho-ho-ho', () => {
   const TRACK = { kind: 'audio', id: 'sound' } as unknown as MediaStreamTrack;
   const BELLS_BYTES = new ArrayBuffer(8);
   const VOICE_BYTES = new ArrayBuffer(4);
+  const LAUGH_BYTES = new ArrayBuffer(6);
   const BELLS = { duration: 5 };
   const VOICE = { duration: 1.5 };
+  const LAUGH = { duration: 5 };
   // The audio clock when the recording starts.
   const NOW = 2;
   let contexts: FakeAudioContext[];
+  let canvas: Canvas2DStub;
   let stream: { addTrack: ReturnType<typeof vi.fn>; removeTrack: ReturnType<typeof vi.fn> };
   let fetchMock: ReturnType<typeof vi.fn>;
   let recorderMimes: string[];
@@ -586,6 +589,7 @@ describe('the clip’s sound: sleigh bells and the ho-ho-ho', () => {
     close = vi.fn(() => Promise.resolve());
     decodeAudioData = vi.fn((bytes: ArrayBuffer) => {
       if (bytes === BELLS_BYTES) return Promise.resolve(BELLS);
+      if (bytes === LAUGH_BYTES) return Promise.resolve(LAUGH);
       if (voice === 'there') return Promise.resolve(VOICE);
       return Promise.reject(new Error('EncodingError'));
     });
@@ -626,7 +630,7 @@ describe('the clip’s sound: sleigh bells and the ho-ho-ho', () => {
   }
 
   beforeEach(() => {
-    installCanvasStub();
+    canvas = installCanvasStub();
     installRecorderEnv();
     contexts = [];
     recorderMimes = [];
@@ -642,10 +646,8 @@ describe('the clip’s sound: sleigh bells and the ho-ho-ho', () => {
     fetchMock = vi.fn((url: string) => {
       const isVoice = url.includes('ho-ho-ho');
       if (isVoice && voice === 'missing') return Promise.resolve({ ok: false, status: 404 });
-      return Promise.resolve({
-        ok: true,
-        arrayBuffer: () => Promise.resolve(isVoice ? VOICE_BYTES : BELLS_BYTES),
-      });
+      const bytes = isVoice ? VOICE_BYTES : url.includes('laugh') ? LAUGH_BYTES : BELLS_BYTES;
+      return Promise.resolve({ ok: true, arrayBuffer: () => Promise.resolve(bytes) });
     });
     vi.stubGlobal('fetch', fetchMock);
   });
@@ -758,6 +760,49 @@ describe('the clip’s sound: sleigh bells and the ho-ho-ho', () => {
     expect(file.type).toBe('video/webm;codecs=vp9');
   });
 
+  // B-34 (owner decisions 2026-12-09): a professional pack's story laughs — a
+  // small studio audience — under the monkey, who has no voice of its own.
+  it('laughs in a professional pack’s story, with the monkey and no voice', async () => {
+    const file = await buildWobbleVideoFile({
+      ...story,
+      pro: true,
+      ending: { pictureUrl: null, text: 'The build fell over.' },
+    });
+    expect(contexts).toHaveLength(1);
+    const ctx = contexts[0]!;
+    expect(ctx.resume).toHaveBeenCalled();
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual(['/sounds/sitcom-laugh.mp3']);
+    expect(stream.addTrack).toHaveBeenCalledWith(TRACK);
+    expect(file.type).toBe('video/webm;codecs=vp9,opus');
+    expect(ctx.sources).toHaveLength(1);
+    expect(ctx.gains).toHaveLength(0);
+    const laugh = ctx.playing(LAUGH)!;
+    expect(laugh.connect).toHaveBeenCalledWith(ctx.destination);
+    expect(laugh.connect).toHaveBeenCalledWith(ctx.streamDestination);
+    // From the clip's first frame, and stopped with it.
+    expect(laugh.start.mock.calls).toEqual([[]]);
+    expect(laugh.stop).toHaveBeenCalledTimes(1);
+    expect(ctx.close).toHaveBeenCalledTimes(1);
+    expect(monkeyDraws(canvas).length).toBeGreaterThan(0);
+    expect(balloons(canvas, 'ha-ha')).toBeGreaterThan(0);
+    expect(balloons(canvas, 'ho-ho-ho')).toBe(0);
+  });
+
+  it('opens a professional pack’s sound inside the tap too', async () => {
+    const recording = buildWobbleVideoFile({ ...story, pro: true, ending: null });
+    expect(contexts).toHaveLength(1);
+    await recording;
+  });
+
+  it('records a professional pack’s clip silent when the laugh cannot be fetched', async () => {
+    fetchMock.mockImplementation(() => Promise.resolve({ ok: false, status: 404 }));
+    const file = await buildWobbleVideoFile({ ...story, pro: true, ending: null });
+    expect(stream.addTrack).not.toHaveBeenCalled();
+    expect(file.type).toBe('video/webm;codecs=vp9');
+    expect(contexts[0]!.createBufferSource).not.toHaveBeenCalled();
+    expect(contexts[0]!.close).toHaveBeenCalledTimes(1);
+  });
+
   it('records a silent clip when the bells cannot be fetched, voice or no voice', async () => {
     fetchMock.mockImplementation((url: string) =>
       url.includes('ho-ho-ho')
@@ -834,7 +879,10 @@ describe('the whole-game video', () => {
     resume = (): Promise<void> => Promise.resolve();
     close = (): Promise<void> => Promise.resolve();
     decodeAudioData = (bytes: ArrayBuffer): Promise<unknown> =>
-      Promise.resolve({ name: bytes.byteLength === 4 ? 'voice' : 'bells', duration: 1 });
+      Promise.resolve({
+        name: { 4: 'voice', 6: 'laugh' }[bytes.byteLength] ?? 'bells',
+        duration: 1,
+      });
     createMediaStreamDestination = (): unknown => ({
       stream: { getAudioTracks: () => [TRACK] },
     });
@@ -872,7 +920,10 @@ describe('the whole-game video', () => {
       vi.fn((url: string) =>
         Promise.resolve({
           ok: true,
-          arrayBuffer: () => Promise.resolve(new ArrayBuffer(url.includes('ho-ho-ho') ? 4 : 8)),
+          arrayBuffer: () =>
+            Promise.resolve(
+              new ArrayBuffer(url.includes('ho-ho-ho') ? 4 : url.includes('laugh') ? 6 : 8),
+            ),
         }),
       ),
     );
@@ -936,6 +987,18 @@ describe('the whole-game video', () => {
       '/sounds/ho-ho-ho-santa.mp3',
     ]);
     expect(toCanvas).toHaveBeenCalledWith(expect.anything(), XMAS_URL, expect.anything());
+  });
+
+  // B-34: a professional pack's game laughs in every part, with no voice.
+  it('laughs in every part of a professional pack’s game', async () => {
+    await buildGameVideoFile({ stories: stories.map((s) => ({ ...s, pro: true })), footer });
+    expect(contexts).toBe(1);
+    expect(starts).toEqual([
+      { buffer: 'laugh', args: [] },
+      { buffer: 'laugh', args: [7] },
+      { buffer: 'laugh', args: [12] },
+    ]);
+    expect(vi.mocked(fetch).mock.calls.map(([url]) => url)).toEqual(['/sounds/sitcom-laugh.mp3']);
   });
 
   it('leaves out a story whose picture cannot be had', async () => {

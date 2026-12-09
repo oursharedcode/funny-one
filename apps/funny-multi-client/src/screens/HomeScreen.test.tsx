@@ -871,61 +871,88 @@ describe('a professional pack’s link (B-33)', () => {
     __resetPackCodeForTest();
   });
 
-  it('names the pack, starts in English and sends it with room:create, not the code', async () => {
+  /** The pack's word under the title (B-35), or null for none. */
+  function tag(): string | null {
+    const word = screen.getByRole('heading', { level: 1 }).querySelector('[data-pro-pack]');
+    return word ? `${(word as HTMLElement).dataset.proPack}: ${word.textContent}` : null;
+  }
+
+  it('puts the pack’s word under the title, keeps the link’s language and sends the pack with room:create, not the code', async () => {
+    // B-36 (F4 A): the link's `&lang=` wins, as on a plain Home; until then a
+    // pack link switched the screen to English.
     setUrl('?pack=dev&lang=ru');
     rememberPackCode(CODE);
-    await act(async () => {
-      await i18n.changeLanguage('ru');
-    });
     const { onJoined, onChristmas } = renderHome();
     await act(async () => {});
-    expect(i18n.language).toBe('en');
-    expect(screen.getByText('Dev Neuroslop Stories')).toBeTruthy();
+    expect(i18n.language).toBe('ru');
+    expect(tag()).toBe('dev: AI SLOP');
+    // B-35: the word, not the pack's name, says it on Home — English in a
+    // Russian interface too (B-36 F5 A).
+    expect(screen.queryByText('Dev Neuroslop Stories')).toBeNull();
     expect(screen.queryByText(CODE)).toBeNull();
     expect(onChristmas).toHaveBeenLastCalledWith(false);
 
     typeNickname('hostie');
-    fireEvent.click(screen.getByText('Create room'));
+    fireEvent.click(screen.getByText(i18n.t('home.create')));
     const [payload] = socketMock.onlyEmitOf('room:create').args;
-    expect(payload).toMatchObject({ language: 'en', pack: 'dev' });
+    expect(payload).toMatchObject({ language: 'ru', pack: 'dev' });
     expect(payload).not.toHaveProperty('code');
     const pack = { id: 'dev', on: true, paid: false };
     socketMock.ackFor('room:create')({ roomCode: 'WXYZ', socketId: 's1', pack });
-    expect(onJoined.mock.calls[0][0]).toMatchObject({ language: 'en', pack });
+    expect(onJoined.mock.calls[0][0]).toMatchObject({ language: 'ru', pack });
   });
 
-  it('turns the pack off in another language, and on again in English', async () => {
+  it('opens in the device’s language, not English (B-36)', async () => {
+    await act(async () => {
+      await i18n.changeLanguage('ko');
+    });
     setUrl('?pack=gis');
     renderHome();
-    expect(screen.getByText('Funny Spatial Stories')).toBeTruthy();
-    await chooseContentLanguage('de');
-    expect(screen.queryByText('Funny Spatial Stories')).toBeNull();
+    await act(async () => {});
+    expect(i18n.language).toBe('ko');
+    expect(tag()).toBe('gis: SPATIAL');
     typeNickname('hostie');
-    fireEvent.click(screen.getByText(/./, { selector: 'button.bg-pink-500' }));
-    expect(socketMock.onlyEmitOf('room:create').args[0]).not.toHaveProperty('pack');
-    socketMock.reset();
-    await chooseContentLanguage('en');
-    expect(screen.getByText('Funny Spatial Stories')).toBeTruthy();
+    fireEvent.click(screen.getByText(i18n.t('home.create')));
+    expect(socketMock.onlyEmitOf('room:create').args[0]).toMatchObject({
+      language: 'ko',
+      pack: 'gis',
+    });
+  });
+
+  it('keeps the pack on whatever language the host picks (B-36)', async () => {
+    setUrl('?pack=gis');
+    renderHome();
+    expect(tag()).toBe('gis: SPATIAL');
+    await chooseContentLanguage('de');
+    expect(tag()).toBe('gis: SPATIAL');
+    await chooseContentLanguage('ar');
+    expect(tag()).toBe('gis: SPATIAL');
+    typeNickname('hostie');
+    fireEvent.click(screen.getByText(i18n.t('home.create')));
+    expect(socketMock.onlyEmitOf('room:create').args[0]).toMatchObject({
+      language: 'ar',
+      pack: 'gis',
+    });
   });
 
   // B-33b: App shows the pack's own background while Home says so.
-  it('tells App the pack for its background, and no pack in another language', async () => {
+  it('tells App the pack for its background, in every language', async () => {
     setUrl('?pack=gis');
     const onProPack = vi.fn();
     render(<HomeScreen onJoined={vi.fn()} onProPack={onProPack} />);
     expect(onProPack).toHaveBeenLastCalledWith('gis');
     await chooseContentLanguage('de');
-    expect(onProPack).toHaveBeenLastCalledWith(null);
-    await chooseContentLanguage('en');
+    await chooseContentLanguage('he');
     expect(onProPack).toHaveBeenLastCalledWith('gis');
+    expect(onProPack).not.toHaveBeenCalledWith(null);
   });
 
-  it('tells App no pack on a join link or a plain Home', () => {
-    setUrl('?room=ABCD&pack=dev');
+  it('tells App no pack on a plain join link or a plain Home', () => {
+    setUrl('?room=ABCD&lang=en');
     const onProPack = vi.fn();
     const join = render(<HomeScreen onJoined={vi.fn()} onProPack={onProPack} />);
     expect(onProPack).toHaveBeenCalledWith(null);
-    expect(onProPack).not.toHaveBeenCalledWith('dev');
+    expect(onProPack).toHaveBeenCalledTimes(1);
     join.unmount();
     __resetProPackForTest();
     setUrl('');
@@ -935,14 +962,92 @@ describe('a professional pack’s link (B-33)', () => {
     expect(onProPack).toHaveBeenCalledTimes(1);
   });
 
-  it('ignores a link that names no professional pack, and a join link', () => {
+  it('ignores a link that names no professional pack', () => {
     setUrl('?pack=chr26');
     const first = render(<HomeScreen onJoined={vi.fn()} />);
     expect(document.querySelector('[data-pro-pack]')).toBeNull();
     first.unmount();
     __resetProPackForTest();
-    setUrl('?room=ABCD&pack=dev');
+    setUrl('?room=ABCD&pack=chr26');
     renderHome();
     expect(document.querySelector('[data-pro-pack]')).toBeNull();
+  });
+});
+
+// B-35 (owner request 2026-12-09): a pack room's invitation dresses the join
+// screen as the room is dressed, and does nothing else.
+describe('a professional pack room’s invitation (B-35)', () => {
+  beforeEach(() => {
+    __resetProPackForTest();
+  });
+  afterEach(() => {
+    __resetProPackForTest();
+  });
+
+  function word(): string | null {
+    const tag = screen.getByRole('heading', { level: 1 }).querySelector('[data-pro-pack]');
+    return tag ? `${(tag as HTMLElement).dataset.proPack}: ${tag.textContent}` : null;
+  }
+
+  it('puts the pack’s word under the title of the join screen and tells App the pack', () => {
+    setUrl('?room=ABCD&lang=en&pack=gis');
+    const onProPack = vi.fn();
+    render(<HomeScreen onJoined={vi.fn()} onProPack={onProPack} />);
+    expect(screen.getByText('Join room')).toBeTruthy();
+    expect(word()).toBe('gis: SPATIAL');
+    expect(onProPack).toHaveBeenLastCalledWith('gis');
+  });
+
+  it('joins as any invitation does, and takes the pack from the room, not the link', () => {
+    setUrl('?room=ABCD&lang=en&pack=dev');
+    const { onJoined } = renderHome();
+    typeNickname('guestie');
+    fireEvent.click(screen.getByText('Join room'));
+    expect(socketMock.onlyEmitOf('room:join').args[0]).toEqual({
+      roomCode: 'ABCD',
+      nickname: 'guestie',
+    });
+    // The host has switched the pack off since the invitation went out.
+    const pack = { id: 'dev', on: false, paid: false };
+    socketMock.ackFor('room:join')({
+      socketId: 's2',
+      hostId: 's1',
+      language: 'en',
+      multiLanguage: false,
+      players: [],
+      pack,
+    });
+    expect(onJoined.mock.calls[0][0]).toMatchObject({ roomCode: 'ABCD', pack });
+  });
+
+  it("starts with no pack when an older server's join ack has none: the lobby brings it", () => {
+    setUrl('?room=ABCD&lang=en&pack=dev');
+    const { onJoined } = renderHome();
+    typeNickname('guestie');
+    fireEvent.click(screen.getByText('Join room'));
+    socketMock.ackFor('room:join')({
+      socketId: 's2',
+      hostId: 's1',
+      language: 'en',
+      multiLanguage: false,
+      players: [],
+    });
+    expect(onJoined.mock.calls[0][0]).toMatchObject({ pack: null });
+  });
+
+  it('makes none of the invitee’s own rooms the pack’s', () => {
+    setUrl('?room=ABCD&lang=en&pack=dev');
+    const onProPack = vi.fn();
+    render(<HomeScreen onJoined={vi.fn()} onProPack={onProPack} />);
+    typeNickname('guestie');
+    fireEvent.click(screen.getByText('Join room'));
+    socketMock.ackFor('room:join')({ error: { code: 'ROOM_NOT_FOUND', message: 'gone' } });
+    fireEvent.click(screen.getByText('Create a new room'));
+
+    expect(screen.getByText('Create room')).toBeTruthy();
+    expect(word()).toBeNull();
+    expect(onProPack).toHaveBeenLastCalledWith(null);
+    fireEvent.click(screen.getByText('Create room'));
+    expect(socketMock.onlyEmitOf('room:create').args[0]).not.toHaveProperty('pack');
   });
 });

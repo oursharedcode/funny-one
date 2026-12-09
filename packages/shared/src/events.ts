@@ -251,6 +251,9 @@ export type RoomJoinAck =
       hostId: string;
       // B-15: the joiner keeps its own language instead of taking `language`.
       multiLanguage: boolean;
+      // B-35: the room's pack, as the create ack says it (Step 133), so the
+      // joiner's first lobby already wears the look its join screen wore.
+      pack: RoomPack | null;
     };
 
 // Host only, lobby only (Step 117): the Christmas switch. Ignored in a room

@@ -610,6 +610,54 @@ describe("a professional pack's background", () => {
     expect(background()).toBe('dev');
   });
 
+  /** An invitation's join screen, then the join, as the server acks it (B-35). */
+  function joinByInvitation(link: string, pack: typeof DEV_ON | null) {
+    setUrl(link);
+    const view = render(<App />);
+    const before = background();
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'joiner' } });
+    fireEvent.click(screen.getByText('Join room'));
+    socketMock.ackFor('room:join')({
+      socketId: 's2',
+      hostId: 's1',
+      language: 'en',
+      multiLanguage: false,
+      players: [HOST],
+      pack,
+    });
+    return { ...view, before };
+  }
+
+  // B-35: the invitation carries the pack, so its join screen wears the look,
+  // and the join ack keeps it on into the room with no frame of squiggles.
+  it("shows on an invitation's join screen, and on into its room", async () => {
+    const { container, before } = joinByInvitation('?room=WXYZ&lang=en&pack=dev', DEV_ON);
+    expect(before).toBe('dev');
+    await settle();
+    expect(phases(container)).toEqual(['lobby']);
+    expect(background()).toBe('dev');
+  });
+
+  it('goes with the invitation when the seat is lost: Home is a plain one', async () => {
+    const { container } = joinByInvitation('?room=WXYZ&lang=en&pack=gis', GIS_ON);
+    await settle();
+    socketMock.fire('connect', undefined);
+    await settle();
+    expect(phases(container)).toEqual(['home']);
+    expect(window.location.search).toBe('');
+    expect(background()).toBe('doodle');
+  });
+
+  it("stays with a pack link's page when its seat is lost", async () => {
+    const { container } = createPackRoom('?pack=dev', DEV_ON);
+    await settle();
+    socketMock.fire('connect', undefined);
+    await settle();
+    expect(phases(container)).toEqual(['home']);
+    expect(window.location.search).toBe('?pack=dev');
+    expect(background()).toBe('dev');
+  });
+
   it('keeps the squiggles on a plain Home, and in a room of no pack or of the Christmas one', async () => {
     const home = render(<App />);
     expect(background()).toBe('doodle');

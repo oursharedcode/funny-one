@@ -53,6 +53,10 @@ Font License (`public/fonts/OFL.txt`). Funny Multi's sleigh bells
 `apps/funny-family-site/public/media/sleigh-bells.mp3`) are cut from
 [Sleigh bells.wav](https://commons.wikimedia.org/wiki/File:Sleigh_bells.wav) by The Midnite Wolf,
 dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+The laugh of the professional packs' videos (`public/sounds/sitcom-laugh.mp3`) is five seconds cut
+from [Sitcom Laughter 9x, Small Audience](https://freesound.org/people/Kinoton/sounds/383207/) by
+Kinoton, dedicated to the public domain under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 The reindeer and the Santa of its Christmas video (`public/reindeer/`, `public/santa/`) are this
 project's own drawings, under the repo's licence. Most pictures in the professional packs'
 backgrounds (`public/backgrounds/dev.svg`, `public/backgrounds/gis.svg`) are, or are built from,

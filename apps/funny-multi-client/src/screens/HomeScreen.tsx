@@ -57,12 +57,19 @@
 // long, until the next room is made or joined.
 //
 // B-33 (owner decisions 2026-12-07): a professional pack's link (`?pack=dev`,
-// proPack.ts) starts the create screen in English and names the pack under the
-// subtitle; Create sends it, and the room plays the whole pack. Another
-// language turns it off — the name goes, the room is an ordinary one (with
-// its Christmas offer, if any) — and English brings it back. While it is on,
-// no Christmas dressing shows and no paid code goes with the room: one pack a
-// room.
+// proPack.ts) names the pack on the create screen; Create sends it, and the
+// room plays the whole pack. While it is on, no Christmas dressing shows and
+// no paid code goes with the room: one pack a room. Since B-36 (owner
+// decisions F1 A and F4 A, 2026-12-09) the packs play in every language, so
+// the link opens in the visitor's own language, as a plain Home does, and no
+// flag turns the pack off; until then it opened in English and another
+// language made the room an ordinary one.
+//
+// B-35 (owner request 2026-12-09): the pack's word ("AI SLOP", "SPATIAL") sits
+// under the title instead of its name under the subtitle, and a pack room's
+// invitation (`&pack=`, proPack.ts `invitePack`) dresses the join screen the
+// same way — the word and the pack's background — so the invited player sees
+// the room's look from the first screen.
 
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -80,7 +87,7 @@ import { hasAnyRail } from '../support';
 import { CONTENT_LANGUAGES, isAuthoredLanguage } from '../storyLanguage';
 import { forgetPackCode, giftArrival, linkCodeRefused, readPackCode } from '../packCode';
 import { lastPaidDay } from '../packDay';
-import { proPackLink } from '../proPack';
+import { invitePack, proPackLink } from '../proPack';
 import {
   LANGUAGES,
   NICKNAME_MAX,
@@ -152,13 +159,11 @@ export default function HomeScreen({
   // the interface's (the device's since Step 88), so the flag shown pressed is
   // the language on screen.
   const [language, setLanguage] = useState<AuthoredLanguage>(
-    proLink
-      ? 'en'
-      : isAuthoredLanguage(urlLang)
-        ? urlLang
-        : isAuthoredLanguage(i18n.language)
-          ? i18n.language
-          : 'en',
+    isAuthoredLanguage(urlLang)
+      ? urlLang
+      : isAuthoredLanguage(i18n.language)
+        ? i18n.language
+        : 'en',
   );
   const [multiLanguage, setMultiLanguage] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -173,6 +178,10 @@ export default function HomeScreen({
   const liveCode = packCode && isPackPaid(packCode.pack, Date.now()) ? packCode : null;
   // B-33: the professional pack a room created now would play.
   const proPack = mode === 'create' ? proPackRoom(proLink, language) : null;
+  // B-35: the pack of the room an invitation asks to join, for its look alone.
+  const joinPack = mode === 'join' ? invitePack(params) : null;
+  // The pack whose look Home wears: its word under the title, its background.
+  const lookPack = proPack ?? joinPack;
   // B-29: the Christmas dressing, while a new room here gets the free pack.
   const christmas =
     mode === 'create' && proPack === null && packForRoom(language, Date.now()) !== null;
@@ -182,16 +191,15 @@ export default function HomeScreen({
   // B-33b: and the pack, for App's background — before the paint, so a pack's
   // link opens on its own background, not on a frame of squiggles first.
   useLayoutEffect(() => {
-    onProPack(proPack);
-  }, [proPack, onProPack]);
+    onProPack(lookPack);
+  }, [lookPack, onProPack]);
 
   // When the invite link carries the room language (`?room=CODE&lang=ru`),
   // render the join screen in that language immediately rather than waiting for
   // the join ack to arrive.
   useEffect(() => {
-    if (proLink) void i18n.changeLanguage('en');
-    else if (isLanguage(urlLang)) void i18n.changeLanguage(urlLang);
-  }, [proLink, urlLang, i18n]);
+    if (isLanguage(urlLang)) void i18n.changeLanguage(urlLang);
+  }, [urlLang, i18n]);
 
   // Create mode is the host's screen (spec §8) — fetch server stats once so
   // the host sees the open-room counter and the day's image usage (§13, §15),
@@ -324,7 +332,10 @@ export default function HomeScreen({
         multiLanguage: multi,
         myLanguage,
         players: ack.players,
-        pack: null,
+        // B-35: the room's pack, so the look the invitation gave the join
+        // screen carries on. An older server's ack has none: the lobby:update
+        // after it brings it.
+        pack: ack.pack ?? null,
       });
     });
   }
@@ -349,17 +360,9 @@ export default function HomeScreen({
     >
       {christmas && <ChristmasLights />}
       {hasAnyRail(support) && <SupportHeart onOpen={onOpenSupport} />}
-      <Wordmark />
+      <Wordmark tag={lookPack ? { pack: lookPack, text: PACKS[lookPack].tag } : null} />
       <p className="text-center text-gray-700">{t('home.subtitle')}</p>
       {christmas && <ChristmasPeek />}
-      {proPack && (
-        <p
-          className="w-full break-words rounded border-2 border-pink-300 bg-white p-3 text-center font-display text-xl font-semibold text-pink-600"
-          data-pro-pack={proPack}
-        >
-          {PACKS[proPack].name}
-        </p>
-      )}
       {/* Step 134: a gift link brought this visit; the pack card follows below. */}
       {liveCode && giftArrival() && (
         <p
@@ -557,13 +560,13 @@ export default function HomeScreen({
           {/* Mirror the lobby's QR pattern: show the same join link as a QR
               so a joiner can pass their phone to nearby friends instead of
               re-typing the room code or chasing a fresh link. The encoded
-              URL preserves `?lang=` and `&multi=1` when present, matching
-              LobbyScreen. */}
+              URL preserves `?lang=`, `&multi=1` and (B-35) `&pack=` when
+              present, matching LobbyScreen. */}
           <div className="flex flex-col items-center gap-2 rounded bg-white p-4">
             <QRCode
               value={`${homeUrl()}?room=${urlRoom}${urlLang ? `&lang=${urlLang}` : ''}${
                 urlMulti ? '&multi=1' : ''
-              }`}
+              }${joinPack ? `&pack=${joinPack}` : ''}`}
               size={160}
             />
             <p className="text-xs text-gray-600">{t('lobby.qrCaption')}</p>

@@ -3,8 +3,9 @@
 // Pack validation suite (DD-16, FM-PACK-1..5, design §4.4): pools.test.ts's
 // rules held against every pack, plus the pack's own — five options a slot, ids
 // in the pack's namespace and never a base id, an aftermath on every ending, a
-// slice that never touches the picture. Then the Christmas 2026 edition's
-// drafted texts against the base templates' rules, and `optionsFor`.
+// slice that never touches the picture. Then every pack's drafted texts — the
+// Christmas 2026 edition's 20 languages, the professional packs' 23 (B-36) —
+// against the base templates' rules, and `optionsFor`.
 //
 // Then the rules that bring a pack into a room (Step 117): the dates
 // (FM-PACK-6), which room is offered it, the golden story, and the
@@ -33,10 +34,9 @@ import {
   SLOTS,
   VISUAL_SLOTS,
 } from '../pools/schema.js';
-import type { OptionId, SlotIndex } from '../pools/schema.js';
+import type { AuthoredLanguage, OptionId, SlotIndex } from '../pools/schema.js';
 import { POOL_TEXTS } from '../pools/text/index.js';
 import { CHR26_TEXTS } from './chr26/text/index.js';
-import type { Chr26DraftedLanguage } from './chr26/text/index.js';
 import {
   CHR26_LANGUAGES,
   PACKS,
@@ -101,6 +101,12 @@ describe('the pack registry (DD-16)', () => {
 
   it("has the Christmas 2026 edition's texts in every one of its languages (Step 118)", () => {
     expect(Object.keys(CHR26_TEXTS).sort()).toEqual([...CHR26_LANGUAGES].sort());
+  });
+
+  it("has the professional packs' texts in every authored language (B-36)", () => {
+    for (const id of PRO_PACK_IDS) {
+      expect(Object.keys(PACK_TEXTS[id]).sort(), id).toEqual([...AUTHORED_LANGUAGES].sort());
+    }
   });
 
   it('has texts only in languages the pack is offered in', () => {
@@ -197,16 +203,63 @@ describe.each(PACK_IDS)('%s ids and fragments (FM-PACK-1..3)', (packId) => {
 });
 
 // ---------------------------------------------------------------------------
-// The Christmas 2026 edition's display texts — drafts for the owner's edit
+// Every pack's display texts — drafts for the owner's edit and B-3's review
 // ---------------------------------------------------------------------------
 
-describe("the Christmas 2026 edition's texts (FM-POOL-3/4, B-29)", () => {
-  const pools = PACKS.chr26.pools;
+// The base templates' mechanical rules, as each pools/text/<language>.ts
+// header sets them out: the word a slot must open or close with so that the
+// template's own glue words read (Step 118; he, fa and ar since B-36, the
+// first pack in those three). The grammar beyond is B-3's native review.
+const SHAPES: readonly (readonly [AuthoredLanguage, SlotIndex, string, RegExp])[] = [
+  ['de', 1, 'leaves «mit» to the template', /^(?!mit )/],
+  ['fr', 1, 'leaves «avec» to the template', /^(?!avec )/],
+  ['it', 1, 'leaves «con» to the template', /^(?!con )/],
+  ['es-es', 1, 'leaves «con» to the template', /^(?!con )/],
+  ['es-419', 1, 'leaves «con» to the template', /^(?!con )/],
+  ['pt-br', 1, 'leaves «com» to the template', /^(?!com )/],
+  ['id', 1, 'leaves «bersama» to the template', /^(?!bersama )/],
+  ['id', 5, 'opens with its own connective', /^(untuk|karena|demi|supaya|agar) /],
+  ['sw', 1, 'leaves «na» to the template', /^(?!(pamoja )?na )/],
+  ['sw', 4, 'is a wali- verb', /^wali/],
+  ['sw', 5, 'opens with its own connective', /^(ili|kwa sababu|kwa ajili ya) /],
+  ['yo', 5, 'opens with its own connective', /^(láti|nítorí|kí) /],
+  ['uk', 1, 'opens with «з», «із» or «зі»', /^(з|із|зі) /],
+  ['uk', 6, 'is a clause of three words or more', /^\S+\s+\S+\s+\S+/],
+  ['ko', 2, 'leaves «에서» to the template', /(?<!에서)$/],
+  ['ko', 4, 'is a connective «-고» form', /고$/],
+  ['ja', 2, 'leaves «で» to the template', /(?<!で)$/],
+  ['ja', 4, 'is a て-form', /[てで]$/],
+  ['zh', 1, 'opens with «和» or «跟»', /^[和跟]/],
+  ['zh', 2, 'leaves «在» to the template', /^(?!在)/],
+  ['zh', 4, 'carries «了»', /了/],
+  ['zh', 5, 'opens with «为了» or «因为»', /^(为了|因为)/],
+  ['yue', 1, 'opens with «同»', /^同/],
+  ['yue', 2, 'leaves «喺» to the template', /^(?!喺)/],
+  ['yue', 4, 'is completed with «咗» or «晒»', /[咗晒]/],
+  ['yue', 5, 'opens with «為咗» or «因為»', /^(為咗|因為)/],
+  ['hi', 0, 'closes with «ने»', / ने$/],
+  ['hi', 1, 'closes with «के साथ»', / के साथ$/],
+  ['hi', 5, 'closes with «के लिए» or «के नाते»', / के (लिए|नाते)$/],
+  ['ta', 1, 'closes with «-உடன்»', /டன்$/],
+  ['ta', 4, 'closes with «-ார்கள்»', /ார்கள்$/],
+  ['te', 1, 'closes with «-తో కలిసి»', /తో కలిసి$/],
+  ['te', 4, 'closes with «-ఆరు»', /ారు$/],
+  ['bn', 1, 'closes with «সাথে»', / সাথে$/],
+  ['bn', 4, 'is a simple past in «-ল»', /ল$/],
+  ['he', 1, 'carries its own «ו»', /^ו/],
+  ['fa', 1, 'opens with «با»', /^با /],
+  ['fa', 4, 'is a plural past in «-ند»', /ند$/],
+  ['ar', 1, 'leaves «و» to the template', /^(?!و )/],
+];
+
+describe.each(PACK_IDS)("%s's display texts (FM-POOL-3/4, B-29, B-36)", (packId) => {
+  const pools = PACKS[packId].pools;
   const ids = SLOTS.flatMap((config) => pools[config.slot].map((option) => option.id));
-  const drafted = Object.keys(CHR26_TEXTS) as Chr26DraftedLanguage[];
+  const drafted = Object.keys(PACK_TEXTS[packId]) as AuthoredLanguage[];
+  const textsIn = (language: AuthoredLanguage) => PACK_TEXTS[packId][language] ?? {};
 
   it.each(drafted)("%s covers exactly the pack's ids", (language) => {
-    const authored = new Set(Object.keys(CHR26_TEXTS[language]));
+    const authored = new Set(Object.keys(textsIn(language)));
     const missing = ids.filter((id) => !authored.has(id));
     const extra = [...authored].filter((id) => !ids.includes(id));
     expect(missing, `${language} is missing ${missing.length} text(s)`).toEqual([]);
@@ -214,7 +267,7 @@ describe("the Christmas 2026 edition's texts (FM-POOL-3/4, B-29)", () => {
   });
 
   it.each(drafted)('%s texts are non-empty, trimmed and within 70 chars', (language) => {
-    for (const [id, text] of Object.entries(CHR26_TEXTS[language])) {
+    for (const [id, text] of Object.entries(textsIn(language))) {
       expect(text.trim(), `${language}/${id} must not be blank`).not.toBe('');
       expect(text, `${language}/${id} must not be padded with whitespace`).toBe(text.trim());
       expect(
@@ -226,28 +279,37 @@ describe("the Christmas 2026 edition's texts (FM-POOL-3/4, B-29)", () => {
 
   it.each(drafted)('%s texts are unique within each slot', (language) => {
     for (const config of SLOTS) {
-      const rendered = pools[config.slot].map((option) => CHR26_TEXTS[language][option.id]);
+      const rendered = pools[config.slot].map((option) => textsIn(language)[option.id]);
       expect(new Set(rendered).size, `${language} slot ${config.slot} repeats a text`).toBe(
         rendered.length,
       );
     }
   });
 
+  it.each(drafted)('%s texts are NFC and end in no punctuation of their own', (language) => {
+    // The template closes every sentence itself, so a text's own full stop
+    // would double it; NFC keeps a Yoruba ọ̀ from counting 3 code points.
+    for (const [id, text] of Object.entries(textsIn(language))) {
+      expect(text, `${language}/${id} is not NFC`).toBe(text.normalize('NFC'));
+      expect(text, `${language}/${id}`).not.toMatch(/[.!?…。！？।]$/u);
+    }
+  });
+
   it('opens every English slot-5 text with a connective, so renderProse adds no "for "', () => {
     for (const option of pools[5]) {
-      expect(CHR26_TEXTS.en[option.id], `en/${option.id}`).toMatch(EN_WHY_CONNECTIVE);
+      expect(textsIn('en')[option.id], `en/${option.id}`).toMatch(EN_WHY_CONNECTIVE);
     }
   });
 
   it('starts every Russian slot-1 text with «с » or «со »', () => {
     for (const option of pools[1]) {
-      expect(CHR26_TEXTS.ru[option.id], `ru/${option.id}`).toMatch(RU_WITH_PREPOSITION);
+      expect(textsIn('ru')[option.id], `ru/${option.id}`).toMatch(RU_WITH_PREPOSITION);
     }
   });
 
   it('keeps every Russian slot-6 text above the bare-noun threshold', () => {
     for (const option of pools[6]) {
-      const text = CHR26_TEXTS.ru[option.id] ?? '';
+      const text = textsIn('ru')[option.id] ?? '';
       expect(text.split(/\s+/).length, `ru/${option.id}`).toBeGreaterThanOrEqual(
         RU_ENDING_MIN_WORDS,
       );
@@ -260,93 +322,48 @@ describe("the Christmas 2026 edition's texts (FM-POOL-3/4, B-29)", () => {
     // catches a trigger word in any position, the first included.
     for (const slot of [0, 1, 2, 3, 4] as const) {
       for (const option of pools[slot]) {
-        const text = CHR26_TEXTS.ru[option.id] ?? '';
+        const text = textsIn('ru')[option.id] ?? '';
         expect(polishRussianProse(`я ${text} я`), `ru/${option.id}`).not.toContain(',');
       }
-    }
-  });
-
-  it.each(drafted)('%s texts are NFC and end in no punctuation of their own', (language) => {
-    // The template closes every sentence itself, so a text's own full stop
-    // would double it; NFC keeps a Yoruba ọ̀ from counting 3 code points.
-    for (const [id, text] of Object.entries(CHR26_TEXTS[language])) {
-      expect(text, `${language}/${id} is not NFC`).toBe(text.normalize('NFC'));
-      expect(text, `${language}/${id}`).not.toMatch(/[.!?…。！？।]$/u);
-    }
-  });
-
-  it('writes no Yoruba dot below as a combining U+0323', () => {
-    for (const [id, text] of Object.entries(CHR26_TEXTS.yo)) {
-      expect(text, `yo/${id}`).not.toContain('̣');
-    }
-  });
-
-  // The base templates' mechanical rules, as each pools/text/<language>.ts
-  // header sets them out: the word a slot must open or close with so that the
-  // template's own glue words read (Step 118). The grammar beyond is B-3's
-  // native review.
-  const SHAPES: readonly (readonly [Chr26DraftedLanguage, SlotIndex, string, RegExp])[] = [
-    ['de', 1, 'leaves «mit» to the template', /^(?!mit )/],
-    ['fr', 1, 'leaves «avec» to the template', /^(?!avec )/],
-    ['it', 1, 'leaves «con» to the template', /^(?!con )/],
-    ['es-es', 1, 'leaves «con» to the template', /^(?!con )/],
-    ['es-419', 1, 'leaves «con» to the template', /^(?!con )/],
-    ['pt-br', 1, 'leaves «com» to the template', /^(?!com )/],
-    ['id', 1, 'leaves «bersama» to the template', /^(?!bersama )/],
-    ['id', 5, 'opens with its own connective', /^(untuk|karena|demi|supaya|agar) /],
-    ['sw', 1, 'leaves «na» to the template', /^(?!(pamoja )?na )/],
-    ['sw', 4, 'is a wali- verb', /^wali/],
-    ['sw', 5, 'opens with its own connective', /^(ili|kwa sababu|kwa ajili ya) /],
-    ['yo', 5, 'opens with its own connective', /^(láti|nítorí|kí) /],
-    ['uk', 1, 'opens with «з», «із» or «зі»', /^(з|із|зі) /],
-    ['uk', 6, 'is a clause of three words or more', /^\S+\s+\S+\s+\S+/],
-    ['ko', 2, 'leaves «에서» to the template', /(?<!에서)$/],
-    ['ko', 4, 'is a connective «-고» form', /고$/],
-    ['ja', 2, 'leaves «で» to the template', /(?<!で)$/],
-    ['ja', 4, 'is a て-form', /[てで]$/],
-    ['zh', 1, 'opens with «和» or «跟»', /^[和跟]/],
-    ['zh', 2, 'leaves «在» to the template', /^(?!在)/],
-    ['zh', 4, 'carries «了»', /了/],
-    ['zh', 5, 'opens with «为了» or «因为»', /^(为了|因为)/],
-    ['yue', 1, 'opens with «同»', /^同/],
-    ['yue', 2, 'leaves «喺» to the template', /^(?!喺)/],
-    ['yue', 4, 'is completed with «咗» or «晒»', /[咗晒]/],
-    ['yue', 5, 'opens with «為咗» or «因為»', /^(為咗|因為)/],
-    ['hi', 0, 'closes with «ने»', / ने$/],
-    ['hi', 1, 'closes with «के साथ»', / के साथ$/],
-    ['hi', 5, 'closes with «के लिए» or «के नाते»', / के (लिए|नाते)$/],
-    ['ta', 1, 'closes with «-உடன்»', /டன்$/],
-    ['ta', 4, 'closes with «-ார்கள்»', /ார்கள்$/],
-    ['te', 1, 'closes with «-తో కలిసి»', /తో కలిసి$/],
-    ['te', 4, 'closes with «-ఆరు»', /ారు$/],
-    ['bn', 1, 'closes with «সাথে»', / সাথে$/],
-    ['bn', 4, 'is a simple past in «-ল»', /ল$/],
-  ];
-
-  it.each(SHAPES)('%s slot %i %s', (language, slot, _rule, pattern) => {
-    for (const option of pools[slot]) {
-      expect(CHR26_TEXTS[language][option.id], `${language}/${option.id}`).toMatch(pattern);
     }
   });
 
   it('leaves no comma in Ukrainian slots 0–4, where the template joins with spaces alone', () => {
     for (const slot of [0, 1, 2, 3, 4] as const) {
       for (const option of pools[slot]) {
-        expect(CHR26_TEXTS.uk[option.id], `uk/${option.id}`).not.toContain(',');
+        expect(textsIn('uk')[option.id], `uk/${option.id}`).not.toContain(',');
       }
     }
   });
 
-  it.each(drafted)('%s tells full and slice stories with nothing left over', (language) => {
-    // Option i of every slot, for each i: a full story (the pack in every slot)
-    // and a slice story (today's characters, place and action, the pack's when,
-    // why and ending). A smoke test, not a pin — the texts are the owner's to
-    // edit.
-    const texts = { ...POOL_TEXTS[language], ...CHR26_TEXTS[language] };
-    const contents: StoryContent[] = [
-      { kind: 'full', pack: 'chr26' },
-      { kind: 'slice', pack: 'chr26' },
-    ];
+  it('writes no Yoruba dot below as a combining U+0323', () => {
+    for (const [id, text] of Object.entries(textsIn('yo'))) {
+      expect(text, `yo/${id}`).not.toContain('̣');
+    }
+  });
+
+  it.each(SHAPES.filter(([language]) => drafted.includes(language)))(
+    '%s slot %i %s',
+    (language, slot, _rule, pattern) => {
+      for (const option of pools[slot]) {
+        expect(textsIn(language)[option.id], `${language}/${option.id}`).toMatch(pattern);
+      }
+    },
+  );
+
+  it.each(drafted)('%s tells its stories with nothing left over', (language) => {
+    // Option i of every slot, for each i: for a seasonal pack a full story
+    // (the pack in every slot) and a slice story (today's characters, place and
+    // action, the pack's when, why and ending); for a professional pack its
+    // only kind, the whole pack. A smoke test, not a pin — the texts are the
+    // owner's to edit.
+    const texts = { ...POOL_TEXTS[language], ...textsIn(language) };
+    const contents: StoryContent[] = isSeasonalPackId(packId)
+      ? [
+          { kind: 'full', pack: packId },
+          { kind: 'slice', pack: packId },
+        ]
+      : [{ kind: 'pro', pack: packId }];
     for (const content of contents) {
       for (let i = 0; i < PACK_OPTIONS_PER_SLOT; i++) {
         const answers = SLOTS.map((config) => {
@@ -419,7 +436,7 @@ describe('packForRoom (owner decisions 3A and 4A)', () => {
   const now = Date.parse('2026-11-29T00:00:00Z');
 
   it('offers chr26 to a room in every language with its texts', () => {
-    for (const language of Object.keys(PACK_TEXTS.chr26) as Chr26DraftedLanguage[]) {
+    for (const language of Object.keys(PACK_TEXTS.chr26) as AuthoredLanguage[]) {
       expect(packForRoom(language, now), language).toBe('chr26');
     }
   });
@@ -488,7 +505,7 @@ describe('optionTexts (owner decision 4A)', () => {
   });
 
   it("resolves every pack id to the language's own text where it has one", () => {
-    for (const language of Object.keys(CHR26_TEXTS) as Chr26DraftedLanguage[]) {
+    for (const language of Object.keys(CHR26_TEXTS) as (keyof typeof CHR26_TEXTS)[]) {
       for (const id of packIds) expect(optionTexts(language)[id]).toBe(CHR26_TEXTS[language][id]);
     }
   });
@@ -501,49 +518,19 @@ describe('optionTexts (owner decision 4A)', () => {
 });
 
 // ---------------------------------------------------------------------------
-// B-33 — the professional packs: free, English, a link's only
+// B-33 — the professional packs: free, a link's only; every language (B-36)
 // ---------------------------------------------------------------------------
 
 describe.each(PRO_PACK_IDS)('the professional pack %s (B-33)', (packId) => {
   const pack = PACKS[packId];
-  const en = PACK_TEXTS[packId].en;
   const ids = SLOTS.flatMap((config) => pack.pools[config.slot].map((option) => option.id));
 
-  it('is a free English pack with a name, never a seasonal one', () => {
+  it('is a free pack in every authored language, with a name, never a seasonal one', () => {
     expect(pack.kind).toBe('pro');
-    expect(pack.languages).toEqual(['en']);
+    expect(pack.languages).toEqual(AUTHORED_LANGUAGES);
     expect(pack.name.trim()).not.toBe('');
-    expect(Object.keys(PACK_TEXTS[packId])).toEqual(['en']);
+    expect(pack.tag.trim()).not.toBe('');
     expect(SEASONAL_PACK_IDS).not.toContain(packId);
-  });
-
-  it("covers exactly the pack's ids in English, each trimmed and within 70 chars", () => {
-    expect(Object.keys(en).sort()).toEqual([...ids].sort());
-    for (const [id, text] of Object.entries(en)) {
-      expect(text, id).toBe(text.trim());
-      expect(text, id).not.toBe('');
-      expect([...text].length, id).toBeLessThanOrEqual(OPTION_TEXT_MAX_LENGTH);
-    }
-  });
-
-  it('keeps its texts unique within each slot and opens every why with a connective', () => {
-    for (const config of SLOTS) {
-      const rendered = pack.pools[config.slot].map((option) => en[option.id]);
-      expect(new Set(rendered).size, `slot ${config.slot}`).toBe(rendered.length);
-    }
-    for (const option of pack.pools[5]) expect(en[option.id], option.id).toMatch(EN_WHY_CONNECTIVE);
-  });
-
-  it('tells its whole-pack stories with nothing left over', () => {
-    const content: StoryContent = { kind: 'pro', pack: packId };
-    for (let i = 0; i < PACK_OPTIONS_PER_SLOT; i++) {
-      const answers = SLOTS.map((config) => {
-        const id = optionsFor(config.slot, content)[i]?.id ?? 'none';
-        return en[id] ?? `<no text for ${id}>`;
-      });
-      const prose = polishProse('en', renderProse('en', answers));
-      expect(prose, `story ${i}`).not.toMatch(/\{[0-6]\}|<no text| {2}| ,/);
-    }
   });
 
   it('plays every slot from the pack, every ending drawn, nothing golden or seasonal', () => {
@@ -557,17 +544,19 @@ describe.each(PRO_PACK_IDS)('the professional pack %s (B-33)', (packId) => {
     expect(proGameContents(packId, 4)).toEqual(Array.from({ length: 4 }, () => content));
   });
 
-  it('comes into a room by its link alone, and only in English', () => {
+  it('comes into a room by its link alone, in every language (B-36)', () => {
     const now = Date.parse('2026-12-10T00:00:00Z');
-    expect(proPackRoom(packId, 'en')).toBe(packId);
-    expect(proPackRoom(packId, 'ru')).toBeNull();
-    expect(proPackRoom(packId, 'de')).toBeNull();
-    for (const language of AUTHORED_LANGUAGES) expect(packForRoom(language, now)).not.toBe(packId);
+    for (const language of AUTHORED_LANGUAGES) {
+      expect(proPackRoom(packId, language), language).toBe(packId);
+      expect(packForRoom(language, now), language).not.toBe(packId);
+    }
   });
 
-  it('resolves its ids to English in every language', () => {
+  it("resolves its ids to each language's own text (B-36)", () => {
     for (const language of AUTHORED_LANGUAGES) {
-      for (const id of ids) expect(optionTexts(language)[id], `${language}/${id}`).toBe(en[id]);
+      const texts = PACK_TEXTS[packId][language];
+      for (const id of ids)
+        expect(optionTexts(language)[id], `${language}/${id}`).toBe(texts?.[id]);
     }
   });
 });

@@ -290,6 +290,19 @@ export function optionsFor(slot: SlotIndex, content: StoryContent): readonly Ans
   template's whole last sentence, "Am Ende endete es mit {6}", since a German ending is a dative
   phrase, not a sentence (`endingText`, owner decision D1 A, 2026-11-21); every other language
   shows the ending as written, first letter capitalised.
+  *Amended 2026-12-09 (B-36, owner decisions F1–F6 A):* the professional packs, **dev** and
+  **gis**, are in **every authored language**, as the standard game is (F1 A), ar, he and fa
+  included — nothing in them is a festival. `DEV_TEXTS` and `GIS_TEXTS` are keyed by every
+  `AuthoredLanguage`, so TypeScript refuses a missing one: en the owner's (B-33), ru the agent's
+  and read by the owner (2026-12-09), the other 21 machine drafts (Step 145, F2 A), each
+  `needs-<code>-review`, on B-3's pile. They speak **the trade's own words** in each language —
+  often the English loanwords it really uses (джун, тимлид, техдолг, тригопункт) — and keep each
+  scene, so the one set of pictures fits every language (F3 A); gis keeps its Australian places.
+  The packs' names and the title's word stay English everywhere (F5 A). A pack link opens in the
+  visitor's own language, as a plain Home does, and plays in any language the host picks (F4 A):
+  `proPackRoom` takes every language, so no flag turns a pack off. `packs.test.ts` now holds
+  every pack's texts to the rules above, with three new slot shapes: he slot 1 carries its own
+  «ו», fa slot 1 opens with «با» and slot 4 ends in «ند», ar slot 1 leaves «و» to the template.
 - **In rooms** (Step 117, owner decisions 1C, 3A, 4A, 5A). `packOffer` (rooms.ts) offers a new
   room its language's pack while the free part lasts, switched on; the host's lobby switch
   (`room:setPack`, §5) turns it off and on until the game starts, and it carries over to "one
@@ -613,6 +626,11 @@ message it got is still in the server's buffer, and a quiet lobby could otherwis
 first lobby knows it and Home's snow carries on into the room. A client takes an ack without
 it, from an older server, as `null` until that `lobby:update`.
 
+**Amended 2026-12-09 (B-35 — every player's look, §8.6):** one field, no events. The
+`room:join` ack's success branch gains `pack`, as `RoomCreateAck.pack`, so a joiner's first
+lobby keeps the look its invitation gave the join screen; an ack without it is taken as `null`
+in the same way.
+
 ## 6. Server design — `apps/funny-multi-server`
 
 `game.ts` deltas (everything else per SRC):
@@ -902,6 +920,20 @@ silence.
   tab's first whole-game video once it is ready, Christmas (`xm`) and ordinary (`base`) apart,
   website only (D4 A; "Videos of the whole game" on `/stats/`; named in the privacy policy).
 
+**Amended 2026-12-09 (B-34, owner request; decisions E1 B, E2 both):** a professional pack's
+story's clip (§4.4, B-33) laughs. `public/sounds/sitcom-laugh.mp3` is 5.0 s — a clip's length,
+`DURATION_MS` — cut from 34.4 s into Kinoton's "Sitcom Laughter 9x, Small Audience" (Freesound
+383207, CC0; README credit): a small studio audience, loudest at 2.0–2.8 s, while the ending
+fades in (2.5 s) and the monkey walks to point, and dying away through the fall (4 s). The
+owner's cut began at 35.0 s; E1 B moved it 0.6 s earlier so that the peak meets the ending. Mono,
+44.1 kHz, 96 kbit/s, −19 LUFS like the bells, the last 0.3 s faded. `recordWobble.ts`
+`clipAudio` gives each part its sound — the bells for a ringing story, the laugh for a
+professional pack's (`WobbleVideoOptions.pro`, from RoomGallery's `kind === 'pro'`), none
+otherwise — and `clipSound.ts` loads each file once and starts the part's own under it, in the
+5 s clip and in every part of the whole-game video (E2: both packs). The monkey keeps "ha-ha" and
+has no voice, so the laugh plays at full strength. A laugh that fails to load leaves the video
+silent, as the bells do.
+
 Not tried on an iPhone (B-14).
 
 ### 8.4 A seat lost while away (Step 132, B-29, DD-17)
@@ -975,6 +1007,23 @@ checks it is there, with the file's well-formedness, its size and that every pac
 rest are the project's own — dev's AI bug traced from a picture the owner made. The files were
 drawn once by a script outside the repository, as the icons were (T-7.1); a change is a redrawn
 file.
+
+**Amended 2026-12-09 (B-35, owner request): every player's look, and the title's word.** An
+invited player's join screen wore the doodle, as the invitation named no pack. LobbyScreen's
+invitation (Copy link, its QR code, the join screen's own QR code) now carries `&pack=<id>` while
+the room's pack is on, and the join screen wears the pack's background (`proPack.ts`
+`invitePack`). The join ack names the room's pack (§5), as the create ack does, so the look
+carries on into the lobby without a frame of squiggles, and the room — not the link — then says
+whether it is on. An invitation's `pack` is no pack link: `proPackLink` ignores a `pack` beside
+`room`, so it counts no `pro_view` and makes none of the invitee's own rooms the pack's, and
+App's `leaveJoinLink` takes it off the address with the invitation (§8.4); a pack link's page
+keeps its own. Home no longer names the pack under the subtitle ("Dev Neuroslop Stories", "Funny
+Spatial Stories"): the pack's word — `ProPackConfig.tag`, **dev** "AI SLOP", **gis** "SPATIAL" —
+sits under the title's end on a pink tab (`Wordmark`'s `tag`), on the create screen while a room
+made there would play the pack and on the join screen of a pack room's invitation; the heading
+reads "Funny Multi AI SLOP". The lobby still names the pack beside the host's switch.
+Since B-36 put the packs in every language (§4.4), the tab sits under the title's *reading* end
+(`text-end`): the right of a left-to-right title, the left of an Arabic, Hebrew or Persian one.
 
 ## 9. i18n (D-2, FM-POOL-2/3/5)
 

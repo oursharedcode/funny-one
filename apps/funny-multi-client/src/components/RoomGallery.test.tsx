@@ -252,6 +252,7 @@ describe('video button', () => {
       language: 'en',
       golden: false,
       paid: false,
+      pro: false,
       ending: null,
     });
   });
@@ -728,5 +729,55 @@ describe('the whole-game video (Step 135)', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Save video' }));
     expect(buildGameVideoFile.mock.calls[0]![0].footer).toEqual({ golden: true, paid: false });
     expect(onExported).not.toHaveBeenCalled();
+  });
+});
+
+// B-34 (owner decisions 2026-12-09): a professional pack's story (B-33) tells
+// its video so, alone and in the whole game's, and the video laughs.
+describe('a professional pack’s story (B-34)', () => {
+  const PRO: StoryContent = { kind: 'pro', pack: 'dev' };
+  const PRO_IDS = Array.from(
+    { length: SLOT_COUNT },
+    (_, i) => optionsFor(i as SlotIndex, PRO)[0]!.id,
+  );
+  const ENDING = { url: 'https://img.example/i/end.png', width: 1024, height: 1024 };
+  const entry = (nickname: string, picture: string): GalleryEntry => ({
+    nickname,
+    isBot: false,
+    ...renderStory('en', PRO_IDS),
+    optionIds: PRO_IDS,
+    picture: { url: picture, width: 1024, height: 1024 },
+    content: PRO,
+    ending: ENDING,
+  });
+  const GAME = [
+    entry('Mika', 'https://img.example/i/a.png'),
+    entry('Rin', 'https://img.example/i/b.png'),
+  ];
+
+  beforeEach(() => isVideoRecordingSupported.mockReturnValue(true));
+
+  it('asks for its clip as a professional one, with its ending', async () => {
+    renderGallery(GAME);
+    fireEvent.click(screen.getByRole('button', { name: 'Make a 5s video' }));
+    await waitFor(() => expect(buildWobbleVideoFile).toHaveBeenCalledTimes(1));
+    expect(buildWobbleVideoFile.mock.calls[0]?.[0]).toMatchObject({
+      pro: true,
+      golden: false,
+      paid: false,
+      ending: { pictureUrl: ENDING.url, text: endingText(renderStory('en', PRO_IDS), 'en') },
+    });
+  });
+
+  it('asks for every part of the whole game’s video as a professional one', async () => {
+    renderGallery(GAME);
+    fireEvent.click(screen.getByRole('button', { name: 'Video of the whole game' }));
+    await waitFor(() => expect(buildGameVideoFile).toHaveBeenCalledTimes(1));
+    const options = buildGameVideoFile.mock.calls[0]![0];
+    expect(options.stories).toMatchObject([
+      { nickname: 'Mika', pro: true },
+      { nickname: 'Rin', pro: true },
+    ]);
+    expect(options.footer).toEqual({ golden: false, paid: false });
   });
 });

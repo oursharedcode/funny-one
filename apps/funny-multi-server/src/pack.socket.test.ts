@@ -6,7 +6,12 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Socket } from 'socket.io-client';
-import type { LobbyUpdatePayload, RoomCreateAck, RoundStartPayload } from '@funny/shared';
+import type {
+  LobbyUpdatePayload,
+  RoomCreateAck,
+  RoomJoinAck,
+  RoundStartPayload,
+} from '@funny/shared';
 import { __resetRoomsForTest, getRoom } from './rooms.js';
 import {
   collect,
@@ -155,7 +160,8 @@ describe('a professional pack’s link (B-33)', () => {
     expect((await started).content).toEqual({ kind: 'pro', pack: 'dev' });
   });
 
-  it('is ignored in a room of another language', async () => {
+  // B-36: every language, the three Christmas skips included.
+  it('makes a room of any language the pack’s', async () => {
     const h = await startTestServer();
     harness = h;
     const host = await h.connect();
@@ -164,7 +170,54 @@ describe('a professional pack’s link (B-33)', () => {
       language: 'ar',
       pack: 'gis',
     });
+    expect(ack.pack).toEqual({ id: 'gis', on: true, paid: false });
+    expect(getRoom(ack.roomCode)!.pack).toEqual({ id: 'gis', on: true, paid: false });
+  });
+
+  // B-35: the invitation dressed the join screen; the join ack keeps it on.
+  it('tells a joiner in the join ack what the lobby then says, off too', async () => {
+    const h = await startTestServer();
+    harness = h;
+    const host = await h.connect();
+    const { roomCode } = await emitWithAck<RoomCreateAck>(host, 'room:create', {
+      nickname: 'host',
+      language: 'en',
+      pack: 'gis',
+    });
+    const guest = await h.connect();
+    const lobby = once<LobbyUpdatePayload>(guest, 'lobby:update');
+    const ack = await emitWithAck<Extract<RoomJoinAck, { socketId: string }>>(guest, 'room:join', {
+      roomCode,
+      nickname: 'guest',
+    });
+    expect(ack.pack).toEqual({ id: 'gis', on: true, paid: false });
+    expect((await lobby).pack).toEqual(ack.pack);
+
+    const off = once<LobbyUpdatePayload>(host, 'lobby:update');
+    host.emit('room:setPack', { on: false });
+    await off;
+    const late = await h.connect();
+    const lateAck = await emitWithAck<Extract<RoomJoinAck, { socketId: string }>>(
+      late,
+      'room:join',
+      { roomCode, nickname: 'late' },
+    );
+    expect(lateAck.pack).toEqual({ id: 'gis', on: false, paid: false });
+  });
+
+  it('tells a joiner of a room with no pack so', async () => {
+    const h = await startTestServer();
+    harness = h;
+    const host = await h.connect();
+    const { roomCode } = await emitWithAck<RoomCreateAck>(host, 'room:create', {
+      nickname: 'host',
+      language: 'ar',
+    });
+    const guest = await h.connect();
+    const ack = await emitWithAck<Extract<RoomJoinAck, { socketId: string }>>(guest, 'room:join', {
+      roomCode,
+      nickname: 'guest',
+    });
     expect(ack.pack).toBeNull();
-    expect(getRoom(ack.roomCode)!.pack).toBeNull();
   });
 });

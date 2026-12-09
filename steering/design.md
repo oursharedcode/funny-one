@@ -340,6 +340,15 @@ export function optionsFor(slot: SlotIndex, content: StoryContent): readonly Ans
   address, and from the cut-off says the edition has ended in place of the button — for the
   counts already made; no new visit arrives with it.
   The paid half swaps the line for its own ("Christmas pack — try it free").
+  *Amended 2026-12-10 (B-38, owner decisions 2 + "FREE", G1–G3 A):* the two places are now
+  bands (`.band-top`, `.band-foot`) that every page has, in every language: the Christmas button
+  where the page has the edition, then the professional packs' two, "🗺️ Play GIS stories" and
+  "🤖 Play AI Slop stories" (`proStrings.ts`, the two words English everywhere), white pills in
+  the pack's colour with a small yellow "FREE" tag, in one centred row that wraps — Christmas
+  alone on a phone's line, the pair under it. Each opens Funny Multi with the pack's link (§4.4,
+  B-33) in the page's language, marked as from the landing page (`fmPackUrl`); its clicks are
+  `gis-top`, `gis-foot`, `dev-top`, `dev-foot`, among the page's clicks to Funny Multi. From the
+  cut-off the head script hides only the Christmas button; the packs' stay all year.
 - **The paid code** (Step 122, owner decisions of 2026-11-22). `XMAS26-XXXX-XXXX`: the pack's
   prefix and eight Crockford base32 characters — a 16-bit id, then a 24-bit tag, the first three
   bytes of HMAC-SHA256 over `<pack>:<id>` with `PACK_CODE_SECRET` (§11). `parseCode` (shared)

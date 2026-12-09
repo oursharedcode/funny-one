@@ -18,9 +18,11 @@
 // Step 119 (B-29): a page in one of the Christmas 2026 edition's 20 languages
 // also has its two big buttons to Funny Multi, one first in <main> and one
 // last, their letters hopping. The head script hides them from the free
-// part's cut-off (render/headScript.ts).
+// part's cut-off (render/headScript.ts). B-38: every page, in every
+// language, also has the professional packs' two buttons beside them, all
+// year.
 
-import type { Language } from '@funny/shared';
+import type { Language, ProPackId } from '@funny/shared';
 import {
   CODE_ART,
   EXTERNAL_ICON,
@@ -46,6 +48,7 @@ import {
   FM_PLAY_URL,
   FO_PLAY_URL,
   FO_URL,
+  fmPackUrl,
   fmUrl,
   GITHUB_ORG,
   GITHUB_REPOS,
@@ -57,6 +60,7 @@ import {
   SITE_ORIGIN,
 } from '../links.ts';
 import { qrPath } from '../qr.ts';
+import { PRO_BUTTON_ORDER, PRO_STRINGS, proLabel } from '../proStrings.ts';
 import { GAME_NAMES, STRINGS } from '../strings.ts';
 import { hasXmas, XMAS_STRINGS } from '../xmasStrings.ts';
 import type { XmasLanguage } from '../xmasStrings.ts';
@@ -239,19 +243,50 @@ export function xmasLabel(code: XmasLanguage, label: string): string {
  * Funny Multi, where every new room in these languages offers the Christmas
  * stories (3A). The link is Funny Multi's own (main.ts gives it the design
  * too), so the game counts the visit as one from here. Its name is exactly
- * the visible label (WCAG 2.5.3); the bell is decoration. The top band also
- * holds what replaces the button for a visitor sent by /x26 once the free
- * part is over. On hover and keyboard focus a tooltip says what the free
- * part gives (owner request 2026-11-26); it is the link's description, and a
- * mouse over the button rings sleigh bells (client/xmasButtons.ts).
+ * the visible label (WCAG 2.5.3); the bell is decoration. On hover and
+ * keyboard focus a tooltip says what the free part gives (owner request
+ * 2026-11-26); it is the link's description, and a mouse over the button
+ * rings sleigh bells (client/xmasButtons.ts).
  */
-function xmasBand(code: Language, place: 'top' | 'foot'): string {
+function xmasButton(code: Language, place: 'top' | 'foot'): string {
   if (!hasXmas(code)) return '';
   const t = XMAS_STRINGS[code];
   const tip = `xmas-tip-${place}`;
-  const ended = place === 'top' ? `\n<p class="xmas-ended">${esc(t.ended)}</p>` : '';
-  return `<div class="xmas xmas-${place}">
-<span class="xmas-wrap"><a class="btn btn-xmas" href="${esc(fmUrl(code, 'a'))}" data-track="xm-${place}" aria-label="${esc(t.play)}" aria-describedby="${tip}"><span class="xmas-bell" aria-hidden="true">🔔</span><span class="xmas-label" aria-hidden="true">${xmasLabel(code, t.play)}</span></a><span class="xmas-tip" id="${tip}" role="tooltip">${esc(t.hint)}</span></span>${ended}
+  return `<span class="xmas-wrap"><a class="btn btn-xmas" href="${esc(fmUrl(code, 'a'))}" data-track="xm-${place}" aria-label="${esc(t.play)}" aria-describedby="${tip}"><span class="xmas-bell" aria-hidden="true">🔔</span><span class="xmas-label" aria-hidden="true">${xmasLabel(code, t.play)}</span></a><span class="xmas-tip" id="${tip}" role="tooltip">${esc(t.hint)}</span></span>`;
+}
+
+/** B-38: the icon on each professional pack's button; decoration. */
+const PRO_ICONS: Readonly<Record<ProPackId, string>> = { gis: '🗺️', dev: '🤖' };
+
+/**
+ * A professional pack's button (B-38, owner decisions 2026-12-10: design 2,
+ * a white pill, with a small "FREE" tag on its corner): to Funny Multi with
+ * the pack's link, in the page's language. Every language has both, all
+ * year. Its name is the visible label and the tag (WCAG 2.5.3).
+ */
+function proButton(code: Language, place: 'top' | 'foot', pack: ProPackId): string {
+  const label = proLabel(code, pack);
+  const free = PRO_STRINGS[code].free;
+  return `<a class="btn btn-pro btn-pro-${pack}" href="${esc(fmPackUrl(code, 'a', pack))}" data-track="${pack}-${place}" aria-label="${esc(`${label}, ${free}`)}"><span class="pro-icon" aria-hidden="true">${PRO_ICONS[pack]}</span><span aria-hidden="true">${esc(label)}</span><span class="pro-free" aria-hidden="true">${esc(free)}</span></a>`;
+}
+
+/**
+ * The band of buttons first in <main> and last in it: the Christmas
+ * edition's (Step 119) where the page has it, then the professional packs'
+ * two (B-38), in one centred row that wraps on a narrow screen — Christmas
+ * on its own line, the pair under it. The top band also holds what replaces
+ * the Christmas button for a visitor sent by /x26 once the free part is
+ * over; from the cut-off the head script hides that button and the packs'
+ * stay.
+ */
+function buttonBand(code: Language, place: 'top' | 'foot'): string {
+  const ended =
+    place === 'top' && hasXmas(code)
+      ? `\n<p class="xmas-ended">${esc(XMAS_STRINGS[code].ended)}</p>`
+      : '';
+  const pros = PRO_BUTTON_ORDER.map((pack) => proButton(code, place, pack)).join('');
+  return `<div class="band band-${place}">
+<div class="band-row">${xmasButton(code, place)}<span class="pro-pair">${pros}</span></div>${ended}
 </div>`;
 }
 
@@ -363,9 +398,7 @@ ${head(code, assets)}
 <a class="skip" href="#main">${esc(s.skip)}</a>
 ${siteHeader(code, true)}
 <main id="main">
-${[xmasBand(code, 'top'), hero(code), games(code), how(code), source(code), xmasBand(code, 'foot')]
-  .filter(Boolean)
-  .join('\n')}
+${[buttonBand(code, 'top'), hero(code), games(code), how(code), source(code), buttonBand(code, 'foot')].join('\n')}
 </main>
 ${footer(code)}
 ${supportSheet(code)}

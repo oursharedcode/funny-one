@@ -159,6 +159,18 @@ describe('statKey', () => {
     expect(statKey({ e: 'fm_video', s: 'app', l: 'en', t: 'xm' })).toBeNull();
   });
 
+  it("keys the hub's professional-pack buttons, by pack and place (B-38)", () => {
+    for (const t of ['gis-top', 'gis-foot', 'dev-top', 'dev-foot']) {
+      expect(statKey({ e: 'hub_click', v: 'a', l: 'fa', t })).toBe(`hub_click|a|fa||${t}||`);
+    }
+    // A pack alone is no button, nor a button a pack.
+    expect(statKey({ e: 'hub_click', v: 'a', l: 'en', t: 'gis' })).toBeNull();
+    expect(statKey({ e: 'pro_view', v: 'a', l: 'en', s: 'hub', t: 'gis' })).toBe(
+      'pro_view|a|en|hub|gis||',
+    );
+    expect(statKey({ e: 'pro_view', v: 'a', l: 'en', s: 'hub', t: 'gis-top' })).toBeNull();
+  });
+
   it("keys a hub visit sent by /x26/ and the hub's two Christmas buttons (Step 119)", () => {
     expect(statKey({ e: 'hub_view', v: 'a', l: 'de', r: 'xmas', d: 'm' })).toBe(
       'hub_view|a|de|||xmas|m',

@@ -3,7 +3,7 @@
 // Step 72: where the Funny Family landing page lives and everything it links
 // to. The games' hosts are deploy/caddy/Caddyfile's FM_HOST and FO_HOST.
 
-import type { Language } from '@funny/shared';
+import type { Language, ProPackId } from '@funny/shared';
 
 /** This site's own origin: canonical, hreflang and link-preview addresses. */
 export const SITE_ORIGIN = 'https://www.funny-family.oursharedcode.com';
@@ -50,6 +50,16 @@ export function pagePath(code: Language): string {
  */
 export function fmUrl(code: Language, variant: Variant): string {
   return `${FM_ORIGIN}/?lang=${code}&from=hub&hv=${variant}`;
+}
+
+/**
+ * B-38: Funny Multi with a professional pack's link, `?pack=` (B-33), in the
+ * page's language (B-36's F4 A plays the pack in any) and marked as a visit
+ * from this page like fmUrl's. The game counts it twice over, as a visit from
+ * here (`fm_view`) and as one by the pack's link (`pro_view`).
+ */
+export function fmPackUrl(code: Language, variant: Variant, pack: ProPackId): string {
+  return `${FM_ORIGIN}/?lang=${code}&pack=${pack}&from=hub&hv=${variant}`;
 }
 
 /** The games' privacy policy, at this language's section. */

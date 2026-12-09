@@ -77,6 +77,10 @@ const HUB_TARGETS: Record<string, string> = {
   fm: 'Funny Multi',
   'xm-top': 'Funny Multi: the Christmas button at the top',
   'xm-foot': 'Funny Multi: the Christmas button at the foot',
+  'gis-top': 'Funny Multi: the GIS button at the top',
+  'gis-foot': 'Funny Multi: the GIS button at the foot',
+  'dev-top': 'Funny Multi: the AI Slop button at the top',
+  'dev-foot': 'Funny Multi: the AI Slop button at the foot',
   fo: 'Funny One',
   'fm-gp': 'Funny Multi on Google Play',
   'fo-gp': 'Funny One on Google Play',
@@ -101,9 +105,10 @@ const GIFT_RAILS: Record<string, string> = {
 };
 const DESIGNS: Record<'a' | 'b', string> = { a: 'A: trailer card', b: 'B: background video' };
 
-// The landing page's links to Funny Multi: its own, and from Step 119 the
-// Christmas edition's two buttons, which lead to the same game.
-const FM_LINKS = ['fm', 'xm-top', 'xm-foot'] as const;
+// The landing page's links to Funny Multi: its own, from Step 119 the
+// Christmas edition's two buttons, and from B-38 the professional packs'
+// four, which lead to the same game.
+const FM_LINKS = ['fm', 'xm-top', 'xm-foot', 'gis-top', 'gis-foot', 'dev-top', 'dev-foot'] as const;
 const XMAS_BUTTONS = ['xm-top', 'xm-foot'] as const;
 
 function clicksOn(rows: readonly Row[], targets: readonly string[], match: Match = {}): number {
@@ -631,18 +636,27 @@ const PRO_PACKS: readonly (readonly [string, string])[] = [
 ];
 
 function proPackSection(rows: readonly Row[], names: Record<string, string>): HTMLElement {
+  // B-38: each pack's two buttons on the landing page, top and foot.
   const columns: Column[] = PRO_PACKS.flatMap(([id]): Column[] => [
+    (match) => clicksOn(rows, [`${id}-top`, `${id}-foot`], match),
     (match) => total(rows, { ...match, e: 'pro_view', t: id }),
     (match) => total(rows, { ...match, e: 'pro_game', t: id }),
   ]);
   return section(
     'The professional packs',
     table(
-      ['Language', ...PRO_PACKS.flatMap(([, name]) => [`${name}: link visits`, `${name}: games`])],
-      byLanguage(rows, names, columns, [1, 3, 0, 2]),
+      [
+        'Language',
+        ...PRO_PACKS.flatMap(([, name]) => [
+          `${name}: landing-page clicks`,
+          `${name}: link visits`,
+          `${name}: games`,
+        ]),
+      ],
+      byLanguage(rows, names, columns, [2, 5, 1, 4, 0, 3]),
     ),
     note(
-      'Website only. Each tab counts a visit by a pack’s link (?pack=dev or ?pack=gis) once, and a game once, when its first round starts in a room playing that pack with the switch on. The language is the one each player’s screen is in.',
+      'Website only. Each tab counts a click on a pack’s button on the landing page once (the language is the page’s), a visit by a pack’s link (?pack=dev or ?pack=gis) once — the buttons’ visits among them — and a game once, when its first round starts in a room playing that pack with the switch on. The language of a visit or a game is the one each player’s screen is in.',
     ),
   );
 }

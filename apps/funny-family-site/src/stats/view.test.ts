@@ -158,6 +158,10 @@ describe('renderStats', () => {
       ['Funny Multi', '3', '30%'],
       ['Funny Multi: the Christmas button at the top', '0', '0%'],
       ['Funny Multi: the Christmas button at the foot', '0', '0%'],
+      ['Funny Multi: the GIS button at the top', '0', '0%'],
+      ['Funny Multi: the GIS button at the foot', '0', '0%'],
+      ['Funny Multi: the AI Slop button at the top', '0', '0%'],
+      ['Funny Multi: the AI Slop button at the foot', '0', '0%'],
       ['Funny One', '1', '10%'],
       ['Funny Multi on Google Play', '0', '0%'],
       ['Funny One on Google Play', '1', '10%'],
@@ -249,6 +253,43 @@ describe('renderStats', () => {
       '4',
       '28.6%',
     ]);
+  });
+
+  it('counts the packs’ landing-page buttons per pack, as clicks to Funny Multi too (B-38)', () => {
+    const root = render({
+      ...SUMMARY,
+      days: {
+        '2026-10-01': {
+          ...SUMMARY.days['2026-10-01'],
+          'hub_click|a|de||gis-top||': 2,
+          'hub_click|b|de||gis-foot||': 1,
+          'hub_click|a|en||dev-top||': 1,
+          'pro_view|a|de|hub|gis||': 3,
+          'pro_game|a|de|hub|gis||': 1,
+        },
+      },
+    });
+    expect(tableOf(root, 'The professional packs')).toEqual([
+      ['All', '1', '0', '0', '3', '3', '1'],
+      ['Deutsch (Deutschland)', '0', '0', '0', '3', '3', '1'],
+      ['English (United Kingdom)', '1', '0', '0', '0', '0', '0'],
+    ]);
+    const header = [
+      ...([...root.querySelectorAll('section')]
+        .find((section) => section.querySelector('h2')?.textContent === 'The professional packs')
+        ?.querySelectorAll('thead th') ?? []),
+    ].map((cell) => cell.textContent);
+    expect(header).toEqual([
+      'Language',
+      'Dev Neuroslop Stories: landing-page clicks',
+      'Dev Neuroslop Stories: link visits',
+      'Dev Neuroslop Stories: games',
+      'Funny Spatial Stories: landing-page clicks',
+      'Funny Spatial Stories: link visits',
+      'Funny Spatial Stories: games',
+    ]);
+    // Three Funny Multi clicks of its own, and four on the packs' buttons.
+    expect(root.querySelector('.tile:nth-child(2) .tile-value')?.textContent).toBe('7');
   });
 
   it('counts the edition’s pay card, pay page by its door and pay presses by rail (Step 123)', () => {

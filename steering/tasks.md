@@ -164,7 +164,8 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
   the account to an Organization later on request. Findings in Step 58.
 - **B-3** Native-speaker review of the 21 machine-drafted pool languages (OD-F5): T-6.3's 13,
   B-16's five and B-21's three; and B-29's chr26 texts in 18 languages (Step 118, 35 each); and
-  B-36's dev and gis texts in 21 languages (Step 145, 70 each: 35 a pack).
+  B-36's dev and gis texts in 21 languages (Step 145, 70 each: 35 a pack); and B-38's two
+  landing-page strings in 21 languages (Step 147, `proStrings.ts`).
 - **B-4** Per-option gloss in joiner's UI language on the combobox (design §8.1 deferral).
 - **B-5** Theme packs as pool extensions (pirates/space/dinosaurs — MON-3 mechanism, shared
   with future Funny One).
@@ -491,6 +492,9 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
     the agent in all the interface's languages, the owner checking the Russian. **D7** a paid
     room cut off by a forced deploy is only logged — its receipt is already written at shutdown
     (Step 122); no new code is issued.
+  - Its first deploy also carries B-38's four click ids to the live server (`analytics.ts`;
+    owner decision H1 A, 2026-12-10): until then the landing page's pack buttons are refused
+    there and go uncounted.
 - **B-28** Funny Multi's downloaded picture and 5 s video QR code now leads to the landing page
   instead of the source repository (owner request 2026-10-29). The in-game "Source on GitHub"
   footer link is unchanged — that one meets the AGPL's source-offer duty; an exported file isn't
@@ -1422,6 +1426,23 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
   professional packs in all 23 languages; a pack link opens in the visitor's own language.
 - **B-37** — **closed 2026-12-10 (Step 146)**, block in `steering/tasks-done.md`. The waiting
   face wears a Santa hat in a paid Christmas game.
+- **B-38** The professional packs' buttons on the landing page (owner request 2026-12-10, with a
+  screenshot: beside "Christmas pack — try it free", at the top and at the foot, "Play GIS
+  stories" and "Play AI Slop stories"; five designs to pick from, drawn on the real page at
+  /morning, `.screens/landing-pro-buttons/sheet.png`, gitignored). **Owner decisions
+  2026-12-10:** design **2** — white pills in each pack's colour (GIS teal 🗺️, AI Slop violet
+  🤖), quieter than the red Christmas button — **plus a small "FREE" tag** on each one's corner;
+  **G1 A** the owner's words on the buttons ("GIS", "AI Slop"), not the game's pack names;
+  **G2 A** "Play … stories" and the tag in all 23 languages, the two words English, the owner
+  reading the Russian; **G3 A** the buttons stay all year — the Christmas ones go at the cut-off,
+  these stay. Each opens Funny Multi with the pack's link in the page's language
+  (`?lang=…&pack=gis&from=hub&hv=…`); the game counts it as a visit from the landing page and one
+  by the pack's link; the clicks (`gis-top`, `gis-foot`, `dev-top`, `dev-foot`) are the page's
+  own and need the game server's matching list (`analytics.ts`), live with its next deploy.
+  **Code done 2026-12-10 (Step 147).** The owner, 2026-12-10: "Russian ok, A — commit, push and
+  deploy" — the Russian read; **H1 A** the landing page shipped alone, no game touched; the click
+  counts wait for the game server's next deploy (B-27's first).
+  - *Owed, the owner's:* a look on a phone and a laptop, which closes B-38.
 
 ## Dependency notes
 

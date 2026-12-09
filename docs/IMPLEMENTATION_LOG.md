@@ -9811,13 +9811,86 @@ note below.
 
 ~~RESUME HERE (2026-12-10, after Step 146; B-37 live).~~ — carried into the note below.
 
-**RESUME HERE (2026-12-10, after Step 146; B-37 closed).** The waiting face's Santa hat (B-37)
-is live since 14:05Z on 2026-12-09 (`1c76d21`, CI green) and closed on the owner's look.
-**Next:** B-27 (a)+(b) — drain and notice — its D2–D7 taken; **D8** (whether an ended room counts
-as live; recommended C, for 10 minutes after its end) and **D9** (a game's start during a drain;
-recommended B, refused with the updating message) are still the owner's. Its first deploy cannot
-drain (the running server has no drain yet): the log check as today, then `--force`. It lands
-before the freeze if it can, else after 7 January; B-33d waits behind it. No deploys 24–26
-December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** B-35a, the lobby's
-pack name (stay, or the word); itch.io support's reply; the real US$2 sponsorship (D4 of Step
-125); the live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.
+~~RESUME HERE (2026-12-10, after Step 146; B-37 closed).~~ — carried into the note below.
+
+## Step 147 (task B-38) — the professional packs' buttons on the landing page (2026-12-10)
+
+**Owner request and decisions, 2026-12-10:** at /morning the agent proposed B-27 (a)+(b) with D8
+and D9 still open. The owner asked instead, with a screenshot of the landing page's top: beside
+"Christmas pack — try it free", at the top and at the foot, "Play GIS stories" and "Play AI Slop
+stories", five designs to pick from. The agent drew five on the real page, desktop and phone
+(`.screens/landing-pro-buttons/sheet.png`, gitignored; 1 the same red-button pill in teal and
+violet, 2 white pills in the packs' colours, 3 tilted pastel stickers with a FREE tag, 4 a dashed
+"for office teams" card, 5 each pack's in-game wallpaper), recommending 2, and asked G1 (the
+owner's words or the game's pack names), G2 (23 languages or English) and G3 (all year or with
+Christmas). The owner: "2 + add small label "FREE" to both buttons; G1–G3: A A A". B-38 filed.
+
+**Shipped:**
+
+- `proStrings.ts` (new): "Play {name} stories" and the tag in all 23 languages, `{name}` "GIS" or
+  "AI Slop" everywhere (G1 A); en the owner's, ru the agent's («Играть в истории GIS»,
+  «БЕСПЛАТНО»), 21 machine drafts on B-3's pile, each tag the word that language's "Free and open
+  source" already uses.
+- `render/page.ts`: the two Christmas places became bands every page has (`buttonBand`): the
+  Christmas button where the page has the edition, then the pair, GIS first. Each pack's button
+  is a link to `fmPackUrl` (`links.ts`, new): `?lang=…&pack=…&from=hub&hv=a`, its name the label
+  and the tag (WCAG 2.5.3), the icon decoration. `main.ts` sets their `hv` to the design shown,
+  as for the other links to Funny Multi.
+- `styles/landing.css`: `.band` for `.xmas`, a wrapping centred row; the white pills, teal
+  `#0f766e` and violet `#6d28d9` (5.4:1 and 7:1 on white; mint and lilac on hover), the yellow
+  tag on the corner, mirrored in right-to-left; beside a captioned Christmas button (a tablet)
+  the pair lines up with the button. From the cut-off `data-xmas` hides only the Christmas
+  button (G3 A).
+- Counts: `gis-top`, `gis-foot`, `dev-top`, `dev-foot` in the page's `track.ts` and the game
+  server's `analytics.ts`; `/stats/` lists them, counts them among the clicks to Funny Multi,
+  and gives each pack a "landing-page clicks" column in "The professional packs".
+- `deploy/ship-funny-family.sh` checks that `/ar/` (no Christmas) carries `gis-top`.
+- Design §4.4's landing-page paragraph amended; B-38 in `steering/tasks.md`; B-3's pile grows.
+
+**Tests:** page — every language has the four buttons in order, each with its pack's link, name,
+tag and icon, in the same bands as the Christmas buttons and after them; every language's label
+holds `{name}` once; the Christmas tests moved to the bands. `/stats/` — the four rows, the
+packs' click columns and the headline count. Server — the four ids keyed, a pack alone or a
+button as a pack refused.
+
+**In a real browser** (`.screens/landing-pro-buttons/check.mjs`, gitignored; the dev server on
+5187): en at 1280 px, a 1024 px touch tablet and a 390 px touch phone; ru; ar (right-to-left, no
+Christmas); de, ta and uk at 360 px; design B's background video; the cut-off (`data-xmas="over"`)
+— every button's link, name and design right, nothing past the screen's edge, the pair stacking
+under Christmas and its caption on a phone, the tooltip and the hover. Then the local game (5183
+and 3000) opened with exactly the buttons' query: ru with gis, en with dev, ar with gis — each in
+its language, wearing the pack, `from` and `hv` taken off the address, counting `fm_view` from the
+hub and `pro_view` for the pack; the local server took `gis-top` and `dev-foot` and refused a
+made-up id. Screenshots in `.screens/landing-pro-buttons/check/`.
+
+**Gates** (2026-12-10):
+- typecheck 0; lint 0; format:check clean;
+- `npm test` outside the sandbox: site 580, client 807, server 534, funny-one 178, shared 800,
+  cloudflare 88, no failures;
+- `npm audit`: 17 (14 moderate, 3 high), the ids accepted in Step 137; the lockfile unchanged;
+- CI: after the push.
+
+**The owner's word, 2026-12-10:** "Russian ok, A — commit, push and deploy". The Russian is
+read. **H1** (put after the checks: when the clicks start counting) — A: the landing page ships
+alone with `deploy/ship-funny-family.sh`, no game touched; the game server's four click ids go
+live with its next deploy, B-27's first. Until then the live server refuses those clicks (400,
+nothing kept); the visits they bring are counted in the game all the same, per pack.
+
+**Owed:** the push, CI and the landing page's deploy; then the owner's look on a phone and a
+laptop, which closes B-38.
+
+~~RESUME HERE (2026-12-10, after Step 147; B-38 code done, not committed).~~ — carried into the
+note below.
+
+**RESUME HERE (2026-12-10, after Step 147; B-38 committed, not pushed).** The professional packs'
+buttons on the landing page (B-38) pass every gate and the browser checks; the owner read the
+Russian and chose H1 A. **Next:** push, CI, `deploy/ship-funny-family.sh`; the game server's half
+of the click counts rides with B-27's first deploy. Then B-27 (a)+(b) — drain and
+notice — its D2–D7 taken; **D8** (whether an ended room counts as live; recommended C, for 10
+minutes after its end) and **D9** (a game's start during a drain; recommended B, refused with the
+updating message) are still the owner's. Its first deploy cannot drain: the log check as today,
+then `--force`. It lands before the freeze if it can, else after 7 January; B-33d waits behind it.
+No deploys 24–26 December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:**
+B-35a, the lobby's pack name (stay, or the word); itch.io support's reply; the real US$2
+sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader confirmation before
+1 Feb 2027.

@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CHR26_LANGUAGES, LANGUAGES } from '@funny/shared';
+import { CHR26_LANGUAGES, LANGUAGES, PRO_PACK_IDS } from '@funny/shared';
 import { describe, expect, it } from 'vitest';
 import { esc, withLink } from './html.ts';
 import { renderNotFound, renderStatsPage, renderXmasForward } from './extra.ts';
@@ -16,6 +16,7 @@ import {
   FM_PLAY_URL,
   FO_PLAY_URL,
   FO_URL,
+  fmPackUrl,
   fmUrl,
   GITHUB_REPOS,
   githubUrl,
@@ -24,6 +25,7 @@ import {
   ROOT_URL,
   SITE_ORIGIN,
 } from '../links.ts';
+import { PRO_BUTTON_NAMES, PRO_STRINGS, proLabel } from '../proStrings.ts';
 import { qrPath } from '../qr.ts';
 import { GAME_NAMES, STRINGS } from '../strings.ts';
 import { SUPPORT_STRINGS } from '../supportStrings.ts';
@@ -394,7 +396,7 @@ describe('the Christmas 2026 edition’s buttons (Step 119)', () => {
     const buttons = [...doc.querySelectorAll<HTMLAnchorElement>('a.btn-xmas')];
     if (!xmasCodes.includes(code)) {
       expect(buttons).toHaveLength(0);
-      expect(doc.querySelector('.xmas')).toBeNull();
+      expect(doc.querySelector('.xmas-wrap, .xmas-ended')).toBeNull();
       expect(head).not.toContain('data-xmas');
       return;
     }
@@ -416,11 +418,13 @@ describe('the Christmas 2026 edition’s buttons (Step 119)', () => {
     expect(new Set(buttons.map((a) => a.getAttribute('aria-describedby'))).size).toBe(2);
     // One under the header, before the hero; one last, above the footer.
     const main = doc.querySelector('main');
-    expect(main?.firstElementChild?.classList.contains('xmas-top')).toBe(true);
-    expect(main?.lastElementChild?.classList.contains('xmas-foot')).toBe(true);
+    expect(buttons[0]?.closest('.band')).toBe(main?.firstElementChild);
+    expect(buttons[1]?.closest('.band')).toBe(main?.lastElementChild);
+    expect(main?.firstElementChild?.classList.contains('band-top')).toBe(true);
+    expect(main?.lastElementChild?.classList.contains('band-foot')).toBe(true);
     const ended = [...doc.querySelectorAll('.xmas-ended')];
     expect(ended.map((p) => p.textContent)).toEqual([t.ended]);
-    expect(ended[0]?.closest('.xmas-top')).not.toBeNull();
+    expect(ended[0]?.closest('.band-top')).not.toBeNull();
     expect(head).toContain("d.setAttribute('data-xmas'");
   });
 
@@ -474,5 +478,59 @@ describe('the Christmas 2026 edition’s buttons (Step 119)', () => {
       [...doc.querySelectorAll<HTMLAnchorElement>('main a[data-lang]')].map((a) => a.dataset.lang),
     ).toEqual(CODES);
     expect(doc.body.textContent).not.toContain('support-open');
+  });
+});
+
+describe('the professional packs’ buttons (B-38)', () => {
+  it.each(CODES)('%s: GIS then AI Slop, top and foot, beside any Christmas button', (code) => {
+    const doc = parse(renderPage(code, ASSETS));
+    const buttons = [...doc.querySelectorAll<HTMLAnchorElement>('a.btn-pro')];
+    expect(buttons.map((a) => a.dataset.track)).toEqual([
+      'gis-top',
+      'dev-top',
+      'gis-foot',
+      'dev-foot',
+    ]);
+    const free = PRO_STRINGS[code].free;
+    for (const a of buttons) {
+      const pack = a.dataset.track?.startsWith('gis') ? 'gis' : 'dev';
+      const label = proLabel(code, pack);
+      // The pack's link in the page's language, marked as from here.
+      expect(a.getAttribute('href')).toBe(fmPackUrl(code, 'a', pack));
+      // Its name is the visible label and the tag; the icon is decoration.
+      expect(a.getAttribute('aria-label')).toBe(`${label}, ${free}`);
+      expect(a.textContent).toContain(label);
+      expect(a.querySelector('.pro-free')?.textContent).toBe(free);
+      expect(a.querySelector('.pro-icon')?.getAttribute('aria-hidden')).toBe('true');
+    }
+    // In the same bands as the Christmas buttons, after them.
+    const main = doc.querySelector('main');
+    const top = main?.firstElementChild;
+    const foot = main?.lastElementChild;
+    expect(top?.classList.contains('band-top')).toBe(true);
+    expect(foot?.classList.contains('band-foot')).toBe(true);
+    expect([...(top?.querySelectorAll('a') ?? [])].map((a) => a.dataset.track)).toEqual(
+      CHR26_LANGUAGES.includes(code as never)
+        ? ['xm-top', 'gis-top', 'dev-top']
+        : ['gis-top', 'dev-top'],
+    );
+    expect([...(foot?.querySelectorAll('a') ?? [])].map((a) => a.dataset.track)).toEqual(
+      CHR26_LANGUAGES.includes(code as never)
+        ? ['xm-foot', 'gis-foot', 'dev-foot']
+        : ['gis-foot', 'dev-foot'],
+    );
+  });
+
+  it('has every language’s label with the pack’s English word in it, and a tag', () => {
+    for (const code of CODES) {
+      expect(PRO_STRINGS[code].play.match(/\{name\}/g)).toHaveLength(1);
+      expect(PRO_STRINGS[code].free.trim()).not.toBe('');
+      for (const pack of PRO_PACK_IDS) {
+        expect(proLabel(code, pack)).toContain(PRO_BUTTON_NAMES[pack]);
+      }
+    }
+    expect(proLabel('en', 'gis')).toBe('Play GIS stories');
+    expect(proLabel('en', 'dev')).toBe('Play AI Slop stories');
+    expect(PRO_STRINGS.en.free).toBe('FREE');
   });
 });

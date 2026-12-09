@@ -81,8 +81,9 @@ const DEVICES = ['m', 'd'] as const;
 const GIFT_TARGETS = ['payid', 'sponsors', 'lightning', 'kofi', 'bmc', 'donate'] as const;
 // What was clicked on the hub: either game, the source code, the video, the
 // author's site, (Step 76) its Support Author ♥ and the gift rails on the
-// sheet that opens, (Step 110) either game's Google Play badge, and (Step
-// 119) the Christmas edition's two buttons to Funny Multi.
+// sheet that opens, (Step 110) either game's Google Play badge, (Step 119)
+// the Christmas edition's two buttons to Funny Multi, and (B-38) the
+// professional packs' buttons beside them, by pack and place.
 const HUB_TARGETS = [
   'fm',
   'fo',
@@ -95,6 +96,10 @@ const HUB_TARGETS = [
   ...GIFT_TARGETS,
   'xm-top',
   'xm-foot',
+  'gis-top',
+  'gis-foot',
+  'dev-top',
+  'dev-foot',
 ] as const;
 // Step 117 (B-29, D2 A): the Christmas 2026 edition's funnel. A game played in
 // a room offered the Christmas stories, with the host's switch as it stood

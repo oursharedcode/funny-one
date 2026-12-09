@@ -22,7 +22,7 @@
 #   4. checks through Caddy the English and Russian pages, /stats/, a missing
 #      path (404 with the page that says so), /x26 (Step 119; its forward to
 #      Funny Multi's pay page, Step 123) and the Christmas buttons, the
-#      trailer, the visit-count
+#      professional packs' buttons (B-38), the trailer, the visit-count
 #      summary (which crosses to the game's server), the bare-name redirect,
 #      and that Funny Multi's /health still answers.
 set -euo pipefail
@@ -123,6 +123,8 @@ has "$ORIGIN/no-such-page" 'noindex' || ok=0
 check "$ORIGIN/x26" "308 $ORIGIN/x26/" || ok=0
 has "$ORIGIN/x26/" 'pay=x26' || ok=0
 has "$ORIGIN/ru/" 'data-track="xm-top"' || ok=0
+# B-38: the professional packs' buttons, on every page — ar has no Christmas.
+has "$ORIGIN/ar/" 'data-track="gis-top"' || ok=0
 got="$(curl -s -o "$DEVNULL" -w '%{http_code} %{content_type}' --max-time 10 "$ORIGIN/media/clip.mp4" || true)"
 echo "    $ORIGIN/media/clip.mp4 -> $got"
 case "$got" in "200 video/mp4"*) ;; *) ok=0 ;; esac

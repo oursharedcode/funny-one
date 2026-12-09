@@ -9,8 +9,9 @@
 //   hub_click  once per tab per target (t): either game, the source code,
 //              the trailer, the author's site, (Step 76) the Support
 //              Author ♥ and each gift rail on the sheet it opens,
-//              (Step 110) either game's Google Play badge, and (Step 119)
-//              the Christmas edition's buttons, the top one and the foot one
+//              (Step 110) either game's Google Play badge, (Step 119) the
+//              Christmas edition's buttons, the top one and the foot one,
+//              and (B-38) the professional packs' beside them
 //
 // Step 119 (B-29): a visit sent by /x26/ — the QR code on a golden story's
 // download — comes marked `?from=xmas` and counts as one from there, whatever
@@ -47,6 +48,11 @@ const TARGETS = [
   'donate',
   'xm-top',
   'xm-foot',
+  // B-38: the professional packs' buttons, by pack and place.
+  'gis-top',
+  'gis-foot',
+  'dev-top',
+  'dev-foot',
 ] as const;
 export type ClickTarget = (typeof TARGETS)[number];
 

@@ -1262,21 +1262,88 @@ html.sheet-open {
    one under the header and one above the footer. The bell rings and the
    letters hop, one after another, every four seconds. Each word stays whole
    on its line. From the free part's cut-off the head script marks <html
-   data-xmas>: the buttons go, and a visitor sent by /x26 reads instead that
-   the edition has ended. */
-.xmas {
+   data-xmas>: the Christmas buttons go, and a visitor sent by /x26 reads
+   instead that the edition has ended. B-38: the professional packs' two
+   buttons share each band, in one centred row that wraps — Christmas alone
+   on a phone's line, the pair under it — and stay all year. */
+.band {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
   max-width: 1080px;
   margin-inline: auto;
-  padding: 12px 12px 0;
+  padding: 12px 12px 14px;
   text-align: center;
 }
 
-.xmas-foot {
+.band-foot {
   padding: 0 12px 64px;
+}
+
+.band-row,
+.pro-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  max-width: 100%;
+}
+
+/* B-38 (owner's pick, design 2): white pills, quieter than the red one, each
+   in its pack's colour, with a small yellow tag on the corner. */
+.btn-pro {
+  position: relative;
+  max-width: 100%;
+  min-height: 46px;
+  padding: 9px 18px;
+  background: var(--paper);
+  font-size: 1.0625rem;
+}
+
+.btn-pro-gis,
+.btn-pro-gis:hover {
+  color: #0f766e;
+}
+
+.btn-pro-dev,
+.btn-pro-dev:hover {
+  color: #6d28d9;
+}
+
+.btn-pro-gis:hover {
+  background: #ccfbf1;
+}
+
+.btn-pro-dev:hover {
+  background: #ede9fe;
+}
+
+.pro-icon {
+  flex: none;
+  font-size: 1.15em;
+  line-height: 1;
+}
+
+.pro-free {
+  position: absolute;
+  top: -11px;
+  inset-inline-end: -10px;
+  padding: 1px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #facc15;
+  color: var(--ink);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  white-space: nowrap;
+  transform: rotate(8deg);
+}
+
+[dir='rtl'] .pro-free {
+  transform: rotate(-8deg);
 }
 
 .btn-xmas {
@@ -1399,14 +1466,14 @@ html.sheet-open {
   height: 18px;
 }
 
-.xmas-foot .xmas-tip {
+.band-foot .xmas-tip {
   top: auto;
   bottom: 100%;
   margin: 0 0 14px;
   transform: translate(-50%, 4px);
 }
 
-.xmas-foot .xmas-tip::before {
+.band-foot .xmas-tip::before {
   inset: auto 0 -18px;
 }
 
@@ -1431,8 +1498,18 @@ html.sheet-open {
     align-items: center;
   }
 
+  /* B-38: beside a captioned Christmas button (a tablet), the packs' pair
+     lines up with the button, not with button and caption together. */
+  .band-row {
+    align-items: flex-start;
+  }
+
+  .pro-pair {
+    margin-top: 5px;
+  }
+
   .xmas-tip,
-  .xmas-foot .xmas-tip,
+  .band-foot .xmas-tip,
   .xmas-wrap[data-tip-hidden] .xmas-tip {
     position: static;
     width: auto;
@@ -1466,9 +1543,7 @@ html.sheet-open {
   font-weight: 700;
 }
 
-html[data-xmas] .xmas-wrap,
-html[data-xmas] .xmas-foot,
-html[data-xmas='over'] .xmas {
+html[data-xmas] .xmas-wrap {
   display: none;
 }
 

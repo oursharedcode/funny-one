@@ -16,11 +16,11 @@ import { initXmasButtons } from './client/xmasButtons.ts';
 
 // The built page links Funny Multi as design A's; tell the game which design
 // this visitor actually saw (the head script chose it), so its own counts of
-// visits from here split by design too. The Christmas buttons (Step 119) are
-// links to Funny Multi as well.
+// visits from here split by design too. The Christmas buttons (Step 119) and
+// the professional packs' (B-38) are links to Funny Multi as well.
 const variant = document.documentElement.dataset.variant === 'b' ? 'b' : 'a';
 for (const link of document.querySelectorAll<HTMLAnchorElement>(
-  'a[data-track="fm"], a[data-track^="xm-"]',
+  'a[data-track="fm"], a[data-track^="xm-"], a.btn-pro',
 )) {
   const url = new URL(link.href);
   url.searchParams.set('hv', variant);

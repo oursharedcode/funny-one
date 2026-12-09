@@ -9876,16 +9876,26 @@ alone with `deploy/ship-funny-family.sh`, no game touched; the game server's fou
 live with its next deploy, B-27's first. Until then the live server refuses those clicks (400,
 nothing kept); the visits they bring are counted in the game all the same, per pack.
 
-**Owed:** the push, CI and the landing page's deploy; then the owner's look on a phone and a
-laptop, which closes B-38.
+**Pushed** as `d6f8c8d` on the owner's word; **CI green** (run 48400848958, 2m35s).
+**Deployed** with `deploy/ship-funny-family.sh` the same day, every check through Caddy passing,
+`/ar/`'s `gis-top` among them; the game's container untouched. **Live look** in Chromium
+(`.screens/landing-pro-buttons/live.mjs`, gitignored, screenshots in `live/`): en at 1280 px and
+on a 390 px touch phone, ru on the phone, ar at 1280 px — all four buttons on each page, each
+link in the page's language with its pack, the Russian labels as read, nothing past the screen's
+edge.
+
+**Owed:** the owner's look on a phone and a laptop, which closes B-38.
 
 ~~RESUME HERE (2026-12-10, after Step 147; B-38 code done, not committed).~~ — carried into the
 note below.
 
-**RESUME HERE (2026-12-10, after Step 147; B-38 committed, not pushed).** The professional packs'
-buttons on the landing page (B-38) pass every gate and the browser checks; the owner read the
-Russian and chose H1 A. **Next:** push, CI, `deploy/ship-funny-family.sh`; the game server's half
-of the click counts rides with B-27's first deploy. Then B-27 (a)+(b) — drain and
+~~RESUME HERE (2026-12-10, after Step 147; B-38 committed, not pushed).~~ — carried into the note
+below.
+
+**RESUME HERE (2026-12-10, after Step 147; B-38 live).** The professional packs' buttons are on
+the live landing page (B-38; H1 A). **Next:** the owner's look on a phone and a laptop closes
+B-38 (move it to `steering/tasks-done.md`); the game server's half of the click counts rides with
+B-27's first deploy. Then B-27 (a)+(b) — drain and
 notice — its D2–D7 taken; **D8** (whether an ended room counts as live; recommended C, for 10
 minutes after its end) and **D9** (a game's start during a drain; recommended B, refused with the
 updating message) are still the owner's. Its first deploy cannot drain: the log check as today,

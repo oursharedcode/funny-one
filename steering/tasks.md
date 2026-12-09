@@ -1441,7 +1441,8 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
   own and need the game server's matching list (`analytics.ts`), live with its next deploy.
   **Code done 2026-12-10 (Step 147).** The owner, 2026-12-10: "Russian ok, A — commit, push and
   deploy" — the Russian read; **H1 A** the landing page shipped alone, no game touched; the click
-  counts wait for the game server's next deploy (B-27's first).
+  counts wait for the game server's next deploy (B-27's first). Pushed as `d6f8c8d`, CI green,
+  the landing page deployed the same day.
   - *Owed, the owner's:* a look on a phone and a laptop, which closes B-38.
 
 ## Dependency notes

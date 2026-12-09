@@ -482,6 +482,14 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
     Multi keeps nothing on the device); (d) two containers side by side, new rooms on the new one
     while the old drains — Caddy and sticky sockets, the most work. The agent's lean: (a) with
     (b) first, (c) only if players still lose games.
+  - **Owner decisions 2026-12-09** (proposed at /morning, "as recommended"): **D2** (a)+(b) —
+    drain and notice; nothing on the device, the privacy policy unchanged. **D3** `ship.sh`
+    waits up to 30 min for the live rooms, then stops without deploying (rerun later). **D4** a
+    live room is a game past the lobby, or any paid room. **D5** while draining, new rooms are
+    refused with a message ("updating, back in a minute"). **D6** the notice's text drafted by
+    the agent in all the interface's languages, the owner checking the Russian. **D7** a paid
+    room cut off by a forced deploy is only logged — its receipt is already written at shutdown
+    (Step 122); no new code is issued.
 - **B-28** Funny Multi's downloaded picture and 5 s video QR code now leads to the landing page
   instead of the source repository (owner request 2026-10-29). The in-game "Source on GitHub"
   footer link is unchanged — that one meets the AGPL's source-offer duty; an exported file isn't
@@ -1421,6 +1429,18 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
     project's own, as the README and `dev.svg`'s notice say.
   - *Done:* the six gates; a local browser check of both packs; the deploy on the owner's word,
     before the 24 December freeze (#16).
+- **B-33c** A professional pack's downloaded still carries both pictures (owner request
+  2026-12-09: "add pictures 1 and 2 … only one picture added. The video has two pictures"). The
+  still drew the ending picture only for a golden or a paid story, so a dev or gis story's still
+  had the scene alone while its video showed the scene and then the ending. Now the still draws
+  any ending the story has — the server gives one only where `drawsEnding` — under the scene,
+  the text and the footer below (owner pick 2026-12-09: "pictures on top", the order the end
+  screen and the Christmas stills already use). `downloadStory.ts`; design §4.4's client line.
+  **Code done 2026-12-09 (Step 143):** +1 test (the pro story's two pictures and the prose under
+  them; a story without an ending fetches one picture); a Chromium build of both stills through
+  the real module (512 × 1330 with two pictures, 512 × 818 with one).
+  - *Done:* the six gates; the deploy on the owner's word, before the 24 December freeze (#16);
+    the owner's download of a dev or gis story on a phone.
 
 ## Dependency notes
 

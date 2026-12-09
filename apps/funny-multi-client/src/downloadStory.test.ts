@@ -296,7 +296,9 @@ describe('buildStoryImageFile', () => {
       expect(drawn.map((c) => c.args[0])).toEqual([scene, expect.anything()]);
     });
 
-    it('never draws an ending for a story that is not golden', async () => {
+    // Step 143 (B-33c): a professional pack's story is neither golden nor
+    // paid, but its ending is drawn (`drawsEnding`) and its video shows it.
+    it("draws a professional pack story's ending under the scene, under the landing page's footer", async () => {
       await buildStoryImageFile({
         nickname: 'Mika',
         prose: 'x',
@@ -304,9 +306,28 @@ describe('buildStoryImageFile', () => {
         language: 'en',
         endingUrl: ENDING_URL,
       });
-      expect(fetchMock).not.toHaveBeenCalledWith(ENDING_URL);
+      const drawn = ctx.calls.filter((c) => c.method === 'drawImage');
+      expect(drawn[0]?.args).toEqual([scene, 0, 0, 512, 512]);
+      expect(drawn[1]?.args).toEqual([ending, 0, 512, 512, 512]);
+      const prose = ctx.calls.find((c) => c.method === 'fillText' && c.args[0] === 'x');
+      expect(prose?.args[2]).toBe(1024 + 28);
       expect(texts()).toContain('Funny Family');
       expect(toCanvas).toHaveBeenCalledWith(expect.anything(), LANDING_URL, expect.anything());
+    });
+
+    it('draws the scene alone for a story without an ending', async () => {
+      await buildStoryImageFile({
+        nickname: 'Mika',
+        prose: 'x',
+        pictureUrl: SCENE_URL,
+        language: 'en',
+        endingUrl: null,
+      });
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      const drawn = ctx.calls.filter((c) => c.method === 'drawImage');
+      expect(drawn.map((c) => c.args[0])).toEqual([scene, expect.anything()]);
+      const prose = ctx.calls.find((c) => c.method === 'fillText' && c.args[0] === 'x');
+      expect(prose?.args[2]).toBe(512 + 28);
     });
   });
 

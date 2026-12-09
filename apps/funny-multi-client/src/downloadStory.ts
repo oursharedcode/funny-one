@@ -29,6 +29,10 @@
 // Step 122: a paid story's still carries its ending too, and its footer the
 // buyer's thank-you line, wrapped when it is longer than the column — still
 // without a price or a code.
+//
+// Step 143 (B-33c): a professional pack's story (B-33) carries its ending too.
+// The still draws whatever ending the story has — the server gives one only to
+// a story that draws it (`drawsEnding`) — as its video already showed.
 
 import i18n, { proseFontFamily, textDirection } from './i18n/index';
 import { footerTarget } from './landingUrl';
@@ -107,7 +111,8 @@ export interface StoryImageOptions {
   golden?: boolean;
   /** Step 122: a story of a paid game, whose footer is the buyer's thank-you. */
   paid?: boolean;
-  /** Step 117: a golden or paid story's ending picture, drawn under the scene. */
+  /** Step 117: the story's ending picture, drawn under the scene — a golden,
+   *  a paid or (Step 143) a professional pack's story has one. */
   endingUrl?: string | null;
 }
 
@@ -130,11 +135,10 @@ export async function buildStoryImageFile(opts: StoryImageOptions): Promise<File
   const noticeFont = `${NOTICE_STYLE} ${proseFontFamily(language)}`;
 
   // Load the pictures first (if any) so their drawn height is known: the
-  // scene, and a golden or paid story's ending under it. The ending is best-effort —
+  // scene, and the story's ending under it when it has one. The ending is best-effort —
   // without it the still is the scene and the story, as for any other story.
   const picture = await loadPictureBitmap(pictureUrl);
-  const ending =
-    golden || paid ? await loadPictureBitmap(opts.endingUrl ?? null).catch(() => null) : null;
+  const ending = await loadPictureBitmap(opts.endingUrl ?? null).catch(() => null);
   const pictures = [picture, ending].filter((p): p is ImageBitmap => p !== null);
   const pictureHeight = pictures.length * WIDTH;
 

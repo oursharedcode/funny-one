@@ -302,7 +302,8 @@ export function optionsFor(slot: SlotIndex, content: StoryContent): readonly Ans
 - **On the client** (Step 117): the lobby's line and the host's switch; each round's options
   from `optionsFor(slot, content)`; the ending under the scene in the reveal and the gallery —
   a picture for a golden story, a card otherwise (`StoryEnding`); "🔔 A Christmas story" over a
-  golden one. A golden story's still stacks the ending under the scene, best-effort; its 5 s
+  golden one. A golden story's still stacks the ending under the scene, best-effort (since
+  Step 143, B-33c, any story's ending picture: a paid one's and a professional pack's too); its 5 s
   video switches to the ending at 2.5 s, a card when there is no picture, with sleigh bells
   since Step 126 (below). Their footer names the edition and leads to `/x26` on the
   website, to the landing page inside the Android app (`footerTarget`). **No price in a free

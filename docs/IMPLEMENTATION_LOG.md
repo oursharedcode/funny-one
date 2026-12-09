@@ -9506,13 +9506,51 @@ the push.
 **Owed:** the deploy, on the owner's word, before the 24 December freeze (#16), then the owner's
 look at both packs on a phone and a laptop — that closes B-33b, which stays open until then.
 
-**RESUME HERE (2026-12-09, after Step 142; pushed on the owner's confirm).** B-33 and B-33a are
-live (the game at image `funny-multi:5146425`). B-33b, the packs' own backgrounds, is built and
-in this push, not deployed. **Next:** CI on the push; then B-33b's deploy (`ship.sh`) on the
-owner's word, before 24 December, the server's log checked first for a game in progress, then
-the owner's look at `/dev/` and `/gis/` on a phone and a laptop — that closes B-33b. After it the
-owner picks at the next /morning: B-27 (a)+(b) was proposed on 2026-12-09, its six decisions
-unanswered; also open B-29a, B-31 and the rest of the backlog. No deploys 24–26 December,
-31 December–1 January or 6–7 January (#16). **Owed, the owner's:** itch.io support's reply; the
-real US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader confirmation
-before 1 Feb 2027; B-27's six decisions.
+~~RESUME HERE (2026-12-09, after Step 142; pushed on the owner's confirm).~~ — carried into the
+note below; CI on that push passed (run 48167610094).
+
+## Step 143 (task B-33c) — both pictures in a pack story's still (2026-12-09)
+
+**Owner decisions, 2026-12-09 (/morning):** D1 — B-33b's deploy now; D2–D7 of B-27 "as
+recommended", now written under B-27 in `steering/tasks.md` (they were not recorded on
+2026-12-09's first proposal). A new request: the end screen's still download should carry
+"pictures 1 and 2 … only one picture added. The video has two pictures"; asked where, the owner
+picked "pictures on top" (scene, ending, then the text and the footer).
+
+**The cause:** `buildStoryImageFile` fetched the ending only for a golden or a paid story. A
+professional pack's story (B-33, `kind: 'pro'`) is neither, though its ending is drawn
+(`drawsEnding`) and its video shows it — so a dev or gis story's still had the scene alone.
+
+**Shipped:** `downloadStory.ts` draws any ending the story has, under the scene, best-effort as
+before; the server sends one only where `drawsEnding`, so a base or slice story is unchanged.
+`downloadStory.test.ts`: the old "never draws an ending for a story that is not golden" became
+the pro story's case (both pictures, the prose at 1024 + 28, the landing page's footer), plus a
+story without an ending (one fetch, the prose at 512 + 28). Design §4.4's client line; B-33c in
+tasks.
+
+**The local check** (`.screens/step143-check.cjs`, gitignored; Chromium against Vite on 5183):
+the real module, two generated pictures — 512 × 1330 with both, picture 1 then 2 then the text
+and footer; 512 × 818 with one. No page errors.
+
+**Before the deploy:** the agent's read of the server's log was refused twice by the auto-mode
+classifier ("Unauthorized Access") on the owner's "D1 now"; and `ship.sh` builds the working
+tree, so B-33b alone would have shipped this step's uncommitted change under `39fc43d`'s tag.
+The owner then said "commit, push and deploy": one deploy carries B-33b and B-33c.
+
+**Gates** (2026-12-09): typecheck 0, lint 0, format:check clean; `npm test` outside the sandbox
+— site 555, client 786 (785 + 1), server 531, funny-one 178, shared 485, cloudflare 88, no
+failures. `npm audit`: 17 (14 moderate, 3 high), the ids accepted in Step 137. CI after the
+push.
+
+**Owed:** the deploy (B-33b and B-33c), then the owner's look at `/dev/` and `/gis/` on a phone
+and a laptop and one dev or gis story downloaded on a phone — that closes both.
+
+**RESUME HERE (2026-12-09, after Step 143; pushed on the owner's "commit, push and deploy").**
+B-33 and B-33a are live (the game at image `funny-multi:5146425`). B-33b (the packs'
+backgrounds) and B-33c (both pictures in a pack story's still) are in this push. **Next:** CI on
+the push; the server's log checked for a game in progress; `ship.sh`; then the owner's look at
+`/dev/` and `/gis/` on a phone and a laptop, and a dev or gis story downloaded — that closes
+both. Then B-27 (a)+(b), its decisions D2–D7 taken 2026-12-09 (tasks.md). No deploys 24–26
+December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** itch.io support's
+reply; the real US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader
+confirmation before 1 Feb 2027.

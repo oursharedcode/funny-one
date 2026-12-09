@@ -9803,15 +9803,21 @@ restarts; the live bundle `index-DVi8_joM.js` (1,194,162 B) holds the hat and it
 
 **Owed:** the owner's look in a paid Christmas game, which closes B-37.
 
+**Closed:** the owner's look ("checked, all ok — close B-37", 2026-12-10). B-37 moved to
+`steering/tasks-done.md`.
+
 ~~RESUME HERE (2026-12-10, after Step 146; B-37 committed, not pushed).~~ — carried into the
 note below.
 
-**RESUME HERE (2026-12-10, after Step 146; B-37 live).** The waiting face's Santa hat (B-37) is
-live since 14:05Z on 2026-12-09 (`1c76d21`, CI green); **owed:** the owner's look in a paid
-Christmas game, which closes it. **Next:** B-27 (a)+(b) — drain and notice — with D8
-(recommended C, live for 10 minutes after its end) and D9 (recommended B, refuse a game's start
-during a drain) still the owner's. It lands before the freeze if it can, else after 7 January;
-B-33d waits behind it. No deploys 24–26 December, 31 December–1 January or 6–7 January (#16).
-**Owed, the owner's:** B-35a, the lobby's pack name (stay, or the word); itch.io support's reply;
-the real US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader
-confirmation before 1 Feb 2027.
+~~RESUME HERE (2026-12-10, after Step 146; B-37 live).~~ — carried into the note below.
+
+**RESUME HERE (2026-12-10, after Step 146; B-37 closed).** The waiting face's Santa hat (B-37)
+is live since 14:05Z on 2026-12-09 (`1c76d21`, CI green) and closed on the owner's look.
+**Next:** B-27 (a)+(b) — drain and notice — its D2–D7 taken; **D8** (whether an ended room counts
+as live; recommended C, for 10 minutes after its end) and **D9** (a game's start during a drain;
+recommended B, refused with the updating message) are still the owner's. Its first deploy cannot
+drain (the running server has no drain yet): the log check as today, then `--force`. It lands
+before the freeze if it can, else after 7 January; B-33d waits behind it. No deploys 24–26
+December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** B-35a, the lobby's
+pack name (stay, or the word); itch.io support's reply; the real US$2 sponsorship (D4 of Step
+125); the live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.

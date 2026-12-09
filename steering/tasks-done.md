@@ -1698,3 +1698,12 @@ unless they carry advisories:
   - **Deployed 2026-12-09 (Steps 144–145)**, image `funny-multi:177390e`.
   - **Closed 2026-12-09 (Step 145)**, on the owner's "checked, all ok — close all three". The 21
     drafts stay on B-3's pile for native review.
+- [x] **B-37** The waiting face's Santa hat (owner request 2026-12-09, with a screenshot of the
+  waiting screen): in a whole Christmas game only — a paid one, every story the pack's — the
+  bored mascot on the waiting screen wears a Christmas hat; the free game, with its one golden
+  story, does not. Of five drawn options the owner picked **1**, the classic Santa hat (red, a
+  white fur brim, the tip flopping right to a white pompom), "ship it on its own" — not with
+  B-27. **Code done 2026-12-09 (Step 146):** `WaitingMascot`'s `hat`, WaitingScreen's `content`
+  (round:start's, `kind: 'paid'`, pack `chr26`); design §8.5 amended.
+  - **Deployed 2026-12-09 (Step 146)**, image `funny-multi:1c76d21`.
+  - **Closed 2026-12-10 (Step 146)**, on the owner's "checked, all ok — close B-37".

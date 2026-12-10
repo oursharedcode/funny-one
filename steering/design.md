@@ -701,6 +701,23 @@ Disconnect handling (T-2.4) follows SRC, with two deltas:
   sends `room:leave` on a `pagehide` that is not `persisted`, so a closed or reloaded tab does
   not leave a seat waiting 10 min.
 
+**Deploys that do not cut games off (B-27, DD-18), `drain.ts`.** A drain switch, off by
+default, at `${base}internal/drain` (GET status, POST on, DELETE off; each answers
+`{draining, live, rooms}`); the route answers only a loopback request without
+`x-forwarded-for` and treats anything else as an unknown address, so it is reached from inside
+the container (`docker compose exec`) and never through Caddy. While it is on, `room:create`,
+`game:start` and `game:restart` emit `error {code:'SERVER_UPDATING'}` (D5, D9 B; ahead of the
+create rate limit and of `prepareRestart`); `room:join` still works. A live room — what a drain
+waits for — is a game `playing`, a `reveal` less than 10 min after `revealedAt` (D8 C; set by
+`enterRevealPhase`, cleared by `startGame`), or a paid room past its lobby; a lobby never is,
+since the drain keeps it from starting. A drain nobody switches off lapses after 40 min. At
+SIGTERM `main()` calls `announceRestart` — logs each live room it cuts off (D7) and emits
+`server:restarting` to every socket — then closes after 1 s, so a long-polling page fetches
+the notice first. `deploy/drain.sh wait` switches the drain on and polls every 30 s until no
+room is live, giving up after 30 min (D3) with the drain switched off; `ship.sh` runs it just
+before `compose up` unless `--force`, and switches the drain off if anything fails before the
+new container is up.
+
 Deferred into the tasks that own them: `finalizePlayerRemoval` also re-broadcasts stats (T-5.3)
 and, when the drop lands in the reveal phase, kicks off bot-story pictures (T-4.4).
 
@@ -955,6 +972,14 @@ opens on the create screen, and goes Home, where a line says "You were away too 
 room went on without you." (`home.awayTooLong`) until the next room is created or joined. A
 reveal or end screen stays, since the story and the gallery on it are this page's own. The
 lobby sends `room:leave` on a `pagehide` that is not `persisted` (§6).
+
+B-27 (b): `server:restarting` (§6) changes what the page says. In a lobby or a round a notice
+covers the screen — "The game is updating" / "This game can't go on, sorry. In a minute you'll
+be back on the home screen to start a new one." (`restart.title`, `restart.seated`) with a
+spinner — and the next connection goes Home as above but without the "away too long" line. On a
+story or the end screen a notice the player closes says the room has closed and the stories
+stay (`restart.kept`, `restart.ok`); on Home the updating toast (`errors.SERVER_UPDATING`) is
+all.
 
 ### 8.5 The festive room look (Step 133, B-29)
 
@@ -1258,3 +1283,4 @@ device, is under `tasks.md` B-14.
 | DD-15 | Visit and funnel counts kept first-party by Funny Multi's server (`analytics.ts`): events with allowlisted labels only (variant, language, source, target, referrer class, phone or not), summed per UTC day into one JSON file in a volume, kept 400 days; the landing page posts through its own host, the game from its client (`funnel.ts`); `/stats/` (public, `noindex`) reads `GET /api/stats/summary`. No IP address, cookie or identifier is stored; nothing is sent from the Android app or under Do Not Track / Global Privacy Control. Step 79 (B-20): a visit (a landing-page or game view, nothing else) also adds one to its country's daily total, a tally kept apart from the labels; the server finds the country from the address in DB-IP's free country file (CC BY 4.0), which it downloads itself once a month into the volume and searches in memory (`geo.ts`), and keeps no address; `/stats/` draws the totals on a world map of its own (Natural Earth shapes, public domain) | Answers "does the landing page lead to plays and gifts" without a third-party tracker, a database or a consent banner; FM-CPL-2 says exactly this. The country tally answers "where do visitors come from" without sending an address to a lookup service or loading a map from a third party; apart from the labels, a country cannot single out the one visitor who came from it |
 | DD-16 | Packs (Step 103, B-29, §4.4): a pack is a second set of the seven pools, 5 options per slot, its ids carrying the pack inside the slug (`who.chr26-reindeer`); a story's content is `base`, `slice` (the pack on when, why and the ending only) or `full` (the pack in every slot); a scene's four picture slots come from one source, the base pools or one pack; a pack ending also gets an **aftermath** picture — the place and the ending, no characters — from its own skeleton and a style suffix without the character anchors | An id inside the slug keeps the wire format and `OPTION_ID_PATTERN` unchanged and cannot collide with a base id; a slice that never touches a picture slot gives every free room the pack's words at no picture cost, its scene already in the library; an aftermath without characters cannot fail to match the scene, as a second picture of the same characters would, and costs 25 pictures per pack instead of 3,125 |
 | DD-17 | Seat windows by phase (Step 132, B-29, §6, §8.4): an away player keeps a lobby seat 10 min and a game seat 65 s; Socket.IO keeps a saved connection 12 min, longer than both plus the minute of the `recovery:mark` every page gets; removing a player deletes their saved state, so a page back late gets a new connection and goes Home; Start removes anyone still away and bots fill the seats | A phone closes the game's connection while its owner is in a messenger sending the invite, which closed a lone host's room before anyone could open it (Step 127's finding); mid-game the others are waiting for that seat, so B14's 65 s stays; a recovery that outlasts the window has to be ended by the removal, or a late page would recover into a seat that is no longer its own |
+| DD-18 | Deploy by drain and notice (B-27, owner decisions D2–D9 of 2026-12-09/10, §6, §8.4): before replacing the container, refuse new rooms and games' starts and wait up to 30 min until no game is under way or less than 10 min past its reveal (a paid room past its lobby counts until left), else deploy nothing; at shutdown tell every page; nothing kept on the device | Rooms are in-memory, so any deploy ended every game (Step 94's finding). A drain plus a notice is the cheapest fix: no persistence, no rejoin, no privacy change (B-25), and the worst case is a deploy postponed, not a game lost; snapshots or two containers side by side stay unbuilt until players still lose games |

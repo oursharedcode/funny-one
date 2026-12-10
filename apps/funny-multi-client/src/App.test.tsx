@@ -1210,6 +1210,93 @@ describe('a seat lost while away (Step 132)', () => {
   });
 });
 
+// B-27 (b): the server restarting for a deploy says so before its connections
+// close; the room it ends cannot be recovered, so the new connection is a
+// fresh one (the mock's `recovered` stays false).
+describe('the server restarting (B-27)', () => {
+  const TITLE = 'The game is updating';
+  const SEATED =
+    "This game can't go on, sorry. In a minute you'll be back on the home screen to start a new one.";
+  const KEPT = 'This room has closed. Your stories stay on this screen.';
+  const AWAY = 'You were away too long — the room went on without you.';
+
+  it.each([
+    ['lobby', () => {}],
+    [
+      'writing',
+      () => socketMock.fire('round:start', { roundNumber: 0, question: 'Who?', deadline: 0 }),
+    ],
+  ] as const)(
+    'covers the %s screen, then goes Home with a fresh connection, not saying "away"',
+    async (phase, reach) => {
+      const { container } = renderInLobby();
+      reach();
+      await settle();
+      expect(phases(container)).toEqual([phase]);
+
+      socketMock.fire('server:restarting', undefined);
+      expect(screen.getByRole('alert').textContent).toContain(TITLE);
+      expect(screen.getByText(SEATED)).toBeTruthy();
+
+      socketMock.fire('connect', undefined);
+      await settle();
+      expect(phases(container)).toEqual(['home']);
+      expect(screen.queryByText(SEATED)).toBeNull();
+      expect(screen.queryByText(AWAY)).toBeNull();
+      expect(screen.getByText('Create room')).toBeTruthy();
+    },
+  );
+
+  it('leaves the end screen in place under a notice the player closes', async () => {
+    const { container } = renderInLobby();
+    socketMock.fire('round:start', { roundNumber: 0, question: 'Who?', deadline: 0 });
+    socketMock.fire('reveal:start', REVEAL);
+    fireEvent.click(screen.getByText('Continue'));
+    await settle();
+    expect(phases(container)).toEqual(['end']);
+
+    socketMock.fire('server:restarting', undefined);
+    expect(screen.getByText(KEPT)).toBeTruthy();
+    socketMock.fire('connect', undefined);
+    await settle();
+    expect(phases(container)).toEqual(['end']);
+    expect(screen.getByText(KEPT)).toBeTruthy();
+
+    fireEvent.click(screen.getByText('OK'));
+    expect(screen.queryByText(KEPT)).toBeNull();
+    expect(phases(container)).toEqual(['end']);
+  });
+
+  it('on Home only shows the updating toast', async () => {
+    const { container } = render(<App />);
+    socketMock.fire('server:restarting', undefined);
+    expect(screen.getByRole('alert').textContent).toBe('The game is updating — back in a minute');
+    expect(screen.queryByText(SEATED)).toBeNull();
+    socketMock.fire('connect', undefined);
+    await settle();
+    expect(phases(container)).toEqual(['home']);
+  });
+
+  it('still says "away" for a seat lost later in a room joined after the restart', async () => {
+    const { container } = renderInLobby();
+    await settle();
+    socketMock.fire('server:restarting', undefined);
+    socketMock.fire('connect', undefined);
+    await settle();
+
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'hostie' } });
+    fireEvent.click(screen.getByText('Create room'));
+    const create = socketMock.emitsOf('room:create').at(-1)!.args.at(-1) as (p: unknown) => void;
+    act(() => create({ roomCode: 'ABCD', socketId: 's3' }));
+    await settle();
+    expect(phases(container)).toEqual(['lobby']);
+
+    socketMock.fire('connect', undefined);
+    await settle();
+    expect(screen.getByText(AWAY)).toBeTruthy();
+  });
+});
+
 describe('subscriptions', () => {
   it('detaches every socket listener on unmount', () => {
     const { unmount } = render(<App />);

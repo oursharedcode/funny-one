@@ -212,6 +212,7 @@ export function createRoom(
     roundTimer: null,
     readyForRestart: new Set(),
     galleryShared: false,
+    revealedAt: null,
   };
   rooms.set(code, room);
   return room;

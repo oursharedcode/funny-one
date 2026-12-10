@@ -6,6 +6,7 @@
 #
 #   deploy/ship.sh ubuntu@152.69.166.212            # default remote dir ~/funny
 #   deploy/ship.sh ubuntu@152.69.166.212 /srv/funny
+#   deploy/ship.sh --force ubuntu@152.69.166.212    # no drain (B-27): see step 5
 #
 # Assumes the remote directory already holds a filled-in .env (see
 # .env.example: CLOUDFLARE_WORKER_URL/SECRET, BASE_PATH, FM_HOST, FM_APEX,
@@ -20,7 +21,12 @@
 #      and streams deploy/origin-root/funny37 (the privacy policy and
 #      assetlinks.json, served by Caddy itself — B-1b) into
 #      static/funny37-root, swapped in whole like Funny One's bundle;
-#   5. `docker compose --profile caddy up -d` on the host, reloads Caddy (a
+#   5. drains the running server (B-27, deploy/drain.sh): no new rooms or
+#      games, and a wait of up to 30 minutes until no game is live; on giving
+#      up it deploys nothing. --force skips the drain and ends every game in
+#      progress — after the log check of Step 94 only, and the only way past
+#      a running server older than B-27, which has no drain;
+#   6. `docker compose --profile caddy up -d` on the host, reloads Caddy (a
 #      changed Caddyfile is not picked up by `up` alone), then checks
 #      FM_HOST/health through Caddy, that the two origin-root files come from
 #      Caddy rather than the game's index.html, and that the old
@@ -28,7 +34,12 @@
 #      FM_HOST's /dev and /gis forward to their packs' links (Step 140).
 set -euo pipefail
 
-HOST="${1:?usage: deploy/ship.sh user@host [remote-dir]}"
+FORCE=0
+if [ "${1:-}" = --force ]; then
+  FORCE=1
+  shift
+fi
+HOST="${1:?usage: deploy/ship.sh [--force] user@host [remote-dir]}"
 REMOTE_DIR="${2:-funny}"
 # Git Bash rewrites arguments that look like POSIX paths ("/funny37-game"
 # becomes "C:/Program Files/Git/funny37-game"); this stops it. No effect
@@ -83,8 +94,20 @@ tar -C deploy/origin-root/funny37 -czf - . | ssh "$HOST" "set -e
   if [ -d funny37-root ]; then mv funny37-root funny37-root.old; fi
   mv funny37-root.new funny37-root && rm -rf funny37-root.old"
 
+# B-27 (a): last before the swap, so the wait does not include the build.
+if [ "$FORCE" = 1 ]; then
+  echo "==> --force: no drain — every game in progress ends now"
+else
+  echo "==> drain (up to 30 min)"
+  bash deploy/drain.sh wait "$HOST" "$REMOTE_DIR"
+  # Until the new container is up, a failure would leave the old one refusing
+  # rooms: switch its drain off on the way out.
+  trap 'bash deploy/drain.sh cancel "$HOST" "$REMOTE_DIR" >/dev/null 2>&1 || true' EXIT
+fi
+
 echo "==> compose up (profile caddy)"
 ssh "$HOST" "cd '$REMOTE_DIR' && docker compose --profile caddy up -d --no-build --remove-orphans && docker image prune -f >/dev/null"
+trap - EXIT
 
 # `up` leaves a running Caddy on its old Caddyfile when only that file changed
 # (the bind mount is read at start); reloading is a no-op otherwise.

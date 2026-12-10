@@ -203,6 +203,12 @@
     "privacy": "私隱政策",
     "contentNotice": "玩家揀嘅答案同 AI 圖片，由呢個伺服器嘅營運者負責，同上游項目無關。"
   },
+  "restart": {
+    "title": "遊戲更新緊",
+    "seated": "唔好意思，呢局遊戲冇得繼續喇。一分鐘後你會返到主畫面，可以開過新一局。",
+    "kept": "呢間房已經關咗。你啲故事會留喺呢個畫面度。",
+    "ok": "好"
+  },
   "errors": {
     "ROOM_NOT_FOUND": "搵唔到房間",
     "ROOM_LOCKED": "遊戲已經開始咗",
@@ -213,6 +219,7 @@
     "INVALID_OPTION": "呢個答案已經冇咗 — 揀過第二個啦",
     "RATE_LIMITED": "慢慢嚟，唞一唞先",
     "SERVER_BUSY": "伺服器好忙",
+    "SERVER_UPDATING": "遊戲更新緊 — 一分鐘後返嚟",
     "CODE_INVALID": "呢個聖誕代碼唔啱。檢查吓再試一次啦。",
     "CODE_BLOCKED": "呢個聖誕代碼已經用唔到。",
     "CODE_ENDED": "2026 聖誕特別版已經完咗。",

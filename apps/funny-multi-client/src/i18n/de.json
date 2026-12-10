@@ -203,6 +203,12 @@
     "privacy": "Datenschutzerklärung",
     "contentNotice": "Spielerantworten und KI-Bilder liegen in der Verantwortung des Betreibers dieses Servers, nicht des Upstream-Projekts."
   },
+  "restart": {
+    "title": "Das Spiel wird aktualisiert",
+    "seated": "Dieses Spiel kann leider nicht weitergehen. In einer Minute bist du wieder auf dem Startbildschirm und kannst ein neues starten.",
+    "kept": "Dieser Raum ist geschlossen. Deine Geschichten bleiben auf diesem Bildschirm.",
+    "ok": "OK"
+  },
   "errors": {
     "ROOM_NOT_FOUND": "Raum nicht gefunden",
     "ROOM_LOCKED": "Spiel hat schon begonnen",
@@ -213,6 +219,7 @@
     "INVALID_OPTION": "Diese Antwort ist nicht mehr verfügbar — wähle eine andere",
     "RATE_LIMITED": "Mal kurz langsamer",
     "SERVER_BUSY": "Server ist beschäftigt",
+    "SERVER_UPDATING": "Das Spiel wird aktualisiert — gleich wieder da",
     "CODE_INVALID": "Dieser Weihnachtscode stimmt nicht. Prüf ihn und versuch es nochmal.",
     "CODE_BLOCKED": "Dieser Weihnachtscode funktioniert nicht mehr.",
     "CODE_ENDED": "Die Weihnachtsausgabe 2026 ist zu Ende.",

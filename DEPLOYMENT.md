@@ -207,12 +207,24 @@ deploy/ship.sh ubuntu@<host-ip>          # remote dir defaults to ~/funny
 missing), builds the image with `BASE_PATH` (tagged with the git commit),
 `docker save | gzip | ssh … docker load`s it (~80 MB), copies `docker-compose.yml` and the
 Caddyfile next to `.env`, streams `deploy/origin-root/funny37` into `static/funny37-root`
-(swapped in whole), runs `docker compose --profile caddy up -d`, reloads Caddy, waits for
+(swapped in whole), drains the running server (below), runs
+`docker compose --profile caddy up -d`, reloads Caddy, waits for
 `https://FM_HOST/health` to answer through Caddy, checks that `/privacy` and
 `/.well-known/assetlinks.json` on `FM_HOST` come from Caddy (not the game's `index.html`) and
 that `https://SITE_HOST/funny37-game/` forwards to `FM_HOST`. The first run takes a minute longer
 while Caddy obtains its certificates. Re-run it to deploy a new commit; Caddy keeps its
 certificates across restarts.
+
+**Games in progress.** Rooms live only in the server's memory, so replacing the container ends
+every one. Before it does, `ship.sh` drains the running server (`deploy/drain.sh`): no new
+rooms and no game's start, then a wait — a status line every 30 s — until no game is under way
+and every finished one is 10 minutes past its reveal (a paid room counts until it is left).
+After 30 minutes it switches the drain off again and deploys nothing; run it later. A
+lobby is never waited for: its players are told the game is updating, and the restart notice
+sends them to a fresh home screen a minute later. `deploy/ship.sh --force ubuntu@<host-ip>`
+skips the drain and ends whatever is running — the only way past a server older than the
+drain, which `drain.sh` recognises and says so; read that server's log for a quiet moment
+first.
 
 **Moving a deployment from a sub-path to its own host** (production did this in B-1a): create
 the two new DNS records first; on the host edit `.env` — add `FM_HOST` and `FM_APEX`, set

@@ -195,6 +195,7 @@ export function startGame(room: Room, io: IO): void {
   room.phase = 'playing';
   room.currentRound = 0;
   room.galleryShared = false; // reset for a restarted game
+  room.revealedAt = null;
   const contents = contentsFor(room);
   room.stories = contents.map<RoomStory>((content) => ({
     answers: new Array<OptionId | null>(ROUNDS).fill(null),
@@ -412,6 +413,8 @@ export function revealProse(room: Room, answers: readonly string[]): string {
 // their own assembled story as private prose. Bots have no client to send to.
 export function enterRevealPhase(room: Room, io: IO): void {
   room.phase = 'reveal';
+  // B-27 (D8 C): a drain waits for this room 10 minutes from now (drain.ts).
+  room.revealedAt = Date.now();
   // Bot-owned stories never fire reveal:requestPicture — there is no client —
   // so without this their picture stays null forever and the room gallery
   // shows a permanent gap. Fire-and-forget, before any prose is sent: the

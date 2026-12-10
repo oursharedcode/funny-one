@@ -203,6 +203,12 @@
     "privacy": "Política de privacidade",
     "contentNotice": "As respostas dos jogadores e as imagens de IA são responsabilidade do operador deste servidor, não do projeto upstream."
   },
+  "restart": {
+    "title": "O jogo está sendo atualizado",
+    "seated": "Esta partida não pode continuar, desculpe. Em um minuto você volta à tela inicial para começar uma nova.",
+    "kept": "Esta sala foi fechada. Suas histórias continuam nesta tela.",
+    "ok": "OK"
+  },
   "errors": {
     "ROOM_NOT_FOUND": "Sala não encontrada",
     "ROOM_LOCKED": "O jogo já começou",
@@ -213,6 +219,7 @@
     "INVALID_OPTION": "Essa resposta não está mais disponível — escolha outra",
     "RATE_LIMITED": "Calma um instante",
     "SERVER_BUSY": "O servidor está ocupado",
+    "SERVER_UPDATING": "O jogo está sendo atualizado — voltamos em um minuto",
     "CODE_INVALID": "Este código de Natal está incorreto. Confira e tente de novo.",
     "CODE_BLOCKED": "Este código de Natal não funciona mais.",
     "CODE_ENDED": "A edição de Natal 2026 terminou.",

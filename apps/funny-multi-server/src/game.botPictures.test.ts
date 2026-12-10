@@ -73,6 +73,7 @@ function makeRoom(players: Player[], stories: RoomStory[]): Room {
     roundTimer: null,
     readyForRestart: new Set(),
     galleryShared: false,
+    revealedAt: null,
   };
 }
 

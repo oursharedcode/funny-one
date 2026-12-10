@@ -203,6 +203,12 @@
     "privacy": "Kebijakan privasi",
     "contentNotice": "Jawaban pemain dan gambar AI adalah tanggung jawab operator server ini, bukan proyek hulu."
   },
+  "restart": {
+    "title": "Permainan sedang diperbarui",
+    "seated": "Maaf, permainan ini tidak bisa dilanjutkan. Sebentar lagi kamu kembali ke layar utama untuk memulai yang baru.",
+    "kept": "Ruangan ini sudah ditutup. Cerita-ceritamu tetap ada di layar ini.",
+    "ok": "Oke"
+  },
   "errors": {
     "ROOM_NOT_FOUND": "Ruangan tidak ditemukan",
     "ROOM_LOCKED": "Permainan sudah dimulai",
@@ -213,6 +219,7 @@
     "INVALID_OPTION": "Jawaban ini sudah tidak tersedia — pilih yang lain",
     "RATE_LIMITED": "Pelan-pelan sebentar",
     "SERVER_BUSY": "Server sibuk",
+    "SERVER_UPDATING": "Permainan sedang diperbarui — kembali sebentar lagi",
     "CODE_INVALID": "Kode Natal itu salah. Periksa lalu coba lagi.",
     "CODE_BLOCKED": "Kode Natal ini sudah tidak berlaku.",
     "CODE_ENDED": "Edisi Natal 2026 sudah berakhir.",

@@ -65,6 +65,7 @@ import { registerSponsorsRoutes, sponsorsRail, type SponsorsSettings } from './s
 import { registerAdminRoutes } from './admin.js';
 import { registerInvitePreview } from './invitePreview.js';
 import { registerProPackPaths } from './proPackPaths.js';
+import { createDrain, isLiveRoom, registerDrainRoute, type Drain } from './drain.js';
 
 // ---------------------------------------------------------------------------
 // T-2.1 — bootstrap only (design §3). This is SRC/server/src/index.ts reduced
@@ -153,6 +154,13 @@ const CODE_MESSAGES: Record<CodeError | 'PACK_UNAVAILABLE', string> = {
   PACK_UNAVAILABLE: 'This room cannot play the pack.',
 };
 
+// B-27 (D5, D9): the English wire text of a room or a game refused while the
+// server drains before a deploy (drain.ts); the client shows its own words.
+const UPDATING: ErrorPayload = {
+  code: 'SERVER_UPDATING',
+  message: 'The game is updating. Back in a minute.',
+};
+
 // Visit and funnel events per IP per minute. A hub visit sends one or two and
 // a game one a handful, so this only stops a script, while a family or a
 // school behind one address stays far below it.
@@ -179,6 +187,11 @@ export const DISCONNECT_GRACE_MS = 65_000;
 export const RECOVERY_MARK_MS = 60_000;
 export const RECOVERY_WINDOW_MS = LOBBY_GRACE_MS + 2 * RECOVERY_MARK_MS;
 
+// B-27 (b): how long the restart notice has to reach every page before the
+// connections close at shutdown. Docker kills a container 10 s after its
+// SIGTERM; the close itself takes well under a second.
+const RESTART_NOTICE_MS = 1_000;
+
 export type GameIO = SocketIOServer<ClientToServerEvents, ServerToClientEvents>;
 
 export interface BuiltServer {
@@ -189,6 +202,13 @@ export interface BuiltServer {
   /** Step 122: the paid codes' receipt log and the codes, exposed for tests. */
   receipts: ReceiptLog;
   codes: PackCodes;
+  /** B-27: the drain before a deploy (drain.ts), exposed for tests. */
+  drain: Drain;
+  /**
+   * B-27 (b): tells every page the server is restarting and logs each live
+   * room it cuts off (D7). main() calls it at SIGTERM, before closing.
+   */
+  announceRestart(): void;
 }
 
 // Split out of SRC's monolithic main() so the transport shell is testable
@@ -384,6 +404,17 @@ export async function buildServer({
       return visits.summary(summaryDays(request.query.days));
     },
   );
+
+  // B-27 (a): the drain before a deploy, switched by deploy/drain.sh from
+  // inside this container (drain.ts). Registered before the bundle, whose
+  // catch-all would otherwise answer the path.
+  const drain = createDrain();
+  registerDrainRoute(fastify, {
+    base,
+    drain,
+    rooms: allRooms,
+    log: (message, status) => fastify.log.info(status, message),
+  });
 
   // Production: this same Fastify process serves the built client bundle —
   // one process, no nginx sidecar (spec §14). Unmatched routes fall back to
@@ -639,6 +670,12 @@ export async function buildServer({
     const userAgent = socket.handshake.headers['user-agent'];
 
     socket.on('room:create', (payload, ack) => {
+      // B-27 (D5): no new room while the server drains before a deploy. Ahead
+      // of the rate check, so a refusal takes no token.
+      if (drain.active()) {
+        socket.emit('error', UPDATING);
+        return;
+      }
       // Rate check first: a limited caller must not consume a room slot or a
       // code. room:create has no error branch on its ack (RoomCreateAck is a
       // success shape), so failures travel on the `error` event — SRC's
@@ -807,6 +844,11 @@ export async function buildServer({
         socket.emit('error', { code: 'ROOM_LOCKED', message: 'Game already started.' });
         return;
       }
+      // B-27 (D9 B): no game starts while the server drains; the lobby waits.
+      if (drain.active()) {
+        socket.emit('error', UPDATING);
+        return;
+      }
       // Step 132: Start ends every lobby window. A player still away is
       // dropped as a lobby leaver is, and a page of theirs that comes back
       // later goes Home; the bots below then take the seats up to three.
@@ -871,6 +913,12 @@ export async function buildServer({
         socket.emit('error', { code: 'ROOM_NOT_FOUND', message: 'No room.' });
         return;
       }
+      // B-27 (D9 B): "one more game" starts a game as Start does. Ahead of
+      // prepareRestart, which drops the bots and the ready marks.
+      if (drain.active()) {
+        socket.emit('error', UPDATING);
+        return;
+      }
       const result = prepareRestart(room, socket.id);
       if (!result.ok) {
         socket.emit('error', result.error);
@@ -915,7 +963,19 @@ export async function buildServer({
     });
   });
 
-  return { fastify, io, disconnects, receipts, codes };
+  function announceRestart(): void {
+    const now = Date.now();
+    for (const room of allRooms()) {
+      if (!isLiveRoom(room, now)) continue;
+      fastify.log.warn(
+        { room: room.code, phase: room.phase, paid: room.pack?.paid === true },
+        'live room cut off by the restart',
+      );
+    }
+    io.emit('server:restarting');
+  }
+
+  return { fastify, io, disconnects, receipts, codes, drain, announceRestart };
 }
 
 async function main(): Promise<void> {
@@ -923,7 +983,7 @@ async function main(): Promise<void> {
   // sync below, it is made here and never in a test. It is in place before
   // the listen, so no visit comes before it.
   let geo: Geo | null = null;
-  const { fastify, io } = await buildServer({
+  const { fastify, io, announceRestart } = await buildServer({
     countryOf: GEO_DIR ? (ip) => geo?.country(ip) ?? null : undefined,
   });
   geo = createGeo({
@@ -938,14 +998,20 @@ async function main(): Promise<void> {
   // runs the onClose hooks, among them the one that writes the visit counts
   // (analytics.ts) — without it a deploy would lose the counts since the last
   // periodic write. The timer bounds a close that hangs on a stuck socket.
+  // B-27 (b): first every page is told the server is restarting, and given a
+  // second to receive it — a page on long-polling fetches it on its next poll
+  // — before the connections close.
   const shutdown = (signal: NodeJS.Signals): void => {
     fastify.log.info(`${signal}: closing`);
-    setTimeout(() => process.exit(0), 5_000).unref();
-    void io
-      .close()
-      .catch(() => {})
-      .then(() => fastify.close())
-      .finally(() => process.exit(0));
+    setTimeout(() => process.exit(0), 6_000).unref();
+    announceRestart();
+    setTimeout(() => {
+      void io
+        .close()
+        .catch(() => {})
+        .then(() => fastify.close())
+        .finally(() => process.exit(0));
+    }, RESTART_NOTICE_MS);
   };
   process.once('SIGTERM', shutdown);
   process.once('SIGINT', shutdown);

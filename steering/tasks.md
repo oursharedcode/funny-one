@@ -165,7 +165,8 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
 - **B-3** Native-speaker review of the 21 machine-drafted pool languages (OD-F5): T-6.3's 13,
   B-16's five and B-21's three; and B-29's chr26 texts in 18 languages (Step 118, 35 each); and
   B-36's dev and gis texts in 21 languages (Step 145, 70 each: 35 a pack); and B-38's two
-  landing-page strings in 21 languages (Step 147, `proStrings.ts`).
+  landing-page strings in 21 languages (Step 147, `proStrings.ts`); and B-27's five game
+  strings in 21 languages (Step 148, `restart.*` and `errors.SERVER_UPDATING`).
 - **B-4** Per-option gloss in joiner's UI language on the combobox (design §8.1 deferral).
 - **B-5** Theme packs as pool extensions (pirates/space/dinosaurs — MON-3 mechanism, shared
   with future Funny One).
@@ -492,6 +493,19 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
     the agent in all the interface's languages, the owner checking the Russian. **D7** a paid
     room cut off by a forced deploy is only logged — its receipt is already written at shutdown
     (Step 122); no new code is issued.
+  - **Owner decisions 2026-12-10** ("D8 C, D9 B"): **D8 C** a game at its reveal stays live
+    for 10 min after the reveal opens — the stories read, the pictures saved, one more game
+    voted — then no longer holds a deploy up. **D9 B** while draining, a game's start is
+    refused with the same updating message; the agent applies it to "one more game" too, which
+    starts a game just the same.
+  - **Code done 2026-12-10 (Step 148):** `drain.ts` (the switch, the live-room rule, the
+    in-container route), the refusals and `server:restarting` in `index.ts`, the client's two
+    notices and the toast in 23 languages, `deploy/drain.sh` run by `ship.sh` (`--force` skips
+    it); design §6, §8.4 and DD-18. **A paid lobby is not waited for** (owner's "A",
+    2026-12-10, with the Russian read) — D9 B keeps it from starting, so waiting would only run
+    out the 30 minutes; its code stays on the phone and makes the next room paid. *Owed:* push
+    and the first deploy — a log check and `--force`, which also carries B-38's click ids; a
+    look on a phone afterwards closes B-27.
   - Its first deploy also carries B-38's four click ids to the live server (`analytics.ts`;
     owner decision H1 A, 2026-12-10): until then the landing page's pack buttons are refused
     there and go uncounted.

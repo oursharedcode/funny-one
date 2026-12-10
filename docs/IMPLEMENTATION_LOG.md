@@ -9895,14 +9895,87 @@ below.
 
 ~~RESUME HERE (2026-12-10, after Step 147; B-38 live).~~ — carried into the note below.
 
-**RESUME HERE (2026-12-10, after Step 147; B-38 closed).** The professional packs' buttons are
-live on the landing page; their click counts go live with the game server's next deploy, B-27's
-first (`analytics.ts`'s four ids, already in `main`). **Next:** B-27 (a)+(b) — drain and notice —
-its D2–D7 taken; **D8** (whether an ended room counts as live; recommended C, for 10
-minutes after its end) and **D9** (a game's start during a drain; recommended B, refused with the
-updating message) are still the owner's. Its first deploy cannot drain: the log check as today,
-then `--force`. It lands before the freeze if it can, else after 7 January; B-33d waits behind it.
-No deploys 24–26 December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:**
-B-35a, the lobby's pack name (stay, or the word); itch.io support's reply; the real US$2
-sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader confirmation before
-1 Feb 2027.
+~~RESUME HERE (2026-12-10, after Step 147; B-38 closed).~~ — carried into the note below.
+
+## Step 148 (task B-27 (a)+(b)) — deploys that drain first and say so (2026-12-10)
+
+**Owner decisions:** D2–D7 on 2026-12-09 (in `steering/tasks.md`); on 2026-12-10, "D8 C, D9 B"
+— a game at its reveal stays live 10 minutes after the reveal opens; a game's start during a
+drain is refused with the updating message. The agent applies D9 to "one more game" as well,
+since it starts a game the same way, and reads D4 ("any paid room") as any paid room *past its
+lobby*: D9 B keeps a lobby from starting, so waiting for one would only run out the 30 minutes,
+and the code that paid for it stays on the phone, making the next room paid. That reading is
+the owner's to confirm.
+
+**Shipped:**
+
+- `drain.ts` (new): `isLiveRoom` (playing; a reveal under 10 min from `revealedAt`; a paid room
+  past its lobby), `createDrain` (lapses after 40 min if nobody switches it off), and
+  `${base}internal/drain` — GET status, POST on, DELETE off, each answering
+  `{draining, live, rooms}` — for a loopback request without `x-forwarded-for` only; anything
+  else gets the unknown-address answer, so Caddy cannot reach it.
+- `index.ts`: while draining, `room:create` (ahead of its rate limit), `game:start` and
+  `game:restart` (ahead of `prepareRestart`) emit `SERVER_UPDATING`; joins still work. At
+  SIGTERM `announceRestart` logs each live room cut off (D7) and emits `server:restarting`;
+  the connections close 1 s later. `Room.revealedAt` (shared `events.ts`), set at the reveal,
+  cleared at a game's start; `SERVER_UPDATING` and `server:restarting` in the contract.
+- Client `App.tsx`: in a lobby or a round, a notice covers the screen with a spinner, and the
+  new connection goes Home without the "away too long" line; on a story or the end screen, a
+  notice the player closes; on Home, the updating toast. Five strings in all 23 catalogues: en
+  and ru the agent's for the owner to read («Игра обновляется — вернёмся через минуту»,
+  «Игра обновляется», «Эту игру уже не продолжить, простите. Через минуту вы вернётесь на
+  главный экран и сможете начать новую.», «Комната закрылась. Ваши истории остаются на этом
+  экране.», «Понятно»), 21 machine drafts on B-3's pile.
+- `deploy/drain.sh` (new): `wait` (on, a status line every 30 s, off and fail after 30 min or
+  on an interrupt), `cancel`, `status`; each call runs `node -` inside the container through
+  `docker compose exec`, or through `DRAIN_EXEC`. `deploy/ship.sh` runs `wait` just before
+  `compose up`, switches the drain off if anything fails before the new container is up, and
+  takes `--force` to skip it. `DEPLOYMENT.md`, design §6, §8.4 and DD-18.
+
+**Tests:** server — `drain.test.ts` (the live-room rule at 10 min and for paid rooms, the switch
+and its lapse, the route on, off, under the base path, and refused from another address or
+through a proxy), `drain.socket.test.ts` (a room refused then made, a join allowed and Start
+refused then started, "one more game" refused with the room untouched, a game under way played
+to its reveal and counted live, the notice on every page). Client — the notice over the lobby
+and a round then Home without "away", the end screen kept under a closable notice, the toast on
+Home, and "away" still said for a later room; the error catalogue names the new code.
+
+**In a real browser, against the real image** (`.screens/step148-check.mjs`, gitignored; the
+image built here and run as a throwaway container on 127.0.0.1:5188, so SIGTERM went docker
+stop → npm → node as in production): requests from outside the container got the game's page
+and switched nothing; `drain.sh wait` (through `DRAIN_EXEC`, 6 s limit) gave up on two live
+games and switched the drain off; with the drain on, a new room was refused in en, ru and he,
+Start in a Russian lobby, "one more game" in English, while a Russian game under way played to
+its reveal; at `docker stop` (2.7 s, not the 10 s kill) the seated notice covered the ru and he
+lobbies, the closable one the ru story and the en end screen, Home got the toast, and the log
+named the two live rooms cut off; at `docker start` both lobbies' pages came Home with no "away"
+line and the story stayed. 33 checks, no problem; screenshots in `.screens/step148/`.
+
+**Gates** (2026-12-10):
+- typecheck 0; lint 0; format:check clean;
+- `npm test` outside the sandbox: site 580, client 812, server 550, funny-one 178, shared 800,
+  cloudflare 88, no failures (a first run beside the image build timed out in five client tests
+  and one server timing test; all passed alone and in the full rerun);
+- `npm audit`: 17 (14 moderate, 3 high), the ids accepted in Step 137; the lockfile unchanged;
+- CI: after the push.
+
+**The owner's word, 2026-12-10:** "Russian ok, A — commit, push and deploy". The Russian is
+read. **D4 meets D9 B for a paid lobby** (put after the checks) — A: a paid lobby is not waited
+for; it is cut at the restart, and the code kept on the phone makes the next room paid. Not B
+(paid rooms may start during a drain, against D9) nor C (wait for it and refuse its Start, so
+the deploy mostly gives up after 30 minutes).
+
+**Owed:** the push and the first deploy — the running server has no drain yet, so the log
+check of Step 94, then `deploy/ship.sh --force`; it also puts B-38's four click ids live. A
+phone's look afterwards closes B-27.
+
+~~RESUME HERE (2026-12-10, after Step 148; B-27 code done, not committed).~~ — carried into the
+note below.
+
+**RESUME HERE (2026-12-10, after Step 148; B-27 committed, not pushed).** The drain and the
+restart notice (B-27 (a)+(b)) are committed on the owner's word. **Next:** push, CI, then the
+first deploy with `--force` after a log check; the next deploys drain by themselves. Then B-33d (pack videos counted on `/stats/`). It
+lands before the freeze if it can, else after 7 January. No deploys 24–26 December,
+31 December–1 January or 6–7 January (#16). **Owed, the owner's:** B-35a, the lobby's pack name
+(stay, or the word); itch.io support's reply; the real US$2 sponsorship (D4 of Step 125); the
+live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.

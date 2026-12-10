@@ -203,6 +203,12 @@
     "privacy": "Ìlànà ìpamọ́ àṣírí",
     "contentNotice": "Àṣàyàn àwọn òṣèré àti àwòrán ọgbọ́n àtọwọ́dá jẹ́ ojúṣe ẹni tó ń bójú tó sẹ́fà yìí, kì í ṣe ti iṣẹ́ àkànṣe ìpilẹ̀ṣẹ̀."
   },
+  "restart": {
+    "title": "A ń ṣe àtúnṣe eré náà",
+    "seated": "Má bínú, eré yìí kò lè tẹ̀síwájú. Ní ìṣẹ́jú kan, wàá padà sí ojú-ìwé àkọ́kọ́ láti bẹ̀rẹ̀ eré tuntun.",
+    "kept": "Yàrá yìí ti ti. Àwọn ìtàn rẹ ṣì wà lórí ojú-ìwé yìí.",
+    "ok": "Ó dáa"
+  },
   "errors": {
     "ROOM_NOT_FOUND": "A kò rí yàrá náà",
     "ROOM_LOCKED": "Eré ti bẹ̀rẹ̀ tẹ́lẹ̀",
@@ -213,6 +219,7 @@
     "INVALID_OPTION": "Ìdáhùn yẹn kò sí mọ́ — yan òmíràn",
     "RATE_LIMITED": "Rọra díẹ̀",
     "SERVER_BUSY": "Ọwọ́ sẹ́fà dí",
+    "SERVER_UPDATING": "A ń ṣe àtúnṣe eré náà — a ó padà dé ní ìṣẹ́jú kan",
     "CODE_INVALID": "Kóòdù Kérésìmesì yìí kò tọ̀nà. Ṣàyẹ̀wò rẹ̀, kí o sì tún gbìyànjú.",
     "CODE_BLOCKED": "Kóòdù Kérésìmesì yìí kò ṣiṣẹ́ mọ́.",
     "CODE_ENDED": "Ẹ̀dà Kérésìmesì 2026 ti parí.",

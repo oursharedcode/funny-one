@@ -22,6 +22,13 @@
 // them — and comes and goes on every phone with the host's switch. While the
 // pack is on, every tap and key press also readies the bell a golden story's
 // reveal rings (revealBell.ts), since a phone sounds only after a tap.
+//
+// B-27 (b): a server shutting down for a deploy says so (`server:restarting`)
+// before its connections close, and every room on it ends. In a lobby or a
+// round a notice covers the screen — this game cannot go on, and Home comes
+// back in a minute — and the new connection then goes Home without the "away
+// too long" line. A story or the end screen stays, under a notice the player
+// closes; on Home the updating toast is all there is to say.
 
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -151,6 +158,12 @@ export default function App() {
   const [lostPlayer, setLostPlayer] = useState<string | null>(null);
   // Step 132: Home's "you were away too long" line, until the next room.
   const [awayTooLong, setAwayTooLong] = useState(false);
+  // B-27 (b): the server's restart notice — 'seated' over a lobby or a round,
+  // whose game cannot go on; 'kept' over a story or the end screen, which
+  // stay. The ref tells the next connection a seated page lost its room to
+  // the restart, not to being away.
+  const [restart, setRestart] = useState<'seated' | 'kept' | null>(null);
+  const restartedRef = useRef(false);
   // Step 133: whether Home wears its Christmas dressing, as Home last said.
   const [homeChristmas, setHomeChristmas] = useState(false);
   // B-33b: the professional pack a room made on Home would play, as Home last said.
@@ -275,11 +288,25 @@ export default function App() {
       setError(t(`errors.${data.code}`, { defaultValue: data.message }));
       window.setTimeout(() => setError(null), 3000);
     };
+    // B-27 (b): see the header.
+    const onRestarting = (): void => {
+      setLostPlayer(null);
+      if (phaseRef.current === 'home') {
+        onError({ code: 'SERVER_UPDATING', message: '' });
+        return;
+      }
+      const seated = SEATED_PHASES.has(phaseRef.current);
+      restartedRef.current = seated;
+      setRestart(seated ? 'seated' : 'kept');
+    };
     // Step 132: a connection that is not the old one recovered means the seat
     // is gone (see the header). Inside its window the old one always recovers,
     // with what it missed delivered before this runs.
     const onConnect = (): void => {
       if (socket.recovered || !SEATED_PHASES.has(phaseRef.current)) return;
+      const restarted = restartedRef.current;
+      restartedRef.current = false;
+      setRestart(null);
       leaveJoinLink();
       setLobby(null);
       setRound(null);
@@ -289,10 +316,11 @@ export default function App() {
       setGameOver(false);
       setGallery(null);
       setLostPlayer(null);
-      setAwayTooLong(true);
+      setAwayTooLong(!restarted);
       setPhase('home');
     };
     socket.on('connect', onConnect);
+    socket.on('server:restarting', onRestarting);
     socket.on('round:start', onRoundStart);
     socket.on('round:waiting', onRoundWaiting);
     socket.on('reveal:start', onRevealStart);
@@ -304,6 +332,7 @@ export default function App() {
     socket.on('error', onError);
     return () => {
       socket.off('connect', onConnect);
+      socket.off('server:restarting', onRestarting);
       socket.off('round:start', onRoundStart);
       socket.off('round:waiting', onRoundWaiting);
       socket.off('reveal:start', onRevealStart);
@@ -427,6 +456,7 @@ export default function App() {
       <HomeScreen
         onJoined={(state) => {
           setAwayTooLong(false);
+          setRestart(null);
           setLobby(state);
           setPhase('lobby');
         }}
@@ -499,6 +529,36 @@ export default function App() {
               {t('playerLost.newRoom')}
             </button>
           </div>
+        </div>
+      )}
+      {restart === 'seated' && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/40 p-4">
+          <div
+            role="alert"
+            className="flex w-[min(92vw,28rem)] flex-col items-center gap-3 rounded-xl border-2 border-pink-500 bg-white p-5 text-center shadow-lg"
+          >
+            <p className="text-lg font-bold text-gray-800">{t('restart.title')}</p>
+            <p className="text-gray-700">{t('restart.seated')}</p>
+            <span
+              aria-hidden="true"
+              className="h-7 w-7 animate-spin rounded-full border-4 border-pink-200 border-t-pink-500 motion-reduce:animate-none"
+            />
+          </div>
+        </div>
+      )}
+      {restart === 'kept' && (
+        <div
+          role="alert"
+          className="fixed left-1/2 top-4 z-50 flex w-[min(92vw,28rem)] -translate-x-1/2 flex-col gap-3 rounded-xl border-2 border-pink-500 bg-white p-4 text-center shadow-lg"
+        >
+          <p className="font-semibold text-gray-800">{t('restart.title')}</p>
+          <p className="text-gray-700">{t('restart.kept')}</p>
+          <button
+            className="rounded bg-pink-500 py-3 font-semibold text-white"
+            onClick={() => setRestart(null)}
+          >
+            {t('restart.ok')}
+          </button>
         </div>
       )}
       {supportOpen && support && hasAnyRail(support) && (

@@ -203,6 +203,12 @@
     "privacy": "隐私政策",
     "contentNotice": "玩家的答案和 AI 图片由本服务器的运营者负责，与上游项目无关。"
   },
+  "restart": {
+    "title": "游戏正在更新",
+    "seated": "抱歉，这局游戏无法继续了。一分钟后你会回到主屏幕，可以开始新的一局。",
+    "kept": "这个房间已关闭。你的故事仍会留在这个屏幕上。",
+    "ok": "好的"
+  },
   "errors": {
     "ROOM_NOT_FOUND": "未找到房间",
     "ROOM_LOCKED": "游戏已经开始",
@@ -213,6 +219,7 @@
     "INVALID_OPTION": "这个答案已不可用 — 请选择另一个",
     "RATE_LIMITED": "请稍微慢一点",
     "SERVER_BUSY": "服务器繁忙",
+    "SERVER_UPDATING": "游戏正在更新 — 一分钟后回来",
     "CODE_INVALID": "这个圣诞代码不正确。请检查后再试一次。",
     "CODE_BLOCKED": "这个圣诞代码已失效。",
     "CODE_ENDED": "2026 圣诞特别版已结束。",

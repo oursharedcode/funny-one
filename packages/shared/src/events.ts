@@ -173,6 +173,9 @@ export interface Room {
   // True once the host has shared the room gallery (spec §24). While set, a
   // late-arriving picture re-broadcasts gallery:ready so the gallery self-heals.
   galleryShared: boolean;
+  // Server only (B-27, owner decision D8 C): when this game's reveal opened,
+  // epoch ms; null before it. A drain waits for the room 10 minutes from it.
+  revealedAt: number | null;
 }
 
 // ============================================================================
@@ -201,7 +204,10 @@ export type ErrorCode =
   | 'CODE_BLOCKED'
   | 'CODE_ENDED'
   | 'CODE_PENDING'
-  | 'PACK_UNAVAILABLE';
+  | 'PACK_UNAVAILABLE'
+  // NEW (B-27, owner decisions D5 and D9) — the server is draining before a
+  // deploy: no new room, and no game's start, until it is back.
+  | 'SERVER_UPDATING';
 
 export interface ErrorPayload {
   code: ErrorCode;
@@ -595,5 +601,8 @@ export interface ServerToClientEvents {
   // Socket.IO to recover the page after a long lobby absence (the server's
   // RECOVERY_MARK_MS).
   'recovery:mark': () => void;
+  // B-27 (b): sent to every connected page as the server shuts down for a
+  // deploy, just before the connections close. Every room on it ends.
+  'server:restarting': () => void;
   error: (payload: ErrorPayload) => void;
 }

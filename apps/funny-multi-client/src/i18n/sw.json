@@ -203,6 +203,12 @@
     "privacy": "Sera ya faragha",
     "contentNotice": "Majibu ya wachezaji na picha za akili bandia ni jukumu la mwendeshaji wa seva hii, si la mradi wa asili."
   },
+  "restart": {
+    "title": "Mchezo unasasishwa",
+    "seated": "Samahani, mchezo huu hauwezi kuendelea. Baada ya dakika moja utarudi kwenye skrini ya mwanzo ili uanzishe mchezo mpya.",
+    "kept": "Chumba hiki kimefungwa. Hadithi zako zinabaki kwenye skrini hii.",
+    "ok": "Sawa"
+  },
   "errors": {
     "ROOM_NOT_FOUND": "Chumba hakijapatikana",
     "ROOM_LOCKED": "Mchezo umeshaanza",
@@ -213,6 +219,7 @@
     "INVALID_OPTION": "Jibu hilo halipo tena — chagua jingine",
     "RATE_LIMITED": "Punguza kasi kidogo",
     "SERVER_BUSY": "Seva ina shughuli nyingi",
+    "SERVER_UPDATING": "Mchezo unasasishwa — tutarudi baada ya dakika moja",
     "CODE_INVALID": "Msimbo huu wa Krismasi si sahihi. Uangalie, kisha ujaribu tena.",
     "CODE_BLOCKED": "Msimbo huu wa Krismasi haufanyi kazi tena.",
     "CODE_ENDED": "Toleo la Krismasi 2026 limekwisha.",

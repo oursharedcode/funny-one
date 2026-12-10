@@ -202,6 +202,12 @@
     "privacy": "Privacy policy",
     "contentNotice": "Player picks and AI pictures are the responsibility of the operator of this server, not of the upstream project."
   },
+  "restart": {
+    "title": "The game is updating",
+    "seated": "This game can't go on, sorry. In a minute you'll be back on the home screen to start a new one.",
+    "kept": "This room has closed. Your stories stay on this screen.",
+    "ok": "OK"
+  },
   "errors": {
     "ROOM_NOT_FOUND": "Room not found",
     "ROOM_LOCKED": "Game already started",
@@ -212,6 +218,7 @@
     "INVALID_OPTION": "That answer is no longer available — pick another",
     "RATE_LIMITED": "Slow down a moment",
     "SERVER_BUSY": "Server is busy",
+    "SERVER_UPDATING": "The game is updating — back in a minute",
     "CODE_INVALID": "That Christmas code isn't right. Check it and try again.",
     "CODE_BLOCKED": "This Christmas code no longer works.",
     "CODE_ENDED": "The Christmas 2026 edition has ended.",

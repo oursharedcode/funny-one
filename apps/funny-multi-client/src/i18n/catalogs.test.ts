@@ -174,6 +174,8 @@ describe('catalogue coverage', () => {
       CODE_ENDED: true,
       CODE_PENDING: true,
       PACK_UNAVAILABLE: true,
+      // B-27: a room or a game refused while the server drains.
+      SERVER_UPDATING: true,
     };
     for (const [code, catalog] of Object.entries(CATALOGS)) {
       const errors = catalog.errors as Record<string, string>;

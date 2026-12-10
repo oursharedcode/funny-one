@@ -1722,7 +1722,7 @@ unless they carry advisories:
   own and need the game server's matching list (`analytics.ts`). **Code done 2026-12-10 (Step
   147)**; the owner: "Russian ok, A — commit, push and deploy" — **H1 A** the landing page
   shipped alone, no game touched; the click counts go live with the game server's next deploy
-  (B-27's first, noted there).
+  (B-27's first, noted there) — **live 2026-12-10 (Step 148, `b065ff8`)**.
   - **Deployed 2026-12-10 (Step 147)**, `d6f8c8d`, `deploy/ship-funny-family.sh`.
   - **Closed 2026-12-10 (Step 147)**, on the owner's "close B-38". The 21 drafts stay on B-3's
     pile for native review.

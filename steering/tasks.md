@@ -503,12 +503,11 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
     notices and the toast in 23 languages, `deploy/drain.sh` run by `ship.sh` (`--force` skips
     it); design §6, §8.4 and DD-18. **A paid lobby is not waited for** (owner's "A",
     2026-12-10, with the Russian read) — D9 B keeps it from starting, so waiting would only run
-    out the 30 minutes; its code stays on the phone and makes the next room paid. *Owed:* push
-    and the first deploy — a log check and `--force`, which also carries B-38's click ids; a
-    look on a phone afterwards closes B-27.
-  - Its first deploy also carries B-38's four click ids to the live server (`analytics.ts`;
-    owner decision H1 A, 2026-12-10): until then the landing page's pack buttons are refused
-    there and go uncounted.
+    out the 30 minutes; its code stays on the phone and makes the next room paid.
+  - **Deployed 2026-12-10 (Step 148)**, `b065ff8`, `deploy/ship.sh --force` after the log
+    check (no socket open; the old server had no drain). B-38's four click ids went live with
+    it (`analytics.ts`; owner decision H1 A). *Owed:* a look on a phone closes B-27; the next
+    deploy is the first to drain.
 - **B-28** Funny Multi's downloaded picture and 5 s video QR code now leads to the landing page
   instead of the source repository (owner request 2026-10-29). The in-game "Source on GitHub"
   footer link is unchanged — that one meets the AGPL's source-offer duty; an exported file isn't

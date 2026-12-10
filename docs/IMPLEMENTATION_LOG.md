@@ -9965,16 +9965,31 @@ for; it is cut at the restart, and the code kept on the phone makes the next roo
 (paid rooms may start during a drain, against D9) nor C (wait for it and refuse its Start, so
 the deploy mostly gives up after 30 minutes).
 
-**Owed:** the push and the first deploy — the running server has no drain yet, so the log
-check of Step 94, then `deploy/ship.sh --force`; it also puts B-38's four click ids live. A
-phone's look afterwards closes B-27.
+**Pushed** as `b065ff8` on the owner's word; **CI green** (run 48457634994, 2 min). **Before
+the deploy (B-27):** the whole server log (the container up 12 h) held 15 sockets, every one
+since disconnected (one recovered and gone again); the last socket event was about 00:57Z,
+98 min before the check at 02:35Z, and none in the 15 min before the deploy. **Deployed** with
+`deploy/ship.sh --force` (the running server had no drain), ending 02:40Z, every check passed
+(health, assetlinks, the policy, the old address's 301, `/dev` and `/gis` → 302). Checked
+after: the container runs `funny-multi:b065ff8`'s image, no restarts, no warning or error in
+its log; `deploy/drain.sh status` through SSH and `docker compose exec` answers
+`{"draining":false,"live":0,"rooms":0}`; GET, POST and DELETE on `/internal/drain` from
+outside get the game's page (200, text/html) and the drain stays off; the server's `dist`
+carries `gis-top` (B-38's click ids, now live) and the client bundle `index-SFDO9LXl.js`
+carries `server:restarting`.
+
+**Owed:** a look on a phone, which closes B-27. The next deploy is the first to drain.
 
 ~~RESUME HERE (2026-12-10, after Step 148; B-27 code done, not committed).~~ — carried into the
 note below.
 
-**RESUME HERE (2026-12-10, after Step 148; B-27 committed, not pushed).** The drain and the
-restart notice (B-27 (a)+(b)) are committed on the owner's word. **Next:** push, CI, then the
-first deploy with `--force` after a log check; the next deploys drain by themselves. Then B-33d (pack videos counted on `/stats/`). It
+~~RESUME HERE (2026-12-10, after Step 148; B-27 committed, not pushed).~~ — carried into the
+note below.
+
+**RESUME HERE (2026-12-10, after Step 148; B-27 live).** The drain and the restart notice
+(B-27 (a)+(b)) are pushed and deployed, with B-38's click ids. **Next:** the owner's look on a
+phone closes B-27; from now on `deploy/ship.sh` drains by itself (`--force` only for an
+emergency). Then B-33d (pack videos counted on `/stats/`). It
 lands before the freeze if it can, else after 7 January. No deploys 24–26 December,
 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** B-35a, the lobby's pack name
 (stay, or the word); itch.io support's reply; the real US$2 sponsorship (D4 of Step 125); the

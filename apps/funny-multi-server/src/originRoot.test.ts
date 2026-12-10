@@ -109,7 +109,7 @@ describe('privacy.html', () => {
     }
   });
 
-  it('names the count of whole-game videos in every section (Step 135)', () => {
+  it('names the count of whole-game videos in every section (Step 135, B-33d)', () => {
     expect(html.replace(/\s+/g, ' ')).toContain(
       'On the website, a video made of the whole game is counted too, Christmas games and other games apart.',
     );
@@ -119,7 +119,27 @@ describe('privacy.html', () => {
       // The line after the gift pay press's, the last of the visit counts'.
       const lists = section.match(/<ul>[\s\S]*?<\/ul>/g) ?? [];
       const counts = lists.find((list) => list.includes('www.funny-family.oursharedcode.com'));
-      expect(counts?.match(/<li>/g), section.slice(0, 40)).toHaveLength(7);
+      expect(counts?.match(/<li>/g), section.slice(0, 40)).toHaveLength(8);
+    }
+  });
+
+  it('names the professional packs’ counts in every section (B-33d)', () => {
+    expect(html.replace(/\s+/g, ' ')).toContain(
+      'On the website, the two professional packs, Dev Neuroslop Stories and Funny Spatial Stories, are counted by pack: the game opened by a pack’s link, a game begun in a room playing the pack, and a video made of such a game.',
+    );
+    const sections = html.split(/(?=<section id="privacy-)/).slice(1);
+    for (const section of sections) {
+      // The last of the visit counts' lines, after the whole-game video's.
+      const lists = section.match(/<ul>[\s\S]*?<\/ul>/g) ?? [];
+      const counts = lists.find((list) => list.includes('www.funny-family.oursharedcode.com'));
+      const last =
+        counts
+          ?.split('<li>')
+          .at(-1)
+          ?.replace(/<bdi>|<\/bdi>/g, '')
+          .replace(/\s+/g, ' ') ?? '';
+      expect(last, section.slice(0, 40)).toContain('Dev Neuroslop Stories');
+      expect(last, section.slice(0, 40)).toContain('Funny Spatial Stories');
     }
   });
 

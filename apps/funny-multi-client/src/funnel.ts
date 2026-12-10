@@ -35,7 +35,8 @@
 // (`xm_giftpay`) is counted apart from `xm_pay`.
 //
 // Step 135 (B-29 #7, owner decision D4 A): a video of the whole game made
-// (`fm_video`), Christmas games and ordinary ones apart.
+// (`fm_video`), Christmas games and ordinary ones apart; B-33d: a professional
+// pack's game's under its pack.
 //
 // B-33 (owner decisions 2026-12-07): a visit by a professional pack's link,
 // `?pack=dev` or `?pack=gis` (`pro_view`), and a game started in such a
@@ -49,6 +50,9 @@ import type { PayDoor } from './pay';
 import { __resetProPackForTest, proPackLink } from './proPack';
 
 export type GiftRail = 'payid' | 'sponsors' | 'lightning' | 'kofi' | 'bmc' | 'donate';
+
+/** The kind of game a whole-game video is counted under (Step 135, B-33d). */
+export type VideoGame = 'xm' | 'base' | ProPackId;
 
 type Origin = { s: 'direct' } | { s: 'app' } | { s: 'hub'; v: 'a' | 'b' };
 
@@ -192,11 +196,11 @@ export function trackGiftPayPress(): void {
   send({ e: 'xm_giftpay' });
 }
 
-/** A whole-game video made (Step 135). Only the first in a page load counts. */
-export function trackGameVideo(christmas: boolean): void {
+/** A whole-game video made (Step 135), by its game's kind. The first in a page load counts. */
+export function trackGameVideo(game: VideoGame): void {
   if (gameVideoSent) return;
   gameVideoSent = true;
-  send({ e: 'fm_video', t: christmas ? 'xm' : 'base' });
+  send({ e: 'fm_video', t: game });
 }
 
 export function __resetFunnelForTest(): void {

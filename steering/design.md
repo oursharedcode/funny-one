@@ -945,6 +945,11 @@ silence.
 - **Counts.** A paid game's video is one export once saved or shared. `fm_video` counts each
   tab's first whole-game video once it is ready, Christmas (`xm`) and ordinary (`base`) apart,
   website only (D4 A; "Videos of the whole game" on `/stats/`; named in the privacy policy).
+  *Amended 2026-12-10 (B-33d, Step 150):* a professional pack's game's video counts under its
+  pack (`dev`, `gis`), read off the gallery's stories (`kind: 'pro'`); `/stats/` gives each pack
+  a column; until then such a video counted as `base`. The privacy policy's visit counts gained
+  one line, in all 23 languages, naming the packs' counts — the visit by a pack's link, the game
+  in a pack's room and its video (D1 A; B-33's `pro_view` and `pro_game` had not been named).
 
 **Amended 2026-12-09 (B-34, owner request; decisions E1 B, E2 both):** a professional pack's
 story's clip (§4.4, B-33) laughs. `public/sounds/sitcom-laugh.mp3` is 5.0 s — a clip's length,

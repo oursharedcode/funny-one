@@ -159,6 +159,17 @@ describe('statKey', () => {
     expect(statKey({ e: 'fm_video', s: 'app', l: 'en', t: 'xm' })).toBeNull();
   });
 
+  it("keys a professional pack's whole-game video under its pack (B-33d)", () => {
+    expect(statKey({ e: 'fm_video', s: 'direct', l: 'en', t: 'dev' })).toBe(
+      'fm_video||en|direct|dev||',
+    );
+    expect(statKey({ e: 'fm_video', s: 'hub', v: 'a', l: 'de', t: 'gis' })).toBe(
+      'fm_video|a|de|hub|gis||',
+    );
+    expect(statKey({ e: 'fm_video', s: 'direct', l: 'en', t: 'gis-top' })).toBeNull();
+    expect(statKey({ e: 'fm_video', s: 'app', l: 'en', t: 'dev' })).toBeNull();
+  });
+
   it("keys the hub's professional-pack buttons, by pack and place (B-38)", () => {
     for (const t of ['gis-top', 'gis-foot', 'dev-top', 'dev-foot']) {
       expect(statKey({ e: 'hub_click', v: 'a', l: 'fa', t })).toBe(`hub_click|a|fa||${t}||`);

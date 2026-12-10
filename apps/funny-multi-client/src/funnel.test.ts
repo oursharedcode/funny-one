@@ -188,10 +188,19 @@ describe("the Christmas 2026 edition's pay card and pay page", () => {
   it('counts the first whole-game video of a page load, Christmas or not (Step 135)', () => {
     setUrl('');
     initFunnel();
-    trackGameVideo(true);
-    trackGameVideo(false);
+    trackGameVideo('xm');
+    trackGameVideo('base');
     expect(sent().filter((event) => (event as { e: string }).e === 'fm_video')).toEqual([
       { e: 'fm_video', t: 'xm', s: 'direct', l: 'en' },
+    ]);
+  });
+
+  it("counts a professional pack's whole-game video under its pack (B-33d)", () => {
+    setUrl('');
+    initFunnel();
+    trackGameVideo('gis');
+    expect(sent().filter((event) => (event as { e: string }).e === 'fm_video')).toEqual([
+      { e: 'fm_video', t: 'gis', s: 'direct', l: 'en' },
     ]);
   });
 

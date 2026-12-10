@@ -66,7 +66,7 @@ import {
   videoFileExtension,
   type WobbleVideoOptions,
 } from '../recordWobble';
-import { trackGameVideo, trackGoldenCartoon } from '../funnel';
+import { trackGameVideo, trackGoldenCartoon, type VideoGame } from '../funnel';
 import { canShareFiles, downloadFile, shareFiles } from '../share';
 import { endingText, storyIn } from '../storyLanguage';
 import { BASE_CONTENT, isGolden, isSeasonalContent } from '@funny/shared';
@@ -224,6 +224,10 @@ export default function RoomGallery({ entries, roomLanguage, defaultLanguage, on
   const gamePaid = entries.some((item) => item.content?.kind === 'paid');
   // A Christmas game's: a professional pack's (B-33) is no edition to name.
   const gameChristmas = entries.some((item) => isSeasonalContent(item.content ?? BASE_CONTENT));
+  // B-33d: the video counts under the game's kind, a professional pack's by its pack.
+  const proContent = entries.find((item) => item.content?.kind === 'pro')?.content;
+  const gameKind: VideoGame =
+    proContent?.kind === 'pro' ? proContent.pack : gameChristmas ? 'xm' : 'base';
 
   function step(delta: number): void {
     setIndex((safeIndex + delta + entries.length) % entries.length);
@@ -291,7 +295,7 @@ export default function RoomGallery({ entries, roomLanguage, defaultLanguage, on
         onPart: (part, total) => setRecording({ kind: 'game', part, total }),
       });
       setGameVideo({ key, file });
-      trackGameVideo(gameChristmas);
+      trackGameVideo(gameKind);
     } catch (err) {
       if (!(err instanceof RecordingStopped)) throw err;
       setGameStopped(true);

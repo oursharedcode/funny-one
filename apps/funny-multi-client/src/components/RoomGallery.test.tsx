@@ -758,7 +758,7 @@ describe('the whole-game video (Step 135)', () => {
       { nickname: 'Mika', language: 'it', pictureUrl: WITH_PICTURE.picture!.url },
       { nickname: 'Bot 2', language: 'en', pictureUrl: OTHER.picture!.url },
     ]);
-    expect(trackGameVideo).toHaveBeenCalledWith(false);
+    expect(trackGameVideo).toHaveBeenCalledWith('base');
   });
 
   it('says it is preparing, then which story it records, then offers the video', async () => {
@@ -833,7 +833,7 @@ describe('the whole-game video (Step 135)', () => {
 
     const save = await screen.findByRole('button', { name: 'Save video' });
     expect(buildGameVideoFile.mock.calls[0]![0].footer).toEqual({ golden: false, paid: true });
-    expect(trackGameVideo).toHaveBeenCalledWith(true);
+    expect(trackGameVideo).toHaveBeenCalledWith('xm');
     expect(onExported).not.toHaveBeenCalled();
     fireEvent.click(save);
     expect(onExported.mock.calls).toEqual([['download']]);
@@ -901,5 +901,12 @@ describe('a professional pack’s story (B-34)', () => {
       { nickname: 'Rin', pro: true },
     ]);
     expect(options.footer).toEqual({ golden: false, paid: false });
+  });
+
+  it('counts the whole game’s video under its pack (B-33d)', async () => {
+    renderGallery(GAME);
+    fireEvent.click(screen.getByRole('button', { name: 'Video of the whole game' }));
+    await screen.findByRole('button', { name: 'Save video' });
+    expect(trackGameVideo).toHaveBeenCalledWith('dev');
   });
 });

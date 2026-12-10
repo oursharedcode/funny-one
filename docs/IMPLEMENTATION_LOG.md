@@ -10071,9 +10071,67 @@ note below.
 ~~RESUME HERE (2026-12-10, after Step 149; B-39 live, B-27 closed).~~ — carried into the note
 below.
 
-**RESUME HERE (2026-12-10, after Step 149; B-39 and B-27 closed).** The gallery's saving buttons
-name their file (B-39), live since the first deploy that drained; B-27 closed on the owner's
-phone check. **Next:** B-33d (pack videos counted on `/stats/`). It lands before the freeze if it can, else after 7 January. No deploys 24–26 December,
-31 December–1 January or 6–7 January (#16). **Owed, the owner's:** B-35a, the lobby's pack name
-(stay, or the word); itch.io support's reply; the real US$2 sponsorship (D4 of Step 125); the
-live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.
+~~RESUME HERE (2026-12-10, after Step 149; B-39 and B-27 closed).~~ — carried into the note
+below.
+
+## Step 150 (task B-33d) — a pack game's video counted under its pack (2026-12-10)
+
+**Owner decisions, 2026-12-10** (asked at /morning): **D1 A** — the privacy policy gains one
+line, in all 23 languages, naming the professional packs' counts: the visit by a pack's link,
+the game in a pack's room and its video. B-33 (Step 140) had added `pro_view` and `pro_game`
+without touching the policy, which had not changed since Step 135. **D2 A** — the packs' videos
+go in "Videos of the whole game", a column each.
+
+**Shipped:**
+
+- Server `analytics.ts`: `fm_video`'s `t` takes `xm`, `base` and every professional pack's id
+  (`dev`, `gis`, from `PRO_PACK_IDS`).
+- Client `funnel.ts`: `trackGameVideo(game: VideoGame)`, `VideoGame = 'xm' | 'base' |
+  ProPackId`, in place of a yes/no for Christmas. `RoomGallery.tsx` reads the pack off the
+  gallery's stories (`content.kind === 'pro'`), else Christmas or ordinary as before.
+- Landing site `/stats/` (`stats/view.ts`): "Of a Dev Neuroslop Stories game" and "Of a Funny
+  Spatial Stories game" after the two columns there were; the note says a pack game's video
+  is counted under its pack from 10 December 2026 and as an ordinary game's before (the old
+  counts cannot be split).
+- `deploy/origin-root/funny37/privacy.html`: the new line closes each section's visit counts,
+  after the whole-game video's. Machine-drafted by the agent in the 22 other languages, the
+  pack names left in English as the game shows them, inside `<bdi>` in he, ar and fa.
+- Design §8.3 (its "Counts" paragraph) amended; B-33d in
+  `steering/tasks.md`.
+
+**Tests:** server — `analytics.test.ts` (a pack's video keyed under its pack; a button id and the
+app refused); `originRoot.test.ts` (eight lines in every section's visit counts; the last names
+both packs, in every section). Client — `funnel.test.ts` (`gis` sent as `t`);
+`RoomGallery.test.tsx` (a dev game's video counted as `dev`; the existing cases now pass `base`
+and `xm`). Site — `view.test.ts` (the two new headings; counts per pack and language).
+
+**In a real browser** (`.screens/step150-check.mjs`, gitignored; the production build on 3000,
+the picture Worker stand-in on 5185, Chromium at 360 px): one game with two bots for each kind —
+ordinary (the Christmas switch off), free Christmas, paid Christmas, dev, and gis in German —
+and its whole game's video. Each sent one `fm_video` beacon once the video was ready, none
+before, with `t` = base, xm, xm, dev, gis and the screen's language, each answered 204; the
+server's summary then held exactly those five counts. The landing site's `/stats/` (Vite on
+5187, `/api` to 3000) showed All 2 | 1 | 1 | 1 under the four headings, English and German
+rows apart. 37 checks, no problem. The privacy page's new line seen at 360 px in en, he, ar, fa
+and ja (`.screens/step150-privacy.mjs`). Screenshots in `.screens/step150/`.
+
+**Gates** (2026-12-10):
+- typecheck 0; lint 0; format:check clean;
+- `npm test` outside the sandbox: site 581, client 828, server 552, funny-one 178, shared 800,
+  cloudflare 88, no failures;
+- `npm audit`: 17 (14 moderate, 3 high), the ids accepted in Step 137; the lockfile unchanged;
+- CI: after the push.
+
+**Machine note:** another project's headless-browser pass (geoheli's `then-spike.mjs`) held the
+CPU for part of the session; two `npm test` runs then failed on timeouts alone, in files this
+step does not touch (`App.test.tsx`, `HomeScreen`, `PayScreen`, `Wordmark`, …), and the client's
+828 passed with `--testTimeout=60000`. The gate above is the run after that pass ended.
+
+**RESUME HERE (2026-12-10, after Step 150; B-33d code done, not committed).** A pack game's
+whole-game video counts under its pack (B-33d), with the privacy line (D1 A) and two `/stats/`
+columns (D2 A); built and checked, not committed. **Next:** the owner's word to commit, push
+and deploy — `deploy/ship.sh` (the server, the client and the privacy page) and
+`ship-funny-family.sh` (`/stats/`); then the owner's look, which closes B-33d. No deploys 24–26
+December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** B-35a, the lobby's
+pack name (stay, or the word); itch.io support's reply; the real US$2 sponsorship (D4 of Step
+125); the live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.

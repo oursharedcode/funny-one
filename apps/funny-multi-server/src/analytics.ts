@@ -114,7 +114,8 @@ const PACK_SWITCH = ['on', 'off'] as const;
 // (`xm_giftpay`) is counted apart; PayID only, so it names no rail.
 // Step 135 (B-29 #7, D4 A): a video of the whole game made (`fm_video`), a
 // Christmas game's and an ordinary one's apart. Website only, as above.
-const VIDEO_GAMES = ['xm', 'base'] as const;
+// B-33d: a professional pack's game's video counts under its pack.
+const VIDEO_GAMES: readonly string[] = ['xm', 'base', ...PRO_PACK_IDS];
 const PAY_PAGE_DOORS = ['card', 'link'] as const;
 const PAY_RAILS = ['payid', 'sponsors'] as const;
 // B-33 (owner decisions 2026-12-07): the professional packs' marketing. A

@@ -610,30 +610,41 @@ function christmasSection(rows: readonly Row[], names: Record<string, string>): 
   );
 }
 
-// Step 135: the videos of a whole game, a Christmas game's and the rest apart.
-function videoSection(rows: readonly Row[], names: Record<string, string>): HTMLElement {
-  const columns: readonly Column[] = [
-    (match) => total(rows, { ...match, e: 'fm_video', t: 'xm' }),
-    (match) => total(rows, { ...match, e: 'fm_video', t: 'base' }),
-  ];
-  return section(
-    'Videos of the whole game',
-    table(
-      ['Language', 'Of a Christmas game', 'Of an ordinary game'],
-      byLanguage(rows, names, columns, [0, 1]),
-    ),
-    note(
-      'Website only. Each tab counts the first whole-game video it makes, once the video is ready, whether or not it is then saved or shared. The language is the one the player’s screen is in.',
-    ),
-  );
-}
-
 // B-33: the professional packs, free and reached by their links only. Their
 // names as the game shows them; the server's analytics.ts takes these ids.
 const PRO_PACKS: readonly (readonly [string, string])[] = [
   ['dev', 'Dev Neuroslop Stories'],
   ['gis', 'Funny Spatial Stories'],
 ];
+
+// Step 135: the videos of a whole game, a Christmas game's and the rest apart;
+// B-33d: a professional pack's game's under its pack.
+function videoSection(rows: readonly Row[], names: Record<string, string>): HTMLElement {
+  const columns: readonly Column[] = [
+    (match) => total(rows, { ...match, e: 'fm_video', t: 'xm' }),
+    (match) => total(rows, { ...match, e: 'fm_video', t: 'base' }),
+    ...PRO_PACKS.map(
+      ([id]): Column =>
+        (match) =>
+          total(rows, { ...match, e: 'fm_video', t: id }),
+    ),
+  ];
+  return section(
+    'Videos of the whole game',
+    table(
+      [
+        'Language',
+        'Of a Christmas game',
+        'Of an ordinary game',
+        ...PRO_PACKS.map(([, name]) => `Of a ${name} game`),
+      ],
+      byLanguage(rows, names, columns, [0, 1, 2, 3]),
+    ),
+    note(
+      'Website only. Each tab counts the first whole-game video it makes, once the video is ready, whether or not it is then saved or shared. The language is the one the player’s screen is in. A professional pack’s game’s video is counted under its pack from 10 December 2026; before then it was counted as an ordinary game’s.',
+    ),
+  );
+}
 
 function proPackSection(rows: readonly Row[], names: Record<string, string>): HTMLElement {
   // B-38: each pack's two buttons on the landing page, top and foot.

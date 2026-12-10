@@ -1390,7 +1390,12 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
   story's downloaded still carries both pictures, the scene and the ending.
 - **B-33d** A pack game's whole-game video counted under its pack on `/stats/` (seen in Step
   144's check, not caused there): `fm_video` knows only `xm` and `base` (Step 135, B-29 #7), so
-  a dev or gis game's video counts as `base`. *Open, not planned;* after B-27.
+  a dev or gis game's video counts as `base`. **Built in Step 150 (2026-12-10), not yet
+  committed.** Owner decisions 2026-12-10: **D1 A** — the privacy policy gains one line in all
+  23 languages naming the packs' counts (the visit by a pack's link, the game in a pack's room,
+  its video), which B-33 had left out; **D2 A** — two more columns in "Videos of the whole
+  game". *Done:* the six gates; after the deploy, the owner makes one whole-game video in a pack
+  game on the live site and sees it in that pack's column on `/stats/`.
 - **B-34** — **closed 2026-12-09 (Step 144)**, block in `steering/tasks-done.md`. A sitcom laugh
   in the professional packs' 5 s clips and whole-game videos.
 - **B-35** — **closed 2026-12-09 (Step 144)**, block in `steering/tasks-done.md`. Every player

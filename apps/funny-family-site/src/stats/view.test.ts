@@ -336,9 +336,38 @@ describe('renderStats', () => {
       },
     });
     expect(tableOf(root, 'Videos of the whole game')).toEqual([
-      ['All', '3', '3'],
-      ['Deutsch (Deutschland)', '3', '1'],
-      ['English (United Kingdom)', '0', '2'],
+      ['All', '3', '3', '0', '0'],
+      ['Deutsch (Deutschland)', '3', '1', '0', '0'],
+      ['English (United Kingdom)', '0', '2', '0', '0'],
+    ]);
+  });
+
+  it("counts a professional pack's whole-game videos under its pack (B-33d)", () => {
+    const root = render({
+      ...SUMMARY,
+      days: {
+        '2026-12-10': {
+          'fm_video||en|direct|dev||': 2,
+          'fm_video|b|en|hub|gis||': 1,
+          'fm_video||de|direct|gis||': 4,
+          'fm_video||de|direct|base||': 1,
+        },
+      },
+    });
+    const heads = [...root.querySelectorAll('section')]
+      .find((part) => part.querySelector('h2')?.textContent === 'Videos of the whole game')
+      ?.querySelectorAll('th');
+    expect([...(heads ?? [])].slice(0, 5).map((cell) => cell.textContent)).toEqual([
+      'Language',
+      'Of a Christmas game',
+      'Of an ordinary game',
+      'Of a Dev Neuroslop Stories game',
+      'Of a Funny Spatial Stories game',
+    ]);
+    expect(tableOf(root, 'Videos of the whole game')).toEqual([
+      ['All', '0', '1', '2', '5'],
+      ['Deutsch (Deutschland)', '0', '1', '0', '4'],
+      ['English (United Kingdom)', '0', '0', '2', '1'],
     ]);
   });
 

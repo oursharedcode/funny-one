@@ -1726,3 +1726,46 @@ unless they carry advisories:
   - **Deployed 2026-12-10 (Step 147)**, `d6f8c8d`, `deploy/ship-funny-family.sh`.
   - **Closed 2026-12-10 (Step 147)**, on the owner's "close B-38". The 21 drafts stay on B-3's
     pile for native review.
+- [x] **B-27** Keep Funny Multi's rooms alive across a deploy (agent finding 2026-10-27, Step 94;
+  filed at the owner's request). Rooms live only in the game server's memory, and
+  `deploy/ship.sh` replaces the server's container, so every deploy of Funny Multi ends every room
+  in progress. The players' sockets reconnect to a server that has never heard of their room —
+  Socket.IO's connection-state recovery was held in the old process. What a player sees then is
+  unchecked. Not scheduled; until it lands, deploy Funny Multi at a quiet hour, read from the
+  server's log first (Step 94 found an hour with no game connections).
+  - *Options to weigh when it is taken up:* (a) drain — the server reports its live rooms and
+    `ship.sh` waits, up to a limit, until none is left: the cheapest, keeps nothing; (b) a notice
+    — on shutdown the server tells every room it is restarting, so the screens say so instead of
+    going dead: small, pairs with (a); (c) snapshot and rejoin — rooms written to the
+    `funny_stats_data` volume on shutdown and read back on start, plus a rejoin path, which needs
+    each player's seat remembered on the device, so the privacy policy changes too (B-25: Funny
+    Multi keeps nothing on the device); (d) two containers side by side, new rooms on the new one
+    while the old drains — Caddy and sticky sockets, the most work. The agent's lean: (a) with
+    (b) first, (c) only if players still lose games.
+  - **Owner decisions 2026-12-09** (proposed at /morning, "as recommended"): **D2** (a)+(b) —
+    drain and notice; nothing on the device, the privacy policy unchanged. **D3** `ship.sh`
+    waits up to 30 min for the live rooms, then stops without deploying (rerun later). **D4** a
+    live room is a game past the lobby, or any paid room. **D5** while draining, new rooms are
+    refused with a message ("updating, back in a minute"). **D6** the notice's text drafted by
+    the agent in all the interface's languages, the owner checking the Russian. **D7** a paid
+    room cut off by a forced deploy is only logged — its receipt is already written at shutdown
+    (Step 122); no new code is issued.
+  - **Owner decisions 2026-12-10** ("D8 C, D9 B"): **D8 C** a game at its reveal stays live
+    for 10 min after the reveal opens — the stories read, the pictures saved, one more game
+    voted — then no longer holds a deploy up. **D9 B** while draining, a game's start is
+    refused with the same updating message; the agent applies it to "one more game" too, which
+    starts a game just the same.
+  - **Code done 2026-12-10 (Step 148):** `drain.ts` (the switch, the live-room rule, the
+    in-container route), the refusals and `server:restarting` in `index.ts`, the client's two
+    notices and the toast in 23 languages, `deploy/drain.sh` run by `ship.sh` (`--force` skips
+    it); design §6, §8.4 and DD-18. **A paid lobby is not waited for** (owner's "A",
+    2026-12-10, with the Russian read) — D9 B keeps it from starting, so waiting would only run
+    out the 30 minutes; its code stays on the phone and makes the next room paid.
+  - **Deployed 2026-12-10 (Step 148)**, `b065ff8`, `deploy/ship.sh --force` after the log
+    check (no socket open; the old server had no drain). B-38's four click ids went live with
+    it (`analytics.ts`; owner decision H1 A). The first drained deploy was Step 149's (no live
+    room, no wait).
+  - **Closed 2026-12-10 (Step 149)**, on the owner's "B-27 ok": the owner in a lobby on a phone,
+    the only room on the server; `docker compose restart funny-multi` at 07:40:54Z — the server
+    told the phone and closed a second later, was back in 14 s, the phone reconnected 4 s after;
+    the phone showed «Игра обновляется» over the lobby, then Home.

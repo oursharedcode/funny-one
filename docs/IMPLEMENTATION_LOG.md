@@ -10051,15 +10051,26 @@ and `/gis` → 302). Checked after: the container runs `funny-multi:7ca77d3`, no
 warning or error in its log; the new server's drain answers `{"draining":false,"live":0,"rooms":0}`;
 the live page loads `index-DROliy3m.js`, which carries `data-file-info`.
 
-**Owed:** the owner's look on the live game closes B-39. B-27's own phone look stays owed.
+**Owed:** the owner's look on the live game closes B-39.
+
+**B-27 closed** on the owner's "B-27 ok" (2026-12-10). The owner made a room on a phone (a
+first "in lobby" found the phone connected but no room yet — the server held none, so nothing
+was restarted until the room's code showed). With the owner's the only room, none live,
+`docker compose restart funny-multi` at 07:40:54Z: the log reads `SIGTERM: closing`, the
+phone's socket closed a second later ("server shutting down"), the server listened again at
+07:41:08Z and the phone reconnected at 07:41:12Z; no restart counted against the container.
+The phone showed «Игра обновляется» over the lobby, then Home. B-27 moved to
+`steering/tasks-done.md`.
 
 ~~RESUME HERE (2026-12-10, after Step 149; B-39 code done, not committed).~~ — carried into the
 note below.
 
-**RESUME HERE (2026-12-10, after Step 149; B-39 live).** The gallery's saving buttons name their
-file (B-39), pushed and deployed — the first deploy that drained. **Next:** the owner's look on
-the live game closes B-39; the owner's look on a phone closes B-27. Then B-33d (pack videos
-counted on `/stats/`). It lands before the freeze if it can, else after 7 January. No deploys 24–26 December,
+~~RESUME HERE (2026-12-10, after Step 149; B-39 live).~~ — carried into the note below.
+
+**RESUME HERE (2026-12-10, after Step 149; B-39 live, B-27 closed).** The gallery's saving
+buttons name their file (B-39), pushed and deployed — the first deploy that drained; B-27 closed
+on the owner's phone check. **Next:** the owner's look on the live game closes B-39. Then B-33d
+(pack videos counted on `/stats/`). It lands before the freeze if it can, else after 7 January. No deploys 24–26 December,
 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** B-35a, the lobby's pack name
 (stay, or the word); itch.io support's reply; the real US$2 sponsorship (D4 of Step 125); the
 live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.

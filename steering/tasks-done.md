@@ -1769,3 +1769,13 @@ unless they carry advisories:
     the only room on the server; `docker compose restart funny-multi` at 07:40:54Z — the server
     told the phone and closed a second later, was back in 14 s, the phone reconnected 4 s after;
     the phone showed «Игра обновляется» over the lobby, then Home.
+- [x] **B-39** The gallery's saving buttons name their file (owner request 2026-12-10, with a
+  screenshot of a gis game's gallery): "Download story and still picture", "Make a 5s video" and
+  "Video of the whole game" show the file's extension and, where known, its size —
+  `*.png • X.X MB`, `*.webm • X.X MB` — in every kind of game: standard, Christmas free and
+  paid, dev, gis. A video's size is known once it is recorded, so it shows on "Save video".
+  **Code done 2026-12-10 (Step 149):** `FileInfo.tsx`, RoomGallery makes each still ahead of
+  the tap; design §8.3. The owner: "commit, push and deploy".
+  - **Deployed 2026-12-10 (Step 149)**, `7ca77d3`, the first deploy that drained (B-27; no live
+    room, so no wait).
+  - **Closed 2026-12-10 (Step 149)**, on the owner's "close B-39".

@@ -506,8 +506,8 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
     out the 30 minutes; its code stays on the phone and makes the next room paid.
   - **Deployed 2026-12-10 (Step 148)**, `b065ff8`, `deploy/ship.sh --force` after the log
     check (no socket open; the old server had no drain). B-38's four click ids went live with
-    it (`analytics.ts`; owner decision H1 A). *Owed:* a look on a phone closes B-27; the next
-    deploy is the first to drain.
+    it (`analytics.ts`; owner decision H1 A). *Owed:* a look on a phone closes B-27. The first
+    drained deploy was Step 149's (no live room, no wait).
 - **B-28** Funny Multi's downloaded picture and 5 s video QR code now leads to the landing page
   instead of the source repository (owner request 2026-10-29). The in-game "Source on GitHub"
   footer link is unchanged — that one meets the AGPL's source-offer duty; an exported file isn't
@@ -1448,8 +1448,8 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
   `*.png • X.X MB`, `*.webm • X.X MB` — in every kind of game: standard, Christmas free and
   paid, dev, gis. A video's size is known once it is recorded, so it shows on "Save video".
   **Code done 2026-12-10 (Step 149):** `FileInfo.tsx`, RoomGallery makes each still ahead of
-  the tap; design §8.3. *Owed:* the owner's look, then commit, push and deploy — the first
-  deploy that drains (B-27).
+  the tap; design §8.3. **Deployed 2026-12-10 (Step 149)**, `7ca77d3`, the first deploy that
+  drained (B-27; no live room, so no wait). *Owed:* the owner's look on the live game.
 
 ## Dependency notes
 

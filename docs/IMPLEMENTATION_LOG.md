@@ -10043,13 +10043,22 @@ description; every button inside the screen. 154 checks, no problem. Screenshots
 - `npm audit`: 17 (14 moderate, 3 high), the ids accepted in Step 137; the lockfile unchanged;
 - CI: after the push.
 
-**Owed:** the owner's look, then the commit, push and deploy on the owner's word — the first
-deploy to drain (B-27). B-27's own phone look stays owed.
+**Committed** as `7ca77d3` on the owner's word ("commit, push and deploy"); **CI green** (run
+48487282103, 2.5 min). **Deployed** with `deploy/ship.sh`, no `--force` — the first deploy to
+drain (B-27): the drain switched on, found no live room and let the deploy through at once; it
+ended 06:32Z, every check passed (health, assetlinks, the policy, the old address's 301, `/dev`
+and `/gis` → 302). Checked after: the container runs `funny-multi:7ca77d3`, no restarts, no
+warning or error in its log; the new server's drain answers `{"draining":false,"live":0,"rooms":0}`;
+the live page loads `index-DROliy3m.js`, which carries `data-file-info`.
 
-**RESUME HERE (2026-12-10, after Step 149; B-39 code done, not committed).** The gallery's saving
-buttons name their file (B-39); nothing committed. B-27 (Step 148) is live. **Next:** the
-owner's look at B-39, then commit (`Step 149 (task B-39): …`), push and deploy — `ship.sh`
-without `--force`, its first drain; the owner's phone look closes B-27. Then B-33d (pack videos
+**Owed:** the owner's look on the live game closes B-39. B-27's own phone look stays owed.
+
+~~RESUME HERE (2026-12-10, after Step 149; B-39 code done, not committed).~~ — carried into the
+note below.
+
+**RESUME HERE (2026-12-10, after Step 149; B-39 live).** The gallery's saving buttons name their
+file (B-39), pushed and deployed — the first deploy that drained. **Next:** the owner's look on
+the live game closes B-39; the owner's look on a phone closes B-27. Then B-33d (pack videos
 counted on `/stats/`). It lands before the freeze if it can, else after 7 January. No deploys 24–26 December,
 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** B-35a, the lobby's pack name
 (stay, or the word); itch.io support's reply; the real US$2 sponsorship (D4 of Step 125); the

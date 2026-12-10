@@ -9986,11 +9986,71 @@ note below.
 ~~RESUME HERE (2026-12-10, after Step 148; B-27 committed, not pushed).~~ — carried into the
 note below.
 
-**RESUME HERE (2026-12-10, after Step 148; B-27 live).** The drain and the restart notice
-(B-27 (a)+(b)) are pushed and deployed, with B-38's click ids. **Next:** the owner's look on a
-phone closes B-27; from now on `deploy/ship.sh` drains by itself (`--force` only for an
-emergency). Then B-33d (pack videos counted on `/stats/`). It
-lands before the freeze if it can, else after 7 January. No deploys 24–26 December,
+~~RESUME HERE (2026-12-10, after Step 148; B-27 live).~~ — carried into the note below.
+
+## Step 149 (task B-39) — the gallery's saving buttons name their file (2026-12-10)
+
+**Owner request, 2026-12-10** (with a screenshot of a gis game's gallery): on "Download story and
+still picture", "Make a 5s video" and "Video of the whole game", the file's extension and, if
+known, its size — still `"*.png" •X.X Mb`, video `"*.webm" •X.X Mb` — for every kind of game:
+standard, try Christmas, full Christmas, dev, gis. Filed as B-39. The agent's readings: a
+video's size exists only once it is recorded, so the make buttons name the type and each made
+video's "Save video" the type and size; "Mb" is written MB, megabytes, in the interface
+language's own way.
+
+**Shipped:**
+
+- `components/FileInfo.tsx` (new): the small grey line under a label — `*.png`, then
+  ` • 0.8 MB` once the size is known. `megabytes()`: 10^6 bytes, as a phone's files app counts,
+  one decimal, at least 0.1, through `Intl.NumberFormat` unit `megabyte` («0,7 МБ», "0.7 م.ب",
+  "1,2 Mo"; an unknown tag falls back to English). Each half in its own `<bdi>`, kept whole
+  (Russian's «0,7 МБ» had split at its space beside the wide «ПОДЕЛИТЬСЯ»); the size in the
+  interface's direction, because Chromium writes Hebrew's as "MB‏0.6", for a right-to-left
+  line, which an automatic `<bdi>` showed as "MB0.6". The line is `aria-hidden` and is the
+  button's `aria-describedby`, so the button's name stays its label.
+- `RoomGallery.tsx`: the still is made as soon as its story shows, keyed by what it is made of
+  (story, language, picture, ending) and kept while the gallery is open, one at a time per key;
+  "Download" and "Share" hand over that file (no second making), and a still that could not be
+  made beforehand is made at the tap as before. "Make a 5s video" and "Video of the whole game"
+  name the type while they wait (not while recording); "Save video" names the made file's type
+  (from its name) and size. `recordWobble.ts` `videoFileExtension()` — MP4 on Apple, else WebM.
+- Design §8.3 amended; B-39 in `steering/tasks.md`.
+
+**Tests:** client — `FileInfo.test.tsx` (the megabytes rule, the 0.1 floor, ru, de, fr, pt-br,
+the English fallback, `extensionOf`, the line, the halves kept whole and the size right-to-left
+in Hebrew); `RoomGallery.test.tsx` (the still named, then sized, as the button's description;
+download and share hand over the made file with one making; the type alone when the still
+fails, then made at the tap; one still per story and language, sizes per still, 0.1 for a tiny
+one; Russian's «1,2 МБ»; the clip's type before, none while recording, type and size on "Save
+video"; MP4; the whole game's). `EndScreen.test.tsx`'s still never finishes, so its downloads
+are made at the tap as before.
+
+**In a real browser** (`.screens/step149-check.mjs`, gitignored; the production build on 3000,
+the picture Worker stand-in on 5185 over the public library, Chromium at 360 px with a phone's
+share sheet): one game with two bots for each kind — standard in Russian (the Christmas switch
+off), try-Christmas (free: slice, slice, golden), full Christmas (paid code), dev, gis, and
+standard in Hebrew and Arabic for right-to-left. On every story the download button named
+`*.png`, then a size equal to the file it saved to 0.1 MB (21 stills, 0.55–1.25 MB); the clip
+and the whole game's video named `*.webm` before, nothing while recording, and the saved file's
+size on "Save video" (clips 0.7–0.9 MB, whole games 1.8–2.0 MB); every line the button's
+description; every button inside the screen. 154 checks, no problem. Screenshots in
+`.screens/step149/`.
+
+**Gates** (2026-12-10):
+- typecheck 0; lint 0; format:check clean;
+- `npm test` outside the sandbox: site 580, client 826, server 550, funny-one 178, shared 800,
+  cloudflare 88, no failures;
+- `npm audit`: 17 (14 moderate, 3 high), the ids accepted in Step 137; the lockfile unchanged;
+- CI: after the push.
+
+**Owed:** the owner's look, then the commit, push and deploy on the owner's word — the first
+deploy to drain (B-27). B-27's own phone look stays owed.
+
+**RESUME HERE (2026-12-10, after Step 149; B-39 code done, not committed).** The gallery's saving
+buttons name their file (B-39); nothing committed. B-27 (Step 148) is live. **Next:** the
+owner's look at B-39, then commit (`Step 149 (task B-39): …`), push and deploy — `ship.sh`
+without `--force`, its first drain; the owner's phone look closes B-27. Then B-33d (pack videos
+counted on `/stats/`). It lands before the freeze if it can, else after 7 January. No deploys 24–26 December,
 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** B-35a, the lobby's pack name
 (stay, or the word); itch.io support's reply; the real US$2 sponsorship (D4 of Step 125); the
 live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.

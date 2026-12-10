@@ -960,6 +960,20 @@ otherwise — and `clipSound.ts` loads each file once and starts the part's own 
 has no voice, so the laugh plays at full strength. A laugh that fails to load leaves the video
 silent, as the bells do.
 
+**Amended 2026-12-10 (B-39, owner request):** the gallery's saving buttons name their file under
+the label (`FileInfo.tsx`): "Download story and still picture" (or "Download story") reads
+"\*.png • 0.8 MB", "Make a 5s video" and "Video of the whole game" "\*.webm" (MP4 where the
+browser records it: `videoFileExtension`), and each made video's "Save video" "\*.webm • 1.9 MB".
+To know a still's size before the tap, RoomGallery makes the still as soon as its story shows,
+keyed by what it is made of (story, language, picture, ending) and kept while the gallery is
+open; the download and the share hand over that very file, and a still that could not be made
+beforehand is made at the tap as before. A video's size exists only once it is recorded. The
+size is megabytes of 10^6 bytes, one decimal, at least 0.1, in the interface language's own
+writing (`Intl.NumberFormat` unit `megabyte`: «0,7 МБ», "0.7 م.ب"), each half kept whole and
+the size set in the interface's direction. The line is the button's description, not part of
+its name. Every kind of game shares the one gallery, so standard, Christmas (free and paid) and
+the professional packs alike.
+
 Not tried on an iPhone (B-14).
 
 ### 8.4 A seat lost while away (Step 132, B-29, DD-17)

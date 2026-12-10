@@ -38,9 +38,13 @@ const socketMock = createSocketMock();
 vi.mock('../socket', () => ({ socket: socketMock }));
 
 // The still itself is downloadStory.ts's own suite's business; here only that
-// a paid story's download is reported.
+// a paid story's download is reported. The still the gallery makes ahead
+// (B-39) never finishes here, so a download makes it at the tap.
 const downloadStoryImage = vi.fn(async () => {});
-vi.mock('../downloadStory', () => ({ buildStoryImageFile: vi.fn(), downloadStoryImage }));
+vi.mock('../downloadStory', () => ({
+  buildStoryImageFile: vi.fn(() => new Promise<File>(() => undefined)),
+  downloadStoryImage,
+}));
 
 // The funnel itself is funnel.test.ts's; here, only that the pay card is counted.
 const { trackPayCard } = vi.hoisted(() => ({ trackPayCard: vi.fn() }));

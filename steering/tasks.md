@@ -1440,8 +1440,16 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
 - **B-37** — **closed 2026-12-10 (Step 146)**, block in `steering/tasks-done.md`. The waiting
   face wears a Santa hat in a paid Christmas game.
 - **B-38** — **closed 2026-12-10 (Step 147)**, block in `steering/tasks-done.md`. "Play GIS
-  stories" and "Play AI Slop stories" on the landing page, all year; their click counts go live
-  with B-27's first deploy.
+  stories" and "Play AI Slop stories" on the landing page, all year; their click counts went live
+  with B-27's first deploy (Step 148).
+- **B-39** The gallery's saving buttons name their file (owner request 2026-12-10, with a
+  screenshot of a gis game's gallery): "Download story and still picture", "Make a 5s video" and
+  "Video of the whole game" show the file's extension and, where known, its size —
+  `*.png • X.X MB`, `*.webm • X.X MB` — in every kind of game: standard, Christmas free and
+  paid, dev, gis. A video's size is known once it is recorded, so it shows on "Save video".
+  **Code done 2026-12-10 (Step 149):** `FileInfo.tsx`, RoomGallery makes each still ahead of
+  the tap; design §8.3. *Owed:* the owner's look, then commit, push and deploy — the first
+  deploy that drains (B-27).
 
 ## Dependency notes
 

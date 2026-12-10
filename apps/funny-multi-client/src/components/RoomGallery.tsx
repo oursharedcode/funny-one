@@ -41,21 +41,29 @@
 //
 // B-34: a professional pack's story (B-33) tells its video so (`pro`), and the
 // video laughs.
+//
+// B-39: each button that saves a file names it under its label (FileInfo.tsx)
+// — "*.png • 1.2 MB". So that a still's size is known before the tap, the
+// still is made as soon as its story shows, kept per story and language, and
+// that very file is what the download and the share hand over; a still that
+// could not be made beforehand is made at the tap, as before.
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import ProseText from './ProseText';
 import ShareButton from './ShareButton';
 import LogoStamp from './LogoStamp';
 import StoryLanguageSwitch from './StoryLanguageSwitch';
 import StoryEnding from './StoryEnding';
-import { buildStoryImageFile, downloadStoryImage } from '../downloadStory';
+import FileInfo, { extensionOf } from './FileInfo';
+import { buildStoryImageFile, downloadStoryImage, type StoryImageOptions } from '../downloadStory';
 import { textDirection } from '../i18n';
 import {
   buildGameVideoFile,
   buildWobbleVideoFile,
   isVideoRecordingSupported,
   RecordingStopped,
+  videoFileExtension,
   type WobbleVideoOptions,
 } from '../recordWobble';
 import { trackGameVideo, trackGoldenCartoon } from '../funnel';
@@ -123,30 +131,58 @@ export default function RoomGallery({ entries, roomLanguage, defaultLanguage, on
     if (goldenCartoon) trackGoldenCartoon();
   }, [goldenCartoon]);
 
+  /** A story's still as its download and share take it, in the language shown. */
+  function stillOf(item: GalleryEntry, at: number): StoryImageOptions {
+    const shown = languages[at] ?? defaultLanguage;
+    const kind = item.content ?? BASE_CONTENT;
+    return {
+      // A seat bot's name in the story's language on its exports (Step 130).
+      nickname:
+        item.seat === undefined
+          ? item.nickname
+          : i18n.getFixedT(shown)('gallery.botName', { number: item.seat }),
+      prose: storyIn(item, roomLanguage, shown).prose,
+      pictureUrl: item.picture?.url ?? null,
+      language: shown,
+      golden: isGolden(kind),
+      paid: kind.kind === 'paid',
+      endingUrl: item.ending?.url ?? null,
+    };
+  }
+
+  // B-39: the still shown now, made ahead of the tap and kept by what it is
+  // made of, so its size can be named on the button. One browsed past before
+  // it is done is kept all the same; one that fails is made again at the tap.
+  const ids = useId();
+  const [stills, setStills] = useState<Record<string, File>>({});
+  const making = useRef(new Set<string>());
+  const stillKey = entry ? JSON.stringify(stillOf(entry, safeIndex)) : '';
+  const stillFile = stills[stillKey] ?? null;
+  const stillMade = stillFile !== null;
+  useEffect(() => {
+    if (!stillKey || stillMade || making.current.has(stillKey)) return;
+    making.current.add(stillKey);
+    buildStoryImageFile(JSON.parse(stillKey) as StoryImageOptions)
+      .then(
+        (file) => setStills((made) => ({ ...made, [stillKey]: file })),
+        () => undefined,
+      )
+      .finally(() => making.current.delete(stillKey));
+  }, [stillKey, stillMade]);
+
   if (!entry) return null;
   const language = languages[safeIndex] ?? defaultLanguage;
   const story = storyIn(entry, roomLanguage, language);
   // Every pack story has an ending under its scene (B-33's too).
   const hasEnding = content.kind !== 'base';
   const ending = entry.ending ?? null;
-  // A seat bot's name in the interface's language, and in the story's on its
-  // exports (Step 130); a person's (or a person's bot's) nickname as it is.
+  // A seat bot's name in the interface's language (Step 130); a person's (or
+  // a person's bot's) nickname as it is.
   const seat = entry.seat;
   const nickname = seat === undefined ? entry.nickname : t('gallery.botName', { number: seat });
-  const exportName =
-    seat === undefined
-      ? entry.nickname
-      : i18n.getFixedT(language)('gallery.botName', { number: seat });
   // What every export of this story shares: its still and its video.
-  const still = {
-    nickname: exportName,
-    prose: story.prose,
-    pictureUrl: entry.picture?.url ?? null,
-    language,
-    golden,
-    paid,
-    endingUrl: ending?.url ?? null,
-  };
+  const still = stillOf(entry, safeIndex);
+  const videoExtension = videoFileExtension();
 
   /** A story as its video takes it, in the language the gallery shows it in. */
   function videoOf(item: GalleryEntry, at: number, picture: string): WobbleVideoOptions {
@@ -206,15 +242,17 @@ export default function RoomGallery({ entries, roomLanguage, defaultLanguage, on
     if (paid) onExported?.(kind);
   }
 
+  // The still made ahead (B-39) when it is ready; else made now.
   async function downloadImage(): Promise<void> {
-    await downloadStoryImage(still);
+    if (stillFile) downloadFile(stillFile);
+    else await downloadStoryImage(still);
     exported('download');
   }
 
   // Native-share the still image; fall back to a download if the platform
   // declines the file (so the button is never a dead end).
   async function shareImage(): Promise<void> {
-    const file = await buildStoryImageFile(still);
+    const file = stillFile ?? (await buildStoryImageFile(still));
     const result = await shareFiles([file], shareMeta());
     if (result === 'unsupported') {
       downloadFile(file);
@@ -262,9 +300,10 @@ export default function RoomGallery({ entries, roomLanguage, defaultLanguage, on
     }
   }
 
-  // A made video's two buttons. A paid game's counts once saved or shared
-  // (the receipt record), the whole game's video as one.
-  function madeButtons(file: File, paidVideo: boolean, text: string) {
+  // A made video's two buttons, "Save video" naming the file (B-39). A paid
+  // game's counts once saved or shared (the receipt record), the whole game's
+  // video as one.
+  function madeButtons(file: File, paidVideo: boolean, text: string, id: string) {
     function done(kind: 'download' | 'share'): void {
       if (paidVideo) onExported?.(kind);
     }
@@ -277,11 +316,13 @@ export default function RoomGallery({ entries, roomLanguage, defaultLanguage, on
       if (result === 'unsupported') save();
       else if (result === 'shared') done('share');
     }
+    const extension = extensionOf(file.name) ?? videoExtension;
     return (
       // A long language's two words take a row each on a narrow phone.
       <div className="flex flex-wrap gap-2 [&>button]:grow">
-        <button className={BUTTON} onClick={save}>
+        <button className={BUTTON} onClick={save} aria-describedby={extension ? id : undefined}>
           {t('gallery.videoSave')}
+          {extension && <FileInfo id={id} extension={extension} bytes={file.size} />}
         </button>
         {shareSupported && (
           <ShareButton label={t('gallery.videoShare')} onClick={() => void share()} />
@@ -352,8 +393,10 @@ export default function RoomGallery({ entries, roomLanguage, defaultLanguage, on
         <button
           className="flex-1 rounded border border-amber-300 bg-white px-4 py-3 font-semibold text-pink-500"
           onClick={() => void downloadImage()}
+          aria-describedby={`${ids}-still`}
         >
           {entry.picture ? t('gallery.download') : t('gallery.downloadStoryOnly')}
+          <FileInfo id={`${ids}-still`} extension="png" bytes={stillFile?.size ?? null} />
         </button>
         {shareSupported && (
           <ShareButton label={t('gallery.shareButton')} onClick={() => void shareImage()} />
@@ -363,15 +406,19 @@ export default function RoomGallery({ entries, roomLanguage, defaultLanguage, on
       {clip &&
         videoSupported &&
         (clipMade ? (
-          madeButtons(clipMade, paid, t('gallery.storyBy', { nickname }))
+          madeButtons(clipMade, paid, t('gallery.storyBy', { nickname }), `${ids}-clip`)
         ) : (
-          // Records the 5-second video.
+          // Records the 5-second video; its type named while it waits (B-39).
           <button
             className={BUTTON}
             disabled={recording !== null}
             onClick={() => void makeClip(clip)}
+            aria-describedby={videoExtension && !recording ? `${ids}-clip` : undefined}
           >
             {recording?.kind === 'story' ? t('gallery.recording') : t('gallery.downloadVideo')}
+            {videoExtension && !recording && (
+              <FileInfo id={`${ids}-clip`} extension={videoExtension} />
+            )}
           </button>
         ))}
 
@@ -400,13 +447,14 @@ export default function RoomGallery({ entries, roomLanguage, defaultLanguage, on
           {gameMade ? (
             <>
               <p className="text-sm font-semibold text-gray-600">{t('gallery.gameVideo')}</p>
-              {madeButtons(gameMade, gamePaid, t('gallery.gameVideo'))}
+              {madeButtons(gameMade, gamePaid, t('gallery.gameVideo'), `${ids}-game`)}
             </>
           ) : (
             <button
               className={BUTTON}
               disabled={recording !== null}
               onClick={() => void makeGameVideo()}
+              aria-describedby={videoExtension && !recording ? `${ids}-game` : undefined}
             >
               {recording?.kind !== 'game'
                 ? t('gallery.gameVideo')
@@ -416,6 +464,9 @@ export default function RoomGallery({ entries, roomLanguage, defaultLanguage, on
                       number: recording.part,
                       total: recording.total,
                     })}
+              {videoExtension && !recording && (
+                <FileInfo id={`${ids}-game`} extension={videoExtension} />
+              )}
             </button>
           )}
           {gameStopped && (

@@ -175,6 +175,11 @@ export function isVideoRecordingSupported(): boolean {
   );
 }
 
+/** B-39: the extension a video recorded here gets — "mp4" on Apple, else mostly "webm". */
+export function videoFileExtension(): string | null {
+  return pickMime()?.ext ?? null;
+}
+
 /** A Christmas story's ending (Step 117): its picture when it has one. */
 export interface VideoEnding {
   pictureUrl: string | null;

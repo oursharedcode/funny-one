@@ -22,12 +22,14 @@ vi.mock('../downloadStory', () => ({ buildStoryImageFile, downloadStoryImage }))
 const buildWobbleVideoFile = vi.fn();
 const isVideoRecordingSupported = vi.fn(() => false);
 const buildGameVideoFile = vi.fn();
+const videoFileExtension = vi.fn(() => 'webm');
 class RecordingStopped extends Error {}
 vi.mock('../recordWobble', () => ({
   buildGameVideoFile,
   buildWobbleVideoFile,
   isVideoRecordingSupported,
   RecordingStopped,
+  videoFileExtension,
 }));
 
 const canShareFiles = vi.fn(() => false);
@@ -115,6 +117,7 @@ beforeEach(async () => {
   buildGameVideoFile.mockReset().mockResolvedValue(new File(['x'], 'all.webm'));
   trackGameVideo.mockReset();
   isVideoRecordingSupported.mockReset().mockReturnValue(false);
+  videoFileExtension.mockReset().mockReturnValue('webm');
   canShareFiles.mockReset().mockReturnValue(false);
   downloadFile.mockReset();
   shareFiles.mockReset().mockResolvedValue('shared');
@@ -370,8 +373,127 @@ describe('story language (B-15)', () => {
 
     await waitFor(() => expect(buildWobbleVideoFile).toHaveBeenCalledTimes(1));
     expect(downloadStoryImage.mock.calls[0]?.[0]).toMatchObject({ prose, language: 'it' });
-    expect(buildStoryImageFile.mock.calls[0]?.[0]).toMatchObject({ prose, language: 'it' });
+    // The last still made: the first is the English one, made as the story showed (B-39).
+    expect(buildStoryImageFile.mock.calls.at(-1)?.[0]).toMatchObject({ prose, language: 'it' });
     expect(buildWobbleVideoFile.mock.calls[0]?.[0]).toMatchObject({ prose, language: 'it' });
+  });
+});
+
+// B-39: each button that saves a file names its type, and its size once the
+// file exists — the still made as its story shows, a video once recorded.
+describe('the file each button saves (B-39)', () => {
+  const MB = (n: number, name: string) => new File([new Uint8Array(n)], name);
+
+  it('names the still on the download button, its size once made, and hands over that file', async () => {
+    canShareFiles.mockReturnValue(true);
+    const still = MB(1_234_567, 'funny-stories-Mika.png');
+    buildStoryImageFile.mockResolvedValue(still);
+    renderGallery([WITH_PICTURE]);
+
+    const button = await screen.findByRole('button', {
+      name: 'Download story and still picture',
+      description: '*.png • 1.2 MB',
+    });
+    expect(buildStoryImageFile).toHaveBeenCalledTimes(1);
+    expect(buildStoryImageFile).toHaveBeenCalledWith({
+      nickname: 'Mika',
+      prose: 'a pirate did stuff.',
+      pictureUrl: 'https://img.example/i/abc.png',
+      language: 'en',
+      golden: false,
+      paid: false,
+      endingUrl: null,
+    });
+
+    fireEvent.click(button);
+    await waitFor(() => expect(downloadFile).toHaveBeenCalledWith(still));
+    expect(downloadStoryImage).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Share' }));
+    await waitFor(() => expect(shareFiles).toHaveBeenCalledWith([still], expect.anything()));
+    expect(buildStoryImageFile).toHaveBeenCalledTimes(1);
+  });
+
+  it('names the type alone while the still is made, or if it cannot be, and makes it at the tap', async () => {
+    buildStoryImageFile.mockRejectedValue(new Error('picture refused'));
+    renderGallery([NO_PICTURE]);
+    const button = screen.getByRole('button', { name: 'Download story', description: '*.png' });
+    await waitFor(() => expect(buildStoryImageFile).toHaveBeenCalledTimes(1));
+
+    fireEvent.click(button);
+    await waitFor(() => expect(downloadStoryImage).toHaveBeenCalledTimes(1));
+    expect(downloadFile).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Download story' })).toBeTruthy();
+  });
+
+  it("makes each story's and language's still once, and names each one's size", async () => {
+    buildStoryImageFile.mockImplementation(
+      async (opts: { language: string; pictureUrl: unknown }) =>
+        MB(opts.language === 'it' ? 2_050_000 : opts.pictureUrl ? 1_000_000 : 40_000, 'x.png'),
+    );
+    renderGallery([WITH_PICTURE, NO_PICTURE]);
+    await screen.findByRole('button', { description: '*.png • 1.0 MB' });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next story' }));
+    // A still under 0.1 MB still says 0.1.
+    await screen.findByRole('button', { name: 'Download story', description: '*.png • 0.1 MB' });
+    fireEvent.click(screen.getByRole('button', { name: 'Previous story' }));
+    expect(screen.getByRole('button', { description: '*.png • 1.0 MB' })).toBeTruthy();
+
+    switchStoryTo('Italiano (Italia)');
+    await screen.findByRole('button', { description: '*.png • 2.1 MB' });
+    expect(buildStoryImageFile).toHaveBeenCalledTimes(3);
+  });
+
+  it('writes the size the interface language’s way', async () => {
+    await i18n.changeLanguage('ru');
+    buildStoryImageFile.mockResolvedValue(MB(1_234_567, 'x.png'));
+    renderGallery([WITH_PICTURE], 'ru');
+    const info = await screen.findByText(
+      (_, el) => el?.hasAttribute('data-file-info') === true && /МБ/.test(el.textContent ?? ''),
+    );
+    expect(info.textContent).toBe('*.png • 1,2 МБ');
+  });
+
+  it('names a video’s type before it is recorded, and its size on "Save video"', async () => {
+    isVideoRecordingSupported.mockReturnValue(true);
+    let finish!: (file: File) => void;
+    buildWobbleVideoFile.mockReturnValue(new Promise<File>((resolve) => (finish = resolve)));
+    renderGallery([WITH_PICTURE]);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Make a 5s video', description: '*.webm' }));
+    const busy = await screen.findByRole('button', { name: 'Recording…' });
+    expect(busy.querySelector('[data-file-info]')).toBeNull();
+
+    finish(MB(2_480_000, 'funny-stories-Mika.webm'));
+    expect(
+      await screen.findByRole('button', { name: 'Save video', description: '*.webm • 2.5 MB' }),
+    ).toBeTruthy();
+  });
+
+  it('names an MP4 where the browser records one (Apple)', async () => {
+    isVideoRecordingSupported.mockReturnValue(true);
+    videoFileExtension.mockReturnValue('mp4');
+    buildWobbleVideoFile.mockResolvedValue(MB(3_000_000, 'funny-stories-Mika.mp4'));
+    renderGallery([WITH_PICTURE]);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Make a 5s video', description: '*.mp4' }));
+    expect(
+      await screen.findByRole('button', { name: 'Save video', description: '*.mp4 • 3.0 MB' }),
+    ).toBeTruthy();
+  });
+
+  it('names the whole game’s video the same way', async () => {
+    isVideoRecordingSupported.mockReturnValue(true);
+    buildGameVideoFile.mockResolvedValue(MB(9_870_000, 'funny-stories-game.webm'));
+    renderGallery([WITH_PICTURE, { ...WITH_PICTURE, nickname: 'Zed' }]);
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Video of the whole game', description: '*.webm' }),
+    );
+    expect(
+      await screen.findByRole('button', { name: 'Save video', description: '*.webm • 9.9 MB' }),
+    ).toBeTruthy();
   });
 });
 

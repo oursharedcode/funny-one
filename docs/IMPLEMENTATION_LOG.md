@@ -10140,14 +10140,21 @@ in its log; the live policy names both packs in all 23 sections; the live `/stat
 in that pack's column on `/stats/` — which closes B-33d. B-33d stays open in
 `steering/tasks.md` until then.
 
+**Closed:** the owner's look ("close B-33d", 2026-12-11). A first try found no pack video in the
+live counts: that game had begun from the landing page's main button (`?from=hub&hv=b`, no
+pack), so its video rightly counted as Christmas (`xm`). The second, begun from the gis link at
+10:50Z, added `pro_view`, `pro_game` and `fm_video||en|direct|gis||` to the live server's
+counts. B-33d moved to `steering/tasks-done.md`.
+
 ~~RESUME HERE (2026-12-10, after Step 150; B-33d code done, not committed).~~ — carried into the
 note below.
 
-**RESUME HERE (2026-12-11, after Step 150; B-33d live).** A pack game's whole-game video counts
+~~RESUME HERE (2026-12-11, after Step 150; B-33d live).~~ — carried into the note below.
+
+**RESUME HERE (2026-12-11, after Step 150; B-33d closed).** A pack game's whole-game video counts
 under its pack (B-33d), with the privacy line (D1 A) and two `/stats/` columns (D2 A); live
-since 19:57Z on 10 December (`9266de1`). **Next:** the owner's look — make one whole-game video
-in a dev or gis game on the live site and see it in that pack's column on `/stats/` — which
-closes B-33d; then the next open task from `steering/tasks.md`. No deploys 24–26
+since 19:57Z on 10 December (`9266de1`) and seen on the live server. **Next:** the next open task
+from `steering/tasks.md`, proposed at /morning. No deploys 24–26
 December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** B-35a, the lobby's
 pack name (stay, or the word); itch.io support's reply; the real US$2 sponsorship (D4 of Step
 125); the live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.

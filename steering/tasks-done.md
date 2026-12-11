@@ -1779,3 +1779,17 @@ unless they carry advisories:
   - **Deployed 2026-12-10 (Step 149)**, `7ca77d3`, the first deploy that drained (B-27; no live
     room, so no wait).
   - **Closed 2026-12-10 (Step 149)**, on the owner's "close B-39".
+- [x] **B-33d** A pack game's whole-game video counted under its pack on `/stats/` (seen in Step
+  144's check, not caused there): `fm_video` knew only `xm` and `base` (Step 135, B-29 #7), so
+  a dev or gis game's video counted as `base`. Owner decisions 2026-12-10: **D1 A** — the
+  privacy policy gains one line in all 23 languages naming the packs' counts (the visit by a
+  pack's link, the game in a pack's room, its video), which B-33 had left out; **D2 A** — two
+  more columns in "Videos of the whole game". *Done:* the six gates; after the deploy, the owner
+  makes one whole-game video in a pack game on the live site and sees it in that pack's column
+  on `/stats/`. **Code done 2026-12-10 (Step 150):** `fm_video`'s `t` takes `xm`, `base` and
+  every pack id; `trackGameVideo(game: VideoGame)`; `/stats/` columns; the policy line; design
+  §8.3.
+  - **Deployed 2026-12-10 (Step 150)**, `9266de1`, ending 19:57Z (no live room, so no wait).
+  - **Closed 2026-12-11 (Step 150)**, on the owner's "close B-33d" and check: a gis game begun
+    from its pack's link at 10:50Z, its video counted as `fm_video||en|direct|gis||` on the live
+    server.

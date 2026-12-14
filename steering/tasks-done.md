@@ -1793,3 +1793,20 @@ unless they carry advisories:
   - **Closed 2026-12-11 (Step 150)**, on the owner's "close B-33d" and check: a gis game begun
     from its pack's link at 10:50Z, its video counted as `fm_video||en|direct|gis||` on the live
     server.
+- [x] **B-40** Buy Me a Coffee off (owner request 2026-12-12, with a screenshot of BMC studio: "a
+  minimum of USD 17", so that a gift always exceeds the chargeback fine). Found on the live page
+  and in BMC's own scripts: one-time support starts at US$1 (AU$2 for an Australian visitor)
+  and no setting raises it; `/<slug>/donate` is a second form with the same floor; a Shop item's
+  price is a real minimum but the main page cannot be hidden behind it; a dispute costs A$25
+  (Stripe, Australia), not returned on a win. **Owner decision 2026-12-14: B — BMC off** (over
+  A, a US$17 Shop item linked from the game, which narrows the risk but leaves it).
+  - **Done 2026-12-14 (Step 151):** the VM's `DEPLOYER_BMC_URL` blanked (backup
+    `.env.bak-step151`), the server drained (no live room) and recreated with no new image;
+    `/config` and the landing host's `/api/config` give `bmcUrl: null`. The owner disconnected
+    the page's Stripe payouts in BMC studio (Payouts → gear → Disconnect, an email code). Seen
+    from outside, read-only: the main page has no amount box or Support button
+    (`is_payout_connected: false`), `/donate` and `/extras` answer 404. D-6(a) amended; README.
+  - **Closed 2026-12-14 (Step 151)**: the owner's part was his own, seen from outside the same
+    day. Not done, on purpose: the code keeps `DEPLOYER_BMC_URL` for self-hosters; the privacy
+    policy still names Buy Me a Coffee among the support pages (an owner question); the same
+    link on the owner's other sites (`oursharedcode.com`, the books pages) is their projects'.

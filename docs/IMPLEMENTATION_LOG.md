@@ -10151,10 +10151,70 @@ note below.
 
 ~~RESUME HERE (2026-12-11, after Step 150; B-33d live).~~ — carried into the note below.
 
-**RESUME HERE (2026-12-11, after Step 150; B-33d closed).** A pack game's whole-game video counts
-under its pack (B-33d), with the privacy line (D1 A) and two `/stats/` columns (D2 A); live
-since 19:57Z on 10 December (`9266de1`) and seen on the live server. **Next:** the next open task
-from `steering/tasks.md`, proposed at /morning. No deploys 24–26
-December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** B-35a, the lobby's
-pack name (stay, or the word); itch.io support's reply; the real US$2 sponsorship (D4 of Step
-125); the live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.
+~~RESUME HERE (2026-12-11, after Step 150; B-33d closed).~~ — carried into the note below.
+
+## Step 151 (task B-40) — Buy Me a Coffee off (2026-12-14)
+
+**Owner request, 2026-12-12** (with a screenshot of BMC studio's Supporters settings): set a
+minimum of US$17 on Buy Me a Coffee, so that a gift always exceeds the chargeback fine.
+
+**Found** (live page by headless Chromium, read-only, the Support button never pressed; BMC's
+help centre and its public page scripts):
+
+- One-time support starts at 1 unit of the page's currency, converted and rounded up: US$1, AU$2
+  for an Australian visitor, US$5,000 at most. It is hard-coded in the page script; no creator
+  setting raises it. "Standard view" lifts only the Home box's floor to one coffee (US$3).
+- `/markwebtools/donate` was a second public form with the same floor, whatever the layout.
+- A Shop item's price is a real minimum (with "pay what you want", that price or more), but the
+  page cannot be hidden behind it: no private or unlisted mode; "Disable account" hides
+  everything and switches back on at the next login.
+- The fine: payouts ran through an Australian Stripe account — A$25 a dispute, not returned on a
+  win, the gift taken back too. US$17 was A$26.02 at 0.653 and falls under the fine at 0.68.
+- The page never had a supporter; the landing page counted one tap on its button in 30 days.
+
+**Owner decision, 2026-12-14:** **B — BMC off**, over A, a US$17 Shop item linked from the game
+(it narrows the risk but anyone reaching the page directly could still give US$1).
+
+**Done, one operation at a time** (the owner's cadence, each waiting for his "done"):
+
+1. VM `.env` copied to `.env.bak-step151` (identical, mode 600).
+2. `DEPLOYER_BMC_URL` blanked; a diff against the backup showed that line only.
+3. `deploy/drain.sh wait` (no live room), then `docker compose --profile caddy up -d --no-build`:
+   only `funny-multi` recreated, no new image. `/health` ok; `/config` and the landing host's
+   `/api/config` give `bmcUrl: null`; neither page's HTML names the address.
+4. The owner, in BMC studio: Payouts → the gear → Disconnect → Yes → the six-digit code from his
+   email. The page now says "Set Up Payouts".
+5. From outside, read-only: `buymeacoffee.com/markwebtools` answers 200 with no amount box or
+   Support button (`is_payout_connected: false`); `/donate` and `/extras` answer 404. Before
+   the disconnect, BMC's donate-page script checked only its own `disable_payment` flag, so the
+   404 was the thing to see.
+
+**Docs:** D-6(a) amended in `steering/requirements.md`; README's support section (up to six
+rails, five on the official deployment; why Buy Me a Coffee went); B-40 in `steering/tasks.md`
+(closed, block in `steering/tasks-done.md`). No code changed: `DEPLOYER_BMC_URL` stays for
+self-hosters, and an unset one hides its button.
+
+**Left as it is, on purpose:** the privacy policy still names Buy Me a Coffee among the support
+pages, in every language — true of the code, no longer of the official deployment (an owner
+question); the page itself and its About text, which asks for a tip, stay up with nothing to pay
+with; the same link on `oursharedcode.com` and the books pages, other projects. Ko-fi, the
+other card page, stays linked: its own floor and risk are untested, since ko-fi.com answers
+this PC's headless browser with a Cloudflare challenge.
+
+**Gates** (docs only; the laptop's processor at 100% from other projects' servers throughout):
+format, typecheck and lint clean. `npm audit`: 16 (14 moderate, 2 high), all under the ids
+accepted in Step 137 (one fewer than Step 150's 17; the lockfile unchanged). `npm test`: two
+full runs failed on timeouts, different tests each time (8 + 4, then 2 + 3); every failed file
+then passed on its own — the server's seven, Multi's App and Home — and Funny One's App test,
+which timed out at 20 s even alone, passed with a longer limit (4/4). CI after the push.
+
+**RESUME HERE (2026-12-14, after Step 151; B-40 closed, committed locally, not pushed).** Buy Me
+a Coffee is off: no button on the game or landing page, payouts disconnected, seen from outside.
+**Next:** push on the owner's word; then the next open task, proposed at /morning. No deploys
+24–26 December, 31 December–1 January or 6–7 January (#16). **Owner questions:** Ko-fi — keep,
+or off like BMC (needs his screenshots of its settings); the privacy policy's Buy Me a Coffee
+mention (keep, or drop in all 23 languages and ship); the BMC link on `oursharedcode.com` and the
+books pages. **Owed, the owner's:** B-35a, the lobby's pack name (stay, or the word); itch.io
+support's reply; the real US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's
+trader confirmation before 1 Feb 2027. Never press "Set Up Payouts" in BMC studio: it undoes
+B-40.

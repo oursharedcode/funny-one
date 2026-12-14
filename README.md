@@ -76,8 +76,8 @@ deployment gets every feature this repo has — a gift is support, never a key t
 
 The game is free to play. If you'd like to say thanks, the official deployment has a
 **Support** screen — the ♥ in the corner of the Home screen, or _Support this server_ on the
-end screen — for voluntary gifts: nothing is owed, nothing is unlocked. It offers five
-rails:
+end screen — for voluntary gifts: nothing is owed, nothing is unlocked. It offers up to six
+rails (five on the official deployment, which dropped Buy Me a Coffee on 2026-12-14):
 
 - **PayID/Osko** (Australian banks): tap to copy the PayID. The screen also shows the account
   name your bank will display, so you can check it before you confirm.
@@ -100,9 +100,11 @@ There is no card checkout inside the game. The first three rails are chargeback-
 PayID transfer is a push from the payer's own bank; on GitHub Sponsors GitHub is the
 merchant of record, so a dispute is not debited from the recipient's account; a Lightning
 payment is final. Ko-fi and Buy Me a Coffee take cards, and there a single disputed $1 gift
-can cost the recipient $15–30 in dispute fees. The official deployment links them anyway, at
-its owner's choice (2026-10-17), as the author's books page does; on your own deployment,
-leave `DEPLOYER_KOFI_URL` and `DEPLOYER_BMC_URL` unset to offer only the first three.
+can cost the recipient $15–30 in dispute fees. The official deployment links Ko-fi anyway, at
+its owner's choice (2026-10-17). It linked Buy Me a Coffee too until 2026-12-14: there a gift
+starts at US$1 and no setting raises that floor, while a dispute costs A$25 in Australia. On
+your own deployment, leave `DEPLOYER_KOFI_URL` and `DEPLOYER_BMC_URL` unset to offer only the
+first three.
 
 ## Adding a language
 

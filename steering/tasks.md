@@ -1407,6 +1407,9 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
   with B-27's first deploy (Step 148).
 - **B-39** — **closed 2026-12-10 (Step 149)**, block in `steering/tasks-done.md`. The gallery's
   saving buttons show the file's type and, once known, its size (`*.png • 0.8 MB`).
+- **B-40** — **closed 2026-12-14 (Step 151)**, block in `steering/tasks-done.md`. Buy Me a
+  Coffee off: no button on the official deployment, payouts disconnected at BMC; D-6(a)
+  amended. Ko-fi's own risk is still open (no task yet).
 
 ## Dependency notes
 

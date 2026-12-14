@@ -1816,3 +1816,28 @@ unless they carry advisories:
   - **Closed 2026-12-15 (Step 152)** on the owner's answer at /morning, A: it stays the pack's
     name. The label names what the switch turns on, and the full name reads clearer to a host
     choosing; no code changed.
+- [x] **B-41** Ko-fi with a minimum gift, and the privacy policy after B-40 (proposed at /morning
+  2026-12-15; owner decisions the same day): **D1 B** Ko-fi stays, with a minimum gift above the
+  A$25 dispute fee, set by the owner in Ko-fi's settings ("such a setting exists" — the owner,
+  overturning his first "agree with the recommendations", which was A, Ko-fi off); **D2 A** the
+  privacy policy's gifts sentence no longer names Buy Me a Coffee, in all 23 languages (a name
+  taken out of a list, so no new translation), shipped before the 24–26 December freeze;
+  **D3 B** the Buy Me a Coffee link on `oursharedcode.com` and the books pages is left to that
+  project's own session; **D4 A** B-35a closed, the switch keeps the pack's name. Why D1: Ko-fi
+  takes cards, as BMC did, but unlike BMC it can raise its floor; its button had one tap in the
+  30 days to 2026-12-14 (likely the owner's test).
+  - **Done (Step 152):** under D1 A the VM's `.env` was copied to `.env.bak-step152`
+    (identical, mode 600) and `DEPLOYER_KOFI_URL` blanked; on D1 B it was set back (a diff with
+    the backup shows none), before any restart, so the live button never went.
+    `privacy.html`'s 23 sentences edited, its date 2026-12-15. The owner set Ko-fi (his
+    screenshots, 2026-12-15): currency US$, "Simple tip" mode, **minimum price 20**, suggested
+    amounts 21, 25 and 30. US$20 stays above A$25 until AUD/USD reaches 0.80. Seen logged out,
+    in a private window, typed and never paid: the page's box and the top **Tip** button's
+    window both answer 5 with "Please enter at least $20" and a greyed "Tip $5"; the page shows
+    no Shop, Memberships or Commissions, and its feed says "Become my first supporter!".
+  - **Closed 2026-12-15 (Step 152)**: pushed as `db04861`, CI green (run 49417942216, `build`),
+    deployed the same day by `deploy/ship.sh` (drain: no live room; image `funny-multi:db04861`
+    running). The live `/privacy` is byte-identical to the repo file: no "Coffee", Ko-fi in all
+    23 sections, dated 2026-12-15; `/config` and the landing host's `/api/config` still give
+    `kofiUrl` and `bmcUrl: null`. Not done, on purpose: the BMC link on the owner's other sites
+    is their project's (D3 B).

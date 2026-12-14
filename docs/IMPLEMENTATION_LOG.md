@@ -10268,15 +10268,20 @@ passed alone (Multi client 212/212, server 36/36). After the D1 B rework, the se
 `originRoot.test.ts`, which reads this page, passed 12/12 and Prettier checked the page and
 README clean.
 
-**Owed:** push (the owner's yes), CI, then `deploy/ship.sh` after its drain, and the live
-`/privacy` checked for "Coffee" in all 23 sections. Then B-41 closes.
+**Pushed, CI, deployed 2026-12-15** on the owner's "commit and push" and "deploy":
+`f227a87..db04861`; CI green (run 49417942216, `build`); `deploy/ship.sh` — drain found no live
+room, only `funny-multi` recreated, its eight checks green (`/privacy` "the policy"). Seen live:
+`/privacy` byte-identical to the repo file (no "Coffee", Ko-fi in all 23 sections, dated
+2026-12-15); `/config` and the landing host's `/api/config` give `kofiUrl` and `bmcUrl: null`;
+the container runs `funny-multi:db04861`. **B-41 closed** (block in `steering/tasks-done.md`).
 
-**RESUME HERE (2026-12-15, after Step 152; B-41 committed locally, not pushed or deployed).**
-Ko-fi stays with a US$20 minimum, checked from outside by the owner; the privacy policy without
-Buy Me a Coffee waits for its deploy. **Next:** on the owner's "push and deploy": push, CI,
-`deploy/ship.sh` (it drains first), the live `/privacy` with no "Coffee", then close B-41. After
-it, the next open task from `steering/tasks.md`, proposed at /morning. No deploys 24–26 December,
-31 December–1 January or 6–7 January (#16). **Owed, the owner's:** the BMC link on
+~~RESUME HERE (2026-12-15, after Step 152; B-41 committed locally, not pushed or deployed).~~ —
+carried into the note below.
+
+**RESUME HERE (2026-12-15, after Step 152; B-41 closed, pushed and deployed).** Ko-fi stays
+with a US$20 minimum, checked from outside by the owner; the live privacy policy no longer names
+Buy Me a Coffee. **Next:** the next open task from `steering/tasks.md`, proposed at /morning. No
+deploys 24–26 December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** the BMC link on
 `oursharedcode.com` and the books pages, in that project's session (D3 B); the real US$2
 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader confirmation before 1 Feb
 2027. Never press "Set Up Payouts" in BMC studio: it undoes B-40. Full `npm test` runs time out

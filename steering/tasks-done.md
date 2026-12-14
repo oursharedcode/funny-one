@@ -1810,3 +1810,9 @@ unless they carry advisories:
     day. Not done, on purpose: the code keeps `DEPLOYER_BMC_URL` for self-hosters; the privacy
     policy still names Buy Me a Coffee among the support pages (an owner question); the same
     link on the owner's other sites (`oursharedcode.com`, the books pages) is their projects'.
+- [x] **B-35a** The lobby's pack name (asked in Step 144, split from B-35 at its close): should the
+  label of the host's pack switch become the title's word too ("AI SLOP", "SPATIAL"), or stay
+  the pack's name («Dev Neuroslop Stories», «Funny Spatial Stories»)?
+  - **Closed 2026-12-15 (Step 152)** on the owner's answer at /morning, A: it stays the pack's
+    name. The label names what the switch turns on, and the full name reads clearer to a host
+    choosing; no code changed.

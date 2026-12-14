@@ -10214,14 +10214,71 @@ deploy: the server's change was its `.env` alone, made in operations 1–3 above
 ~~RESUME HERE (2026-12-14, after Step 151; B-40 closed, committed locally, not pushed).~~ —
 carried into the note below.
 
-**RESUME HERE (2026-12-15, after Step 151; B-40 closed and pushed).** Buy Me a Coffee is off: no
-button on the game or landing page, payouts disconnected at BMC, seen from outside; `af72e0c`,
-CI green. **Next:** the next open task from `steering/tasks.md`, proposed at /morning. No deploys
-24–26 December, 31 December–1 January or 6–7 January (#16). **Owner questions:** Ko-fi — keep,
-or off like BMC (needs his screenshots of its settings); the privacy policy's Buy Me a Coffee
-mention (keep, or drop in all 23 languages and ship); the BMC link on `oursharedcode.com` and the
-books pages. **Owed, the owner's:** B-35a, the lobby's pack name (stay, or the word); itch.io
-support's reply; the real US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's
-trader confirmation before 1 Feb 2027. Never press "Set Up Payouts" in BMC studio: it undoes
-B-40. Full `npm test` runs time out while other projects hold the processor at 100%: rerun the
-failed files alone before calling a failure real.
+~~RESUME HERE (2026-12-15, after Step 151; B-40 closed and pushed).~~ — carried into the note
+below.
+
+## Step 152 (task B-41) — Ko-fi's minimum gift, and the privacy policy after B-40 (2026-12-15)
+
+**Proposed at /morning** from B-40's three open questions, with B-35a. **Owner decisions:** D1 B
+— Ko-fi stays, with a minimum gift above the A$25 dispute fee ("such a setting exists"; his first
+answer, "agree with the recommendations", had been A, Ko-fi off); D2 A — the privacy policy
+drops Buy Me a Coffee in all 23 languages, shipped before the 24–26 December freeze; D3 B — the
+BMC link on `oursharedcode.com` and the books pages is left to that project's own session; D4 A —
+B-35a closed, the lobby's pack switch keeps the pack's name.
+
+**Shipped (committed):**
+
+- `deploy/origin-root/funny37/privacy.html`: the "Gifts" sentence lists GitHub Sponsors,
+  Lightning, PayID or Ko-fi — Buy Me a Coffee taken out of the list in all 23 languages, each
+  with its own "or" (Indonesian keeps its serial comma, Japanese and Korean their "など" / "등",
+  Hebrew, Persian and Arabic drop the `&rlm;` after the comma that went). A name out of a list,
+  so no new translation. "Updated" now 2026-12-15. Done by a script that matched every
+  language's sentence exactly and refused to write unless all 23 changed and "Coffee" was gone.
+- Docs: B-41 in `steering/tasks.md`; B-35a closed (block in `steering/tasks-done.md`); D-6(a)
+  amended in `steering/requirements.md`; DD-12 in `steering/design.md`; README's support
+  section (four rails on the official deployment — it said five after B-40, one too many; Ko-fi
+  kept with a minimum). B-29: 14 December passed with no reply from itch.io, so by the owner's
+  decision of 2026-11-28 itch.io waits for a later pack.
+
+**The VM, one operation at a time:** SSH timed out (home IP now 220.244.120.188;
+`py -3.10 deploy/oci/network.py` re-pointed port 22). Under D1 A, `.env` was copied to
+`.env.bak-step152` (identical, mode 600) and `DEPLOYER_KOFI_URL` blanked; on D1 B it was set
+back, and a diff with the backup showed none. Nothing restarted in between, so the live Ko-fi
+button never went.
+
+**The owner, at Ko-fi** (his screenshots): Settings → Payment shows one account connected,
+currency US$, "Simple tip" mode, **minimum price 20**, suggested amounts 21, 25 and 30. US$20 is
+A$25 at AUD/USD 0.80, so it stays above the fee below that rate (US$17, the number he set for BMC,
+falls under at 0.68). Then, logged out in a private window, typed and never paid: the page's
+gift box and the top **Tip** button's window both answer 5 with "Please enter at least $20" and
+a greyed "Tip $5"; the page shows no Shop, Memberships or Commissions; its feed says "Become my
+first supporter!" — no gift ever. `ko-fi.com` answers this PC with 403, so these screenshots are
+the only evidence; there was no `/donate`-style second form to test, as BMC had.
+
+**Found on the way** (web search, not Ko-fi's own help, which blocks automated reads): Ko-fi's
+help says turning off "Accept Payments" does not stop direct-link payments — disconnecting the
+payment account does. A dispute costs about A$25 on either processor (Stripe Australia; PayPal
+Australia's chargeback fee in its 29 June 2026 schedule). A minimum stops tiny card-testing
+payments; a gift disputed anyway still costs the fee and the gift.
+
+**Gates:** format, typecheck and lint clean. `npm audit`: 16 (14 moderate, 2 high), the ids
+accepted in Step 137, as in Step 151. `npm test`, the processor loaded by other projects: the
+full run failed 13 tests in 7 files, all timeouts (11 at 5 s, 2 socket timings); the 7 files then
+passed alone (Multi client 212/212, server 36/36). After the D1 B rework, the server's
+`originRoot.test.ts`, which reads this page, passed 12/12 and Prettier checked the page and
+README clean.
+
+**Owed:** push (the owner's yes), CI, then `deploy/ship.sh` after its drain, and the live
+`/privacy` checked for "Coffee" in all 23 sections. Then B-41 closes.
+
+**RESUME HERE (2026-12-15, after Step 152; B-41 committed locally, not pushed or deployed).**
+Ko-fi stays with a US$20 minimum, checked from outside by the owner; the privacy policy without
+Buy Me a Coffee waits for its deploy. **Next:** on the owner's "push and deploy": push, CI,
+`deploy/ship.sh` (it drains first), the live `/privacy` with no "Coffee", then close B-41. After
+it, the next open task from `steering/tasks.md`, proposed at /morning. No deploys 24–26 December,
+31 December–1 January or 6–7 January (#16). **Owed, the owner's:** the BMC link on
+`oursharedcode.com` and the books pages, in that project's session (D3 B); the real US$2
+sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader confirmation before 1 Feb
+2027. Never press "Set Up Payouts" in BMC studio: it undoes B-40. Full `npm test` runs time out
+while other projects hold the processor at 100%: rerun the failed files alone before calling a
+failure real.

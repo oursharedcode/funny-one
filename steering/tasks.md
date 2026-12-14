@@ -1245,7 +1245,9 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
     and whether US$1 is allowed. #9 the festive room look is built meanwhile, and Sponsors stays
     the rail abroad. If itch.io switches sub-products on by 14 Dec, the itch.io step goes ahead
     as planned (D2–D6 above stand). If not, itch.io waits for a later pack (B-10), and D-6(e)'s
-    US$1 abroad is not in effect this Christmas.
+    US$1 abroad is not in effect this Christmas. *14 Dec passed with no reply from itch.io
+    (recorded 2026-12-15, Step 152): so itch.io waits for a later pack, and the pay page abroad
+    stays as it is this season.*
   - *#9 the festive room look — Step 133's plan, owner decisions 2026-11-28 ("A, A, A, A"):*
     D1 A, Home's snow crystals fall behind every room screen (lobby, writing, waiting, reveal,
     end) while the room's pack is on, going and coming back on every phone with the host's
@@ -1395,9 +1397,8 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
 - **B-35** — **closed 2026-12-09 (Step 144)**, block in `steering/tasks-done.md`. Every player
   wears the pack's look, the invitation carrying the pack; the word "AI SLOP" or "SPATIAL" under
   the title in place of Home's name box.
-- **B-35a** The lobby's pack name (asked in Step 144, split from B-35 at its close): should the
-  label of the host's switch become the word too, or stay the pack's name? *Open:* the owner's
-  answer.
+- **B-35a** — **closed 2026-12-15 (Step 152)**, block in `steering/tasks-done.md`. The lobby's
+  pack switch keeps the pack's full name (owner's answer, A); no change.
 - **B-36** — **closed 2026-12-09 (Step 145)**, block in `steering/tasks-done.md`. Both
   professional packs in all 23 languages; a pack link opens in the visitor's own language.
 - **B-37** — **closed 2026-12-10 (Step 146)**, block in `steering/tasks-done.md`. The waiting
@@ -1409,7 +1410,27 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
   saving buttons show the file's type and, once known, its size (`*.png • 0.8 MB`).
 - **B-40** — **closed 2026-12-14 (Step 151)**, block in `steering/tasks-done.md`. Buy Me a
   Coffee off: no button on the official deployment, payouts disconnected at BMC; D-6(a)
-  amended. Ko-fi's own risk is still open (no task yet).
+  amended. Ko-fi followed under B-41.
+- **B-41** Ko-fi with a minimum gift, and the privacy policy after B-40 (proposed at /morning
+  2026-12-15; owner decisions the same day): **D1 B** Ko-fi stays, with a minimum gift above the
+  A$25 dispute fee, set by the owner in Ko-fi's settings ("such a setting exists" — the owner,
+  overturning his first "agree with the recommendations", which was A, Ko-fi off); **D2 A** the
+  privacy policy's gifts sentence no longer names Buy Me a Coffee, in all 23 languages (a name
+  taken out of a list, so no new translation), shipped before the 24–26 December freeze;
+  **D3 B** the Buy Me a Coffee link on `oursharedcode.com` and the books pages is left to that
+  project's own session; **D4 A** B-35a closed, the switch keeps the pack's name. Why D1: Ko-fi
+  takes cards, as BMC did, but unlike BMC it can raise its floor; its button had one tap in the
+  30 days to 2026-12-14 (likely the owner's test).
+  - *Done so far (Step 152):* under D1 A the VM's `.env` was copied to `.env.bak-step152`
+    (identical, mode 600) and `DEPLOYER_KOFI_URL` blanked; on D1 B it was set back (a diff with
+    the backup shows none), before any restart, so the live button never went.
+    `privacy.html`'s 23 sentences edited, its date 2026-12-15. The owner set Ko-fi (his
+    screenshots, 2026-12-15): currency US$, "Simple tip" mode, **minimum price 20**, suggested
+    amounts 21, 25 and 30. US$20 stays above A$25 until AUD/USD reaches 0.80. Seen logged out,
+    in a private window, typed and never paid: the page's box and the top **Tip** button's
+    window both answer 5 with "Please enter at least $20" and a greyed "Tip $5"; the page shows
+    no Shop, Memberships or Commissions, and its feed says "Become my first supporter!".
+  - *Owed:* push, CI, `deploy/ship.sh`, and the live `/privacy` without Buy Me a Coffee.
 
 ## Dependency notes
 

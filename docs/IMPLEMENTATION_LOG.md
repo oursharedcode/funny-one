@@ -10206,15 +10206,22 @@ format, typecheck and lint clean. `npm audit`: 16 (14 moderate, 2 high), all und
 accepted in Step 137 (one fewer than Step 150's 17; the lockfile unchanged). `npm test`: two
 full runs failed on timeouts, different tests each time (8 + 4, then 2 + 3); every failed file
 then passed on its own — the server's seven, Multi's App and Home — and Funny One's App test,
-which timed out at 20 s even alone, passed with a longer limit (4/4). CI after the push.
+which timed out at 20 s even alone, passed with a longer limit (4/4).
 
-**RESUME HERE (2026-12-14, after Step 151; B-40 closed, committed locally, not pushed).** Buy Me
-a Coffee is off: no button on the game or landing page, payouts disconnected, seen from outside.
-**Next:** push on the owner's word; then the next open task, proposed at /morning. No deploys
+**Pushed 2026-12-15** on the owner's "yes": `af72e0c`; CI green (run 49371804142, `build`). No
+deploy: the server's change was its `.env` alone, made in operations 1–3 above.
+
+~~RESUME HERE (2026-12-14, after Step 151; B-40 closed, committed locally, not pushed).~~ —
+carried into the note below.
+
+**RESUME HERE (2026-12-15, after Step 151; B-40 closed and pushed).** Buy Me a Coffee is off: no
+button on the game or landing page, payouts disconnected at BMC, seen from outside; `af72e0c`,
+CI green. **Next:** the next open task from `steering/tasks.md`, proposed at /morning. No deploys
 24–26 December, 31 December–1 January or 6–7 January (#16). **Owner questions:** Ko-fi — keep,
 or off like BMC (needs his screenshots of its settings); the privacy policy's Buy Me a Coffee
 mention (keep, or drop in all 23 languages and ship); the BMC link on `oursharedcode.com` and the
 books pages. **Owed, the owner's:** B-35a, the lobby's pack name (stay, or the word); itch.io
 support's reply; the real US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's
 trader confirmation before 1 Feb 2027. Never press "Set Up Payouts" in BMC studio: it undoes
-B-40.
+B-40. Full `npm test` runs time out while other projects hold the processor at 100%: rerun the
+failed files alone before calling a failure real.

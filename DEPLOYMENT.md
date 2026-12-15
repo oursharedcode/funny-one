@@ -155,7 +155,8 @@ exit
 
 `.env.example` in the repo documents every variable, including the optional ones
 (the `DEPLOYER_*` support rails — PayID + registered name, GitHub Sponsors URL, Lightning
-address, Ko-fi and Buy Me a Coffee pages, legacy donate URL — for the Support screen,
+address, Ko-fi and Buy Me a Coffee pages, PayPal payment link, legacy donate URL — for the
+Support screen,
 `MAX_ROOMS`, `MAX_IMAGES_PER_DAY`,
 `ROUND_DURATION_MS`, `PORT`). The defaults are right for a family-sized deployment.
 
@@ -172,6 +173,7 @@ DEPLOYER_SPONSORS_URL=https://github.com/sponsors/<you>
 DEPLOYER_LIGHTNING_ADDRESS=you@your-wallet.com
 DEPLOYER_KOFI_URL=https://ko-fi.com/<you>
 DEPLOYER_BMC_URL=https://buymeacoffee.com/<you>
+DEPLOYER_PAYPAL_URL=https://www.paypal.com/ncp/payment/<link-id>
 DEPLOYER_DONATE_URL=https://example.com/donate
 ```
 
@@ -187,6 +189,11 @@ DEPLOYER_DONATE_URL=https://example.com/donate
   as two buttons in those brands' colours under Lightning. Both take card payments, so a
   disputed gift can cost you a dispute fee; leave them unset to offer only the three rails
   above (README → _Why the card rails are optional_).
+- `DEPLOYER_PAYPAL_URL` is a PayPal payment link (PayPal Business → Pay & get paid → Create
+  Payment Links and Buttons → _Payment link & QR code_), shown as PayPal's yellow button after
+  Ko-fi. PayPal has no minimum for a customer-set price, so set _One set price_ if you want a
+  floor; turn off the shipping address, since nothing is posted. PayPal takes cards too, so
+  the same dispute risk applies.
 - `DEPLOYER_DONATE_URL` is any other single link, listed last.
 
 The server reads these once at boot, so restart it after editing:

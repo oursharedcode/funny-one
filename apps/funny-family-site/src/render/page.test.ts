@@ -327,6 +327,7 @@ describe('the Support Author ♥ and its gift sheet (Step 76)', () => {
       'sponsorsUrl',
       'lightningAddress',
       'kofiUrl',
+      'paypalUrl',
       'bmcUrl',
       'donateUrl',
     ]);
@@ -340,6 +341,9 @@ describe('the Support Author ♥ and its gift sheet (Step 76)', () => {
     expect(bankNote?.textContent).toBe(t.payIdBankNote.replace('{{name}}', ''));
     expect(bankNote?.querySelector('[data-text="payIdName"]')).not.toBeNull();
     expect(sheet?.querySelector('.gift-kofi')?.textContent).toBe(t.kofi);
+    // PayPal's wordmark is the same in every language, and no translator touches it.
+    expect(sheet?.querySelector('.gift-paypal')?.textContent).toBe('PayPal');
+    expect(sheet?.querySelector('.gift-paypal [translate="no"]')).not.toBeNull();
     expect(sheet?.querySelector('.gift-bmc')?.textContent).toBe(t.bmc);
     expect(sheet?.querySelector('.rail-donate')?.textContent).toBe(t.donate);
     const copies = [...(sheet?.querySelectorAll<HTMLElement>('button[data-copy]') ?? [])];
@@ -356,6 +360,7 @@ describe('the Support Author ♥ and its gift sheet (Step 76)', () => {
       'lightning',
       'lightning',
       'kofi',
+      'paypal',
       'bmc',
       'donate',
     ]);

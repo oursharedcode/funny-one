@@ -12,6 +12,7 @@ const NO_RAILS: SupportConfig = {
   lightningAddress: null,
   kofiUrl: null,
   bmcUrl: null,
+  paypalUrl: null,
   donateUrl: null,
 };
 
@@ -29,6 +30,9 @@ describe('hasAnyRail', () => {
   it('is true on the web once any one rail is set', () => {
     expect(hasAnyRail({ ...NO_RAILS, lightningAddress: 'me@wallet' })).toBe(true);
     expect(hasAnyRail({ ...NO_RAILS, kofiUrl: 'https://ko-fi.com/me' })).toBe(true);
+    expect(hasAnyRail({ ...NO_RAILS, paypalUrl: 'https://www.paypal.com/ncp/payment/ME' })).toBe(
+      true,
+    );
   });
 
   // B-1c (FM-APP-3): the store app offers no gifts, whatever the server says.
@@ -42,6 +46,7 @@ describe('hasAnyRail', () => {
         lightningAddress: 'me@wallet',
         kofiUrl: 'https://ko-fi.com/me',
         bmcUrl: 'https://buymeacoffee.com/me',
+        paypalUrl: 'https://www.paypal.com/ncp/payment/ME',
         donateUrl: 'https://example.com/give',
       }),
     ).toBe(false);

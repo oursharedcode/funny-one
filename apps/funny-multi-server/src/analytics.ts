@@ -78,7 +78,7 @@ const REFERRERS = [
 const DEVICES = ['m', 'd'] as const;
 // Which gift rail was used on a support sheet — Funny Multi's, or (Step 76)
 // the hub's own.
-const GIFT_TARGETS = ['payid', 'sponsors', 'lightning', 'kofi', 'bmc', 'donate'] as const;
+const GIFT_TARGETS = ['payid', 'sponsors', 'lightning', 'kofi', 'bmc', 'paypal', 'donate'] as const;
 // What was clicked on the hub: either game, the source code, the video, the
 // author's site, (Step 76) its Support Author ♥ and the gift rails on the
 // sheet that opens, (Step 110) either game's Google Play badge, (Step 119)

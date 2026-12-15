@@ -45,6 +45,7 @@ const TARGETS = [
   'lightning',
   'kofi',
   'bmc',
+  'paypal',
   'donate',
   'xm-top',
   'xm-foot',

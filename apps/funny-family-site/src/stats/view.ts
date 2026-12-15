@@ -93,6 +93,7 @@ const HUB_TARGETS: Record<string, string> = {
   lightning: 'Gift sheet: Lightning',
   kofi: 'Gift sheet: Ko-fi',
   bmc: 'Gift sheet: Buy Me a Coffee',
+  paypal: 'Gift sheet: PayPal',
   donate: 'Gift sheet: donation page',
 };
 const GIFT_RAILS: Record<string, string> = {
@@ -101,6 +102,7 @@ const GIFT_RAILS: Record<string, string> = {
   lightning: 'Lightning',
   kofi: 'Ko-fi',
   bmc: 'Buy Me a Coffee',
+  paypal: 'PayPal',
   donate: 'Donation page',
 };
 const DESIGNS: Record<'a' | 'b', string> = { a: 'A: trailer card', b: 'B: background video' };

@@ -48,7 +48,7 @@ describe('statKey', () => {
     expect(statKey({ e: 'hub_click', v: 'b', l: 'fa', t: 'support' })).toBe(
       'hub_click|b|fa||support||',
     );
-    for (const rail of ['payid', 'sponsors', 'lightning', 'kofi', 'bmc', 'donate']) {
+    for (const rail of ['payid', 'sponsors', 'lightning', 'kofi', 'bmc', 'paypal', 'donate']) {
       expect(statKey({ e: 'hub_click', v: 'a', l: 'en', t: rail })).toBe(
         `hub_click|a|en||${rail}||`,
       );
@@ -83,6 +83,10 @@ describe('statKey', () => {
     );
     expect(statKey({ e: 'fm_gift', s: 'direct', l: 'de', t: 'bmc' })).toBe(
       'fm_gift||de|direct|bmc||',
+    );
+    // Step 153 (B-42): PayPal's button after Ko-fi.
+    expect(statKey({ e: 'fm_gift', s: 'direct', l: 'ja', t: 'paypal' })).toBe(
+      'fm_gift||ja|direct|paypal||',
     );
     expect(statKey({ e: 'fm_gift', s: 'direct', l: 'ta', t: 'fm' })).toBeNull();
   });

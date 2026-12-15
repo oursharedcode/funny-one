@@ -796,6 +796,7 @@ describe('support (T-9.4)', () => {
             lightningAddress: null,
             kofiUrl: null,
             bmcUrl: null,
+            paypalUrl: null,
             donateUrl: null,
             ...support,
           },
@@ -863,6 +864,7 @@ describe('support (T-9.4)', () => {
     lightningAddress: 'me@example.com',
     kofiUrl: 'https://ko-fi.com/me',
     bmcUrl: 'https://buymeacoffee.com/me',
+    paypalUrl: 'https://www.paypal.com/ncp/payment/ME',
     donateUrl: 'https://example.com/give',
   };
 
@@ -907,6 +909,7 @@ describe('the pay page (Step 123)', () => {
             lightningAddress: null,
             kofiUrl: null,
             bmcUrl: null,
+            paypalUrl: null,
             donateUrl: null,
           },
           pay,

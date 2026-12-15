@@ -282,6 +282,7 @@ export async function buildServer({
     lightningAddress: process.env.DEPLOYER_LIGHTNING_ADDRESS || null,
     kofiUrl: process.env.DEPLOYER_KOFI_URL || null,
     bmcUrl: process.env.DEPLOYER_BMC_URL || null,
+    paypalUrl: process.env.DEPLOYER_PAYPAL_URL || null,
     donateUrl: process.env.DEPLOYER_DONATE_URL || null,
   };
 

@@ -22,6 +22,7 @@ const NO_RAILS: SupportConfig = {
   lightningAddress: null,
   kofiUrl: null,
   bmcUrl: null,
+  paypalUrl: null,
   donateUrl: null,
 };
 
@@ -132,6 +133,33 @@ describe('rows follow the config', () => {
     expect(screen.getByText('Buy me a coffee')).toBeTruthy();
   });
 
+  // Step 153 (B-42): PayPal's button is its wordmark, the same in every
+  // language, and opens the deployer's payment link in a new tab.
+  it('renders PayPal as its wordmark, a link that opens a new tab', () => {
+    render(
+      <SupportScreen
+        support={{ ...NO_RAILS, paypalUrl: 'https://www.paypal.com/ncp/payment/SOMEONE' }}
+        onClose={vi.fn()}
+      />,
+    );
+    const paypal = screen.getByRole('link', { name: 'PayPal' }) as HTMLAnchorElement;
+    expect(paypal.href).toBe('https://www.paypal.com/ncp/payment/SOMEONE');
+    expect(paypal.target).toBe('_blank');
+    expect(paypal.rel).toBe('noopener noreferrer');
+    expect(paypal.querySelector('[translate="no"]')).not.toBeNull();
+    expect(screen.queryByText('Support me on Ko-fi')).toBeNull();
+  });
+
+  it('leaves PayPal out when its link is not set', () => {
+    render(
+      <SupportScreen
+        support={{ ...NO_RAILS, kofiUrl: 'https://ko-fi.com/someone' }}
+        onClose={vi.fn()}
+      />,
+    );
+    expect(screen.queryByRole('link', { name: 'PayPal' })).toBeNull();
+  });
+
   it('renders the donate row as a link to the deployer URL', () => {
     render(
       <SupportScreen
@@ -153,6 +181,7 @@ describe('rows follow the config', () => {
           lightningAddress: 'me@getalby.com',
           kofiUrl: 'https://ko-fi.com/someone',
           bmcUrl: 'https://buymeacoffee.com/someone',
+          paypalUrl: 'https://www.paypal.com/ncp/payment/SOMEONE',
           donateUrl: 'https://example.com/give',
         }}
         onClose={vi.fn()}
@@ -163,6 +192,7 @@ describe('rows follow the config', () => {
       screen.getByText('https://github.com/sponsors/someone'),
       screen.getByText('me@getalby.com'),
       screen.getByText('Support me on Ko-fi'),
+      screen.getByRole('link', { name: 'PayPal' }),
       screen.getByText('Buy me a coffee'),
       screen.getByText('Donate'),
     ];
@@ -211,6 +241,7 @@ describe('gift counts', () => {
           ...NO_RAILS,
           kofiUrl: 'https://ko-fi.com/someone',
           bmcUrl: 'https://buymeacoffee.com/someone',
+          paypalUrl: 'https://www.paypal.com/ncp/payment/SOMEONE',
         }}
         onClose={vi.fn()}
       />,
@@ -220,11 +251,12 @@ describe('gift counts', () => {
     document.addEventListener('click', stay);
     try {
       fireEvent.click(screen.getByText('Support me on Ko-fi'));
+      fireEvent.click(screen.getByRole('link', { name: 'PayPal' }));
       fireEvent.click(screen.getByText('Buy me a coffee'));
     } finally {
       document.removeEventListener('click', stay);
     }
-    expect(trackGift.mock.calls).toEqual([['kofi'], ['bmc']]);
+    expect(trackGift.mock.calls).toEqual([['kofi'], ['paypal'], ['bmc']]);
   });
 });
 

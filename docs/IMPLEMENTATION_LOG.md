@@ -10278,12 +10278,89 @@ the container runs `funny-multi:db04861`. **B-41 closed** (block in `steering/ta
 ~~RESUME HERE (2026-12-15, after Step 152; B-41 committed locally, not pushed or deployed).~~ —
 carried into the note below.
 
-**RESUME HERE (2026-12-15, after Step 152; B-41 closed, pushed and deployed).** Ko-fi stays
-with a US$20 minimum, checked from outside by the owner; the live privacy policy no longer names
-Buy Me a Coffee. **Next:** the next open task from `steering/tasks.md`, proposed at /morning. No
-deploys 24–26 December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** the BMC link on
-`oursharedcode.com` and the books pages, in that project's session (D3 B); the real US$2
-sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader confirmation before 1 Feb
-2027. Never press "Set Up Payouts" in BMC studio: it undoes B-40. Full `npm test` runs time out
-while other projects hold the processor at 100%: rerun the failed files alone before calling a
-failure real.
+~~RESUME HERE (2026-12-15, after Step 152; B-41 closed, pushed and deployed).~~ — carried
+into the note below.
+
+## Step 153 (task B-42) — a PayPal gift at a fixed US$20 (2026-12-15)
+
+**Owner request** (2026-12-15): add a PayPal gift to "Support author", "very important to have
+chargeback risk reduced by must have setting of minimal donation size USD20". **Found first**
+(PayPal's AU sellers' fee schedule of 23 July 2026, read from its PDF; PayPal's developer docs;
+the owner's own PayPal screens): no PayPal product has a minimum for an amount the giver
+chooses. The Donate button takes any amount or one fixed amount, and a payment link's "Customer
+set price" offers only a label for the amount box (seen live in his builder). So one set price
+is PayPal's only floor. PayPal Australia's chargeback fee is **A$15 (US$10** when received in US
+dollars), waived only under Seller Protection; the AU schedule has no separate dispute fee. Step
+152's "about A$25 on either processor" took PayPal's figure from the Braintree schedule:
+corrected here. Donations and sales cost the same, 2.90% + A$0.30, +1.00% from abroad;
+conversion 3.0%.
+
+**The owner, at PayPal, one operation at a time** (his Business account, his screenshots): a
+**payment link** (`Payment link & QR code`), chosen over PayPal's embedded buttons — no PayPal
+script in our pages, and one link for all his sites. The link: "A tip for Mark Web Tools", his
+About text from his Ko-fi page ending "A voluntary gift from you to Mark Web Tools
+(oursharedcode.com): nothing is owed and nothing is delivered. Thank you!", **One set price
+US$20.00**, quantity off, no shipping address, no auto-return:
+`https://www.paypal.com/ncp/payment/WCUKDPNUHUBE8`. Link settings (all his links): Pay Later
+off, Apple Pay on; cards show "Active" with no switch, so guest card payment stays. Names: the
+card-statement name was the books' FREEIELTSBO / FREEIELTSB, now MARKWEB / MARKWEBTOOLS (spaces
+refused); the business name was "oursharedcode", which PayPal's login window showed ("Let's
+check out with oursharedcode"), now MARK WEB TOOLS, already the trading name. Dispute
+preferences carry a customer-service message, "Paid by mistake? We refund in full", offering a
+full refund by email instead of a case. **Checked logged out** (private window, never paid): the
+link shows $20.00 USD with no amount or quantity box, and its PayPal button's window says
+"Let's check out with MARK WEB TOOLS".
+
+**Shipped (committed):**
+
+- `DEPLOYER_PAYPAL_URL` → `paypalUrl` in `SupportConfig`, so in `/config` and, for the landing
+  page, `/api/config`.
+- Both Support sheets (`SupportScreen.tsx`; the landing page's `render/support.ts` and
+  `client/support.ts`): a PayPal button after Ko-fi — PayPal's wordmark in bold italic, "Pay"
+  #003087 and "Pal" #0070ba, on #ffc439 with the bright sheen. The logo's own #009cde is 1.9:1
+  on that yellow, #0070ba 3.3:1. No string to translate: the wordmark is the same in every
+  language and `translate="no"`. It opens the link in a new tab and counts as gift rail
+  `paypal` (the game's funnel, the landing page's clicks, `/stats/` rows "PayPal" and "Gift
+  sheet: PayPal").
+- `deploy/origin-root/funny37/privacy.html`: the gifts sentence names "…PayID, Ko-fi or PayPal"
+  in all 23 languages, each with its own comma and "or" (Indonesian keeps its serial comma,
+  Japanese and Korean their "など" / "등", Chinese and Cantonese "、", `&rlm;` after the Hebrew,
+  Persian and Arabic commas). A brand name added to a list, so no new translation. Done by a
+  script that refused to write unless all 23 matched; Prettier rewrapped only those 23
+  paragraphs. "Updated" stays 2026-12-15.
+- Docs: B-42 in `steering/tasks.md`; D-6(a) amended and FM-TIER-3/4 in `requirements.md`; a
+  Step 153 note, the env table and DD-12 in `design.md`; README (up to seven rails, five on the
+  official deployment; PayPal under "Why the card rails are optional"); DEPLOYMENT.md;
+  `.env.example`; ACCEPTANCE D7.
+- Tests: the new field in every fixture; PayPal's button, its absence, place, link and count on
+  both sheets; `paypal` in the server's and the landing page's target lists.
+
+**Checks:** format, lint and typecheck clean. `npm audit`: 16 (14 moderate, 2 high), the ids
+accepted in Step 137. `npm test`: two full runs failed only by timeouts while other VS Code
+windows held the processor (58% when measured) — the first 12 tests in Funny Multi's
+`App.test.tsx`, the second 6 tests in four files, four of those tests in Funny One's client,
+which this step never touched. Every failed file then passed alone (76/76, 10/10, 7/7). A
+scratch browser check (`.screens/step153-paypal.mjs`, gitignored) against the local builds,
+with made-up rails as production has them (no BMC): the button after Ko-fi on both sheets, its
+colours, one line inside the sheet in all 23 languages at 320 px, one count per tap
+(`fm_gift||en|direct|paypal||`, `hub_click|b|en||paypal||`, `hub_click|b|he||paypal||`), and the
+new tab aimed at the link (aborted there). One run missed the new-tab event while still seeing
+the tab's request to the link; the other run saw both.
+
+**Owed:** CI after the push; then the VM's `.env` gets
+`DEPLOYER_PAYPAL_URL=https://www.paypal.com/ncp/payment/WCUKDPNUHUBE8` and `deploy/ship.sh`
+deploys the new image, before the 24–26 December freeze; then the owner's ACCEPTANCE D7. B-42
+stays open until then. Not this repository's: the PayPal link on `oursharedcode.com` and the
+books pages, if wanted there (their project's session).
+
+**RESUME HERE (2026-12-16, after Step 153; B-42 committed, not deployed).** PayPal is set up at
+PayPal (a fixed US$20 link, MARK WEB TOOLS everywhere, a refund message before any case) and
+its button is on both Support sheets in the code. **Next:** CI green, then, one operation at a
+time, `DEPLOYER_PAYPAL_URL` into the VM's `.env` and `deploy/ship.sh` (a new image: code
+changed), then `/config`, `/api/config` and `/privacy` seen live, then the owner's D7 on his
+phone; close B-42 after that. No deploys 24–26 December, 31 December–1 January or 6–7 January
+(#16). **Owed, the owner's:** the BMC link (and, if wanted, the PayPal link) on
+`oursharedcode.com` and the books pages, in that project's session; the real US$2 sponsorship
+(D4 of Step 125); the live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.
+Never press "Set Up Payouts" in BMC studio: it undoes B-40. Full `npm test` runs time out while
+other projects hold the processor: rerun the failed files alone before calling a failure real.

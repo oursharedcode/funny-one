@@ -116,6 +116,7 @@ describe('renderStats', () => {
       ['Lightning', '0'],
       ['Ko-fi', '0'],
       ['Buy Me a Coffee', '0'],
+      ['PayPal', '0'],
       ['Donation page', '0'],
     ]);
   });
@@ -174,6 +175,7 @@ describe('renderStats', () => {
       ['Gift sheet: Lightning', '0', '0%'],
       ['Gift sheet: Ko-fi', '1', '10%'],
       ['Gift sheet: Buy Me a Coffee', '0', '0%'],
+      ['Gift sheet: PayPal', '0', '0%'],
       ['Gift sheet: donation page', '0', '0%'],
     ]);
   });

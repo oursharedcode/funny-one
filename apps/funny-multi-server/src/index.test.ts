@@ -121,6 +121,7 @@ describe('GET /config', () => {
     DEPLOYER_LIGHTNING_ADDRESS: 'lightning-rail@wallet.example',
     DEPLOYER_KOFI_URL: 'https://ko-fi.com/example-rail',
     DEPLOYER_BMC_URL: 'https://buymeacoffee.com/example-rail',
+    DEPLOYER_PAYPAL_URL: 'https://www.paypal.com/ncp/payment/EXAMPLERAIL',
   };
   const DONATE_URL = 'https://example.com/donate';
   const SUPPORT_VARS = [...Object.keys(NEW_RAILS), 'DEPLOYER_DONATE_URL'];
@@ -145,6 +146,7 @@ describe('GET /config', () => {
         lightningAddress: null,
         kofiUrl: null,
         bmcUrl: null,
+        paypalUrl: null,
         donateUrl: null,
       },
       pay: null,
@@ -164,6 +166,7 @@ describe('GET /config', () => {
       lightningAddress: null,
       kofiUrl: null,
       bmcUrl: null,
+      paypalUrl: null,
       donateUrl: null,
     });
   });
@@ -181,6 +184,7 @@ describe('GET /config', () => {
         lightningAddress: NEW_RAILS.DEPLOYER_LIGHTNING_ADDRESS,
         kofiUrl: NEW_RAILS.DEPLOYER_KOFI_URL,
         bmcUrl: NEW_RAILS.DEPLOYER_BMC_URL,
+        paypalUrl: NEW_RAILS.DEPLOYER_PAYPAL_URL,
         donateUrl: DONATE_URL,
       },
       pay: null,
@@ -334,6 +338,7 @@ describe('GET /config', () => {
       'lightningAddress',
       'kofiUrl',
       'bmcUrl',
+      'paypalUrl',
       'donateUrl',
     ]) {
       expect(traffic).not.toContain(`"${field}"`);

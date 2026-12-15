@@ -52,6 +52,8 @@ describe('deviceClass and isClickTarget', () => {
     // Step 76: the ♥ and the gift sheet it opens.
     for (const target of ['support', 'payid', 'sponsors', 'lightning', 'kofi', 'bmc', 'donate'])
       expect(isClickTarget(target)).toBe(true);
+    // Step 153: PayPal's button on the gift sheet.
+    expect(isClickTarget('paypal')).toBe(true);
     // Step 110: the games' Google Play badges.
     for (const target of ['fm-gp', 'fo-gp']) expect(isClickTarget(target)).toBe(true);
     // Step 119: the Christmas edition's buttons.

@@ -31,6 +31,7 @@ const NO_RAILS: SupportConfig = {
   lightningAddress: null,
   kofiUrl: null,
   bmcUrl: null,
+  paypalUrl: null,
   donateUrl: null,
 };
 

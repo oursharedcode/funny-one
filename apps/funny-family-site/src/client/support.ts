@@ -19,10 +19,11 @@ const RAILS: readonly Rail[] = [
   'lightningAddress',
   'kofiUrl',
   'bmcUrl',
+  'paypalUrl',
   'donateUrl',
 ];
 // The rails that open in a new tab: a web address or nothing.
-const WEB_RAILS: readonly Rail[] = ['sponsorsUrl', 'kofiUrl', 'bmcUrl', 'donateUrl'];
+const WEB_RAILS: readonly Rail[] = ['sponsorsUrl', 'kofiUrl', 'bmcUrl', 'paypalUrl', 'donateUrl'];
 // The rails with a row of their own; the bank's account name only adds to
 // the PayID row.
 const ROW_RAILS: readonly Rail[] = [
@@ -31,6 +32,7 @@ const ROW_RAILS: readonly Rail[] = [
   'lightningAddress',
   'kofiUrl',
   'bmcUrl',
+  'paypalUrl',
   'donateUrl',
 ];
 // How long a copy button says "Copied!", as in the game.

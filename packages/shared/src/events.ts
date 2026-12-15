@@ -322,6 +322,9 @@ export interface SupportConfig {
   // Lightning — see the D-6(a) amendment in steering/requirements.md.
   kofiUrl: string | null;
   bmcUrl: string | null;
+  // Step 153 (B-42): a PayPal payment link with a fixed price, shown as a
+  // brand button after Ko-fi — see the D-6(a) amendment of 2026-12-15.
+  paypalUrl: string | null;
   donateUrl: string | null;
 }
 

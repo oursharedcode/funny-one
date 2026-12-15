@@ -13,6 +13,7 @@ const RAILS = {
   lightningAddress: 'someone@example.com',
   kofiUrl: 'https://ko-fi.com/someone',
   bmcUrl: 'https://buymeacoffee.com/someone',
+  paypalUrl: 'https://www.paypal.com/ncp/payment/SOMEONE',
   donateUrl: 'https://example.com/donate',
 };
 
@@ -23,6 +24,7 @@ const NONE = {
   lightningAddress: null,
   kofiUrl: null,
   bmcUrl: null,
+  paypalUrl: null,
   donateUrl: null,
 };
 
@@ -113,6 +115,7 @@ describe('usableRails', () => {
           sponsorsUrl: 'http://example.com/sponsor',
           kofiUrl: 'javascript:alert(1)',
           bmcUrl: 'ftp://example.com/',
+          paypalUrl: 'paypal.com/ncp/payment/X',
           donateUrl: 'not a link',
         },
       }),
@@ -135,6 +138,7 @@ describe('fillSheet', () => {
       'sponsorsUrl',
       'lightningAddress',
       'kofiUrl',
+      'paypalUrl',
       'bmcUrl',
       'donateUrl',
     ]);
@@ -151,6 +155,9 @@ describe('fillSheet', () => {
     expect(link('lightningAddress')?.textContent).toBe(RAILS.lightningAddress);
     expect(link('kofiUrl')?.getAttribute('href')).toBe(RAILS.kofiUrl);
     expect(link('bmcUrl')?.getAttribute('href')).toBe(RAILS.bmcUrl);
+    expect(link('paypalUrl')?.getAttribute('href')).toBe(RAILS.paypalUrl);
+    // The link fills the wordmark's button without writing over the wordmark.
+    expect(link('paypalUrl')?.textContent).toBe('PayPal');
     expect(link('donateUrl')?.getAttribute('href')).toBe(RAILS.donateUrl);
   });
 

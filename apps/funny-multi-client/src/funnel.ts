@@ -49,7 +49,7 @@ import { isStoreShell } from './storeShell';
 import type { PayDoor } from './pay';
 import { __resetProPackForTest, proPackLink } from './proPack';
 
-export type GiftRail = 'payid' | 'sponsors' | 'lightning' | 'kofi' | 'bmc' | 'donate';
+export type GiftRail = 'payid' | 'sponsors' | 'lightning' | 'kofi' | 'bmc' | 'paypal' | 'donate';
 
 /** The kind of game a whole-game video is counted under (Step 135, B-33d). */
 export type VideoGame = 'xm' | 'base' | ProPackId;

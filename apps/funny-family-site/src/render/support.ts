@@ -4,8 +4,8 @@
 // landing page's copy of Funny Multi's own (SupportHeart.tsx and
 // SupportScreen.tsx in apps/funny-multi-client), so a visitor meets the same
 // heart, the same words hopping after it, and the same rails in the same
-// order: PayID, GitHub Sponsors, Lightning, Ko-fi, Buy Me a Coffee, the
-// donation page.
+// order: PayID, GitHub Sponsors, Lightning, Ko-fi, PayPal, Buy Me a Coffee,
+// the donation page.
 //
 // The rails themselves are not in the page: they live in the games' server
 // (DEPLOYER_* env vars, one place for both), and client/support.ts fills
@@ -59,6 +59,9 @@ const COFFEE_CUP = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" 
 // leaves them alone.
 const ADDRESS = 'dir="ltr" translate="no"';
 const NEW_TAB = 'target="_blank" rel="noopener noreferrer"';
+// Step 153 (B-42): PayPal's button is its wordmark on its own yellow, as in
+// the game (styles/landing.css has the colours).
+const PAYPAL_MARK = `<span class="paypal-mark" translate="no"><span class="paypal-pay">Pay</span><span class="paypal-pal">Pal</span></span>`;
 
 /** A rail's name with a short note beside it: "In Australia", "Crypto Bitcoin". */
 function railTitle(name: string, note: string): string {
@@ -94,6 +97,7 @@ ${railTitle(t.lightning, t.lightningWhat)}
 <div class="rail-qr" data-qr="lightningAddress"></div>
 </div>
 <a class="gift gift-kofi" ${NEW_TAB} data-rail="kofiUrl" data-link="kofiUrl" data-track="kofi">${KOFI_CUP}<span>${esc(t.kofi)}</span></a>
+<a class="gift gift-paypal" ${NEW_TAB} data-rail="paypalUrl" data-link="paypalUrl" data-track="paypal">${PAYPAL_MARK}</a>
 <a class="gift gift-bmc" ${NEW_TAB} data-rail="bmcUrl" data-link="bmcUrl" data-track="bmc">${COFFEE_CUP}<span>${esc(t.bmc)}</span></a>
 <a class="rail-donate" ${NEW_TAB} data-rail="donateUrl" data-link="donateUrl" data-track="donate">${esc(t.donate)}</a>
 <p class="sr-only" role="status" data-status></p>

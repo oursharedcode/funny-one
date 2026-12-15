@@ -2,8 +2,8 @@
 
 // T-9.4 (FM-TIER-4, design §10.2). Opened from Home's ♥ and from the end
 // screen (App.tsx owns both entry points and the fetched config). Row order
-// — PayID, Sponsors, Lightning, Ko-fi, Buy Me a Coffee, donate URL — is the
-// design's; each row renders only when its value is set. The caller only
+// — PayID, Sponsors, Lightning, Ko-fi, PayPal, Buy Me a Coffee, donate URL —
+// is the design's; each row renders only when its value is set. The caller only
 // mounts this once `hasAnyRail` is true, so at least one row always shows.
 
 import { useState } from 'react';
@@ -28,6 +28,18 @@ const GIFT_RAIL: Record<CopyField, GiftRail> = { payId: 'payid', lightning: 'lig
 // sheen they share (styles/index.css).
 const GIFT_BUTTON =
   'gift-sheen relative flex min-h-[3.5rem] items-center justify-center gap-2 overflow-hidden rounded-full px-5 py-2 text-center text-xl font-bold shadow-md';
+
+// Step 153 (B-42): PayPal's button is its wordmark on its own yellow, as on
+// PayPal's checkout buttons. Its lighter blue is #0070ba, not the logo's
+// #009cde, which is too faint on that yellow (3.3:1 against 1.9:1).
+function PayPalMark() {
+  return (
+    <span translate="no" className="font-extrabold italic">
+      <span className="text-[#003087]">Pay</span>
+      <span className="text-[#0070ba]">Pal</span>
+    </span>
+  );
+}
 
 /** A rail's name with a short note beside it: "In Australia", "Crypto Bitcoin". */
 function RailTitle({ name, note }: { name: string; note: string }) {
@@ -203,6 +215,18 @@ export default function SupportScreen({ support, onClose }: Props) {
           >
             <KofiCup />
             {t('support.kofi')}
+          </a>
+        )}
+
+        {support.paypalUrl && (
+          <a
+            href={support.paypalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${GIFT_BUTTON} gift-sheen-bright bg-[#ffc439]`}
+            onClick={() => trackGift('paypal')}
+          >
+            <PayPalMark />
           </a>
         )}
 

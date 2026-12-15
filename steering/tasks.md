@@ -1414,6 +1414,28 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
 - **B-41** — **closed 2026-12-15 (Step 152)**, block in `steering/tasks-done.md`. Ko-fi stays
   with a US$20 minimum gift, above the A$25 dispute fee; the privacy policy no longer names Buy
   Me a Coffee.
+- **B-42** A PayPal gift on both Support screens, with a US$20 floor (owner request 2026-12-15:
+  "very important to have chargeback risk reduced by must have setting of minimal donation size
+  USD20"). PayPal has no minimum for a customer-set amount (its Donate button and its payment
+  links alike; seen in his link builder, where "Customer set price" offers only a label), so
+  the owner chose a **payment link at one set price, US$20** — the floor and the price at once.
+  Owner choices the same day, one operation at a time in his PayPal Business account: a link,
+  not PayPal's embedded buttons (no PayPal script in our pages; one link serves all his sites);
+  item "A tip for Mark Web Tools" with his About text and "nothing is owed and nothing is
+  delivered"; no shipping address; no auto-return; Pay Later off; Apple Pay on (cards have no
+  switch); business name, trading name and card-statement name all **MARK WEB TOOLS**
+  (statement MARKWEB / MARKWEBTOOLS, was the books' FREEIELTSB); a dispute-preferences message
+  offering a full refund instead of a case. Checked logged out: the link shows US$20.00 with no
+  amount box, and PayPal's window says "Let's check out with MARK WEB TOOLS". PayPal
+  Australia's chargeback fee is A$15 (US$10), its fee schedule of 23 July 2026.
+  - **Built (Step 153):** `DEPLOYER_PAYPAL_URL` → `paypalUrl` in `/config` and `/api/config`;
+    PayPal's wordmark on its yellow (#ffc439; #003087 and #0070ba, the logo's #009cde being too
+    faint) after Ko-fi on both sheets, the same in every language (`translate="no"`); gift rail
+    `paypal` in the funnel, the hub's clicks and `/stats/`; PayPal added to the privacy
+    policy's gifts sentence in all 23 languages; D-6(a) amended, FM-TIER-3/4, DD-12, README,
+    DEPLOYMENT, `.env.example`, ACCEPTANCE D7.
+  - **Owed:** the VM's `.env` gets `DEPLOYER_PAYPAL_URL`, then a deploy (a new image: code
+    changed), before the 24–26 December freeze; then ACCEPTANCE D7 by the owner.
 
 ## Dependency notes
 

@@ -1211,6 +1211,26 @@ html.sheet-open {
   color: #10121a;
 }
 
+/* Step 153 (B-42): PayPal's wordmark on its own yellow. The lighter blue is
+   #0070ba, not the logo's #009cde, which is too faint on that yellow. */
+.gift-paypal,
+.gift-paypal:hover {
+  background: #ffc439;
+}
+
+.paypal-mark {
+  font-style: italic;
+  font-weight: 800;
+}
+
+.paypal-pay {
+  color: #003087;
+}
+
+.paypal-pal {
+  color: #0070ba;
+}
+
 .gift::after {
   content: '';
   position: absolute;
@@ -1223,7 +1243,8 @@ html.sheet-open {
   pointer-events: none;
 }
 
-.gift-bmc::after {
+.gift-bmc::after,
+.gift-paypal::after {
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
 }
 

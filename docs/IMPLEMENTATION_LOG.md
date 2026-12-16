@@ -10534,14 +10534,94 @@ during a round; so since SRC. Anchoring the fill left is the owner's call.
 
 **`npm audit`:** 14 moderate, the accepted ids alone; no dependency changed.
 
-**RESUME HERE (2026-12-16, after Step 155; #13 deployed).** B-29 #13 is live: a free Christmas
-room plays the whole pack, every story golden and no pay card, from 24 December 10:00 UTC to 26
-December 12:00 UTC and from 31 December 10:00 UTC to 2 January 12:00 UTC. **Next:** the owner's
-look on 25 December (Home's line, a game, no pay card), which closes #13; meanwhile the next
-open task at /morning — #14, the back-translation check of the machine drafts, needs no deploy.
-No deploys 24–26 December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:**
-the PayPal and Ko-fi links on `oursharedcode.com` and the books pages, in that project's
-session; the real US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader
-confirmation before 1 Feb 2027. Never press "Set Up Payouts" in BMC studio: it undoes B-40.
-Full `npm test` runs time out while other projects hold the processor: rerun the failed files
-alone before calling a failure real.
+## Step 157 (task B-43) — the paid Christmas bells: "Press me", "Jingle!!!", and the join screen's reindeer or Santa (2026-12-17)
+
+**Owner request** (2026-12-16): "On payed Christmas version, the host first screen lobby, for
+reindeer, add a label with words "Press me" or "click me". On the click, the words will be
+changed to "Jingle!!!", And (as exist already) audio is playing; On payed Christmas version, the
+player on the first screen, the reindeer or Santa (randomly) are sitting on the some position
+with a label with words "Press me" or "click me". On the click, the words will be changed to
+"Jingle!!!", And (as exist already) audio is playing". **Owner decisions** the same day ("Join
+screen, name top-left, live list, one deploy — go ahead"): D2 A, the guest's first screen is the
+join screen and the invitation marks a paid room; D1 and D6 were not mentioned and were taken at
+the recommended A — "Press me" on a touch screen, "Click me" with a mouse; on a paid phone Home's
+line says "🔔 Every story in your rooms is a Christmas story". B-43's block in
+`steering/tasks.md`; design §8.8.
+
+**Shipped (committed, not pushed):**
+
+- **Home on a paid phone** (`ChristmasPeek`'s `paid`, from HomeScreen's `liveCode`): the
+  reindeer's bubble says "Press me" or "Click me" (`matchMedia('(pointer: coarse)')`) and,
+  from a tap until the bells stop, "Jingle!!!"; the line says every story in your rooms is a
+  Christmas one. A phone without a code keeps "Christmas pack — free!" and its line.
+- **The invitation:** LobbyScreen's link (Copy link, Invite, the QR code) and the join screen's
+  own QR code carry `&xmas=1` while the room plays the paid pack (`paid && on`); App's
+  `leaveJoinLink` takes it off with the invitation.
+- **The join screen** of such a link (`ChristmasSitter`), while a paid code still works: the
+  reindeer or Santa, picked once per page load, sitting on the line "🔔 Every story in this game
+  is a Christmas story" — the clip's own sprites at 0.6, the torso resting on the line, the legs
+  hanging over its face and swinging (`.xmas-swing`, still under reduced motion), both arms up
+  with a bell; the same bubble and bells, and a tap shakes it. None on the screen that says the
+  room is gone.
+- **The bells** (`useBells`, Home's and the sitter's): "Jingle!!!" stays until the sound's
+  `ended`; once it sounds (`playing`), until 1 s past its due end at the latest, so bells that
+  load slowly keep the word; 1.2 s when the browser will not sound, 8 s at most if it never
+  starts. Leaving the screen lets them ring on to their end, as before.
+- Four strings in 23 catalogues (`home.pressMe`, `home.clickMe`, `home.jingle`,
+  `home.christmasPaidLine`): en and ru the agent's, 21 machine drafts on B-3's pile (de
+  "Klingeling!!!", ja "シャンシャン！！！", zh "叮叮当！！！").
+- **Readings** (the owner's to overturn): "Jingle!!!" is each language's bell sound; the label
+  returns when the bells stop; the figure is a coin toss per page load; the free days bring no
+  figure (paid rooms only); the Android app gets it with the web.
+- Tests: HomeScreen 8 (a paid phone's "Click me", line and "Jingle!!!" until `ended`; "Press me"
+  on a touch screen, and in ru; the silent browser's 1.2 s; the 8 s bound; slow bells keep the
+  word; the reindeer for 0.2, with its bells, above the join form; Santa's six sprites for 0.7;
+  no one without the mark, on the create screen, or once the codes stop), LobbyScreen 1 (the
+  mark only for a paid room with the pack on), App 1 amended (`xmas` leaves with the
+  invitation). The new Home tests find the figure by its button, not `getByRole`: naming every
+  button on a dressed Home took over 5 s a test in the full run.
+
+**Checks:** typecheck, lint and format clean. `npm test`: client 857/857, shared 581, site 178,
+Funny One 808 and cloudflare 88 green; server 576/577 — the same `pack.socket.test.ts` case as
+in Step 156 ("ignores a payload that is not a boolean"), a late `lobby:update` from its own
+setup under load; alone, 10/10 three times. A scratch browser check
+(`.screens/step157-check.mjs`, gitignored: the production build, the real server on 3000 with a
+code minted by its own secret): **171 checks passed.** A, en at 360 px on a touch phone with the
+code: "Press me", the paid line and the code; a tap — "Jingle!!!", the sleigh bells (5 s)
+sounding, the label back within 600 ms of their end, twice; the room's Copy link with
+`&xmas=1`, without it once the host switches the pack off, with it again on. B, guests by that
+link: the reindeer (`Math.random` 0.2) and Santa (0.7), the torso resting on the line, the legs
+over its face and clear of its words, the bubble clear of the head, every sprite loaded; the
+bells and the label; Bob joins and the lobby has no figure; a 1280 px desktop says "Click me"
+on the join screen and on Home. C, ru, de, ta and te at 320 px: Home and the join screen in the
+language, inside the screen; he as a guest's join screen, right to left, the bubble still on
+Santa's left. D, a phone without a code: "Christmas pack — free!" and the free line, unchanged
+by a tap; its room's link unmarked; its join screen bare. Screenshots in `.screens/step157/`.
+
+**Noticed in the check, headless Chromium only:** in 3 of 14 runs the muted sound never loaded
+(its ranged request for `sleigh-bells.mp3` stayed open), and in 3 more it ran slow while four
+browsers worked at once; the word then went at 8 s, or 1 s past the bells' due end, which is
+what those two bounds are for. Since then the check plays one language at a time and accepts
+either bound as a note. The same `Audio` has rung Home's reindeer since B-29.
+
+**`npm audit`:** 14 moderate, the accepted ids alone; no dependency changed.
+
+~~RESUME HERE (2026-12-16, after Step 155; #13 deployed).~~ — carried into the note below.
+
+**RESUME HERE (2026-12-17, after Step 157; B-43 committed, push and deploy next).** Steps 156
+and 157 (B-43) are committed, not pushed: the player's name chip and the host's list of who
+dropped out; on a paid phone the reindeer's "Press me" / "Jingle!!!" and the paid line, and a
+paid room's join screen with the reindeer or Santa. **Next:** on the owner's go, push both, CI
+green, `deploy/ship.sh` by 23 December (SSH takes only the home IP: if it times out, `py -3.10
+deploy/oci/network.py <ip>`); live checks — a paid code's Home bubble and line, a paid room's
+link with `&xmas=1` and its join screen, the chip and the host's list in a game — then close
+B-43. B-29 #13 is live: a free Christmas room plays the whole pack, every story golden and no
+pay card, from 24 December 10:00 UTC to 26 December 12:00 UTC and from 31 December 10:00 UTC to
+2 January 12:00 UTC; the owner's look on 25 December (Home's line, a game, no pay card) closes
+#13. The next open task at /morning — #14, the back-translation check of the machine drafts
+(B-43's six new strings join it), needs no deploy. No deploys 24–26 December, 31 December–1
+January or 6–7 January (#16). **Owed, the owner's:** the PayPal and Ko-fi links on
+`oursharedcode.com` and the books pages, in that project's session; the real US$2 sponsorship
+(D4 of Step 125); the live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.
+Never press "Set Up Payouts" in BMC studio: it undoes B-40. Full `npm test` runs time out while
+other projects hold the processor: rerun the failed files alone before calling a failure real.

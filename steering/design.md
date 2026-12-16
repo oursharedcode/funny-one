@@ -1142,6 +1142,38 @@ runs out, stops beside the name, never over it. A ResizeObserver and the window'
 both up to date; on a desktop the chip sits in the margin beside the column, which keeps its
 24 px top.
 
+### 8.8 The paid Christmas bells and the join screen's sitter (Step 157, B-43)
+
+Owner request 2026-12-16, decisions D1 A, D2 A and D6 A; Funny Multi only. `ChristmasDressing.tsx`.
+
+- **Home on a paid phone** (`ChristmasPeek`'s `paid`: the phone holds a code that still works,
+  HomeScreen's `liveCode`). The reindeer's bubble says "Press me" where the pointer is a finger
+  and "Click me" where it is a mouse (`matchMedia('(pointer: coarse)')`), in place of "Christmas
+  pack — free!"; a tap rings the sleigh bells as before and the bubble says "Jingle!!!"
+  (`home.jingle`, each language's bell sound) until they stop. The green line says "🔔 Every
+  story in your rooms is a Christmas story" (`home.christmasPaidLine`), on a free day too. A
+  phone without a code keeps the free bubble and line.
+- **The invitation** — LobbyScreen's Copy link, Invite and QR code, and the join screen's own QR
+  code — carries `&xmas=1` while the room plays the paid pack (`pack.paid && pack.on`), beside
+  B-35's `&pack=` (§8.6); App's `leaveJoinLink` takes it off with the invitation (§8.4). It only
+  dresses the join screen: the room, not the link, says what it plays.
+- **That join screen**, while a paid code still works (`isPackPaid('chr26')`), seats the
+  reindeer or Santa (`ChristmasSitter`), half and half, picked once per page load, on the line
+  "🔔 Every story in this game is a Christmas story" (`lobby.christmasPaid`). The figure is the
+  clip's own sprites (`videoCharacter.ts` `REINDEER`, `SANTA`) at 0.6 of the clip's size, put
+  together as the clip's rig puts them: the torso rests 4 px into the line, the legs hang over
+  its face swinging (`.xmas-swing`, still under reduced motion), both arms are up with a bell
+  each, as Home's reindeer holds them. The line's words keep 80 px clear on the right for the
+  legs. Same bubble and bells as Home; a tap shakes the figure. The screen that says the room
+  is gone shows none, and the free days bring none: paid rooms only.
+- **The bells** (`useBells`): one `Audio` per figure, made at the first tap, at 0.5, played from
+  the start at each tap. "Jingle!!!" stays from the tap until the sound's `ended` — once it
+  sounds (`playing`), until 1 s past its due end at the latest, so bells that load slowly keep
+  the word; if it never sounds, 1.2 s when the browser refuses and 8 s at most otherwise.
+  Leaving the screen lets them ring to their end. The bubble's button is laid out left to right
+  in every language (`dir="ltr"`), so the bubble's tail meets the figure on its right; the words
+  keep their own direction (`<bdi>`).
+
 ## 9. i18n (D-2, FM-POOL-2/3/5)
 
 - UI catalogs: all 15 SRC `client/src/i18n/*.json` copied; keys added for the combobox

@@ -115,10 +115,12 @@ export default function LobbyScreen({ lobby, onLeave, freeDay = false }: Props) 
   // first paint (HomeScreen reads `?lang=`), and `&multi=1` for a
   // multi-language room (B-15) so that screen can tell the invitee to pick
   // their own language first. B-35: and `&pack=` while a professional pack is
-  // on, so that screen wears the pack's look. The QR code encodes the same URL.
+  // on, so that screen wears the pack's look. B-43 (Step 157): and `&xmas=1`
+  // while the room plays the paid Christmas pack, for the join screen's
+  // reindeer or Santa. The QR code encodes the same URL.
   const joinUrl = `${homeUrl()}?room=${lobby.roomCode}&lang=${lobby.language}${
     lobby.multiLanguage ? '&multi=1' : ''
-  }${proPack?.on ? `&pack=${proPack.id}` : ''}`;
+  }${proPack?.on ? `&pack=${proPack.id}` : ''}${christmasPack?.paid && christmasPack.on ? '&xmas=1' : ''}`;
   const isHost = lobby.socketId === lobby.hostId;
   // The lobby holds people only: seat bots join at the start (Step 130).
   const bots = seatBotsNeeded(lobby.players.length);

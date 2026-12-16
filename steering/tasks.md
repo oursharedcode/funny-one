@@ -1461,6 +1461,8 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
     join screen's reindeer or Santa; four strings in 23 languages.
   - *Done:* the six gates; a real-browser check whose screenshots the owner sees before the
     deploy; deployed by 23 December.
+  - *Status 2026-12-17:* Steps 156 and 157 committed, their browser checks passed (108 and 171
+    checks); push and deploy on the owner's go.
 
 ## Dependency notes
 

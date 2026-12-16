@@ -107,7 +107,7 @@ function leaveJoinLink(): void {
   const url = new URL(window.location.href);
   // B-35: an invitation's pack goes with the invitation; a pack link's stays.
   if (url.searchParams.has('room')) url.searchParams.delete('pack');
-  for (const name of ['room', 'lang', 'multi']) url.searchParams.delete(name);
+  for (const name of ['room', 'lang', 'multi', 'xmas']) url.searchParams.delete(name);
   window.history.replaceState(null, '', url.pathname + url.search + url.hash);
 }
 

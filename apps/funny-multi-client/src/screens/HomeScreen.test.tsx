@@ -13,7 +13,7 @@
 // other; this checks the screens agree with the catalogue.
 
 import { afterEach, describe, expect, it, beforeEach, vi } from 'vitest';
-import { render, screen, fireEvent, within, act } from '@testing-library/react';
+import { render, screen, fireEvent, within, act, cleanup } from '@testing-library/react';
 import { AUTHORED_LANGUAGES, LANGUAGES } from '@funny/shared';
 import type { SupportConfig } from '@funny/shared';
 import { createSocketMock, setUrl } from '../testutils/socketMock';
@@ -868,6 +868,212 @@ describe('the Christmas dressing (B-29, 2026-11-26)', () => {
     );
     renderHome();
     expect(() => fireEvent.click(screen.getByRole('button', { name: PEEK }))).not.toThrow();
+  });
+});
+
+// B-43 (Step 157, owner request 2026-12-16): the bells of a paid phone, and the
+// reindeer or Santa on a paid room's join screen.
+describe('the paid Christmas bells (B-43)', () => {
+  const CODE = 'XMAS26-K7QM-3FPA';
+  const PAID_LINE = '🔔 Every story in your rooms is a Christmas story';
+  const ROOM_LINE = '🔔 Every story in this game is a Christmas story';
+
+  function playing(): ReturnType<typeof vi.spyOn> {
+    return vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() => Promise.resolve());
+  }
+  /** A touch screen's coarse pointer, or a mouse's fine one. */
+  function pointer(coarse: boolean): void {
+    vi.spyOn(window, 'matchMedia').mockImplementation(
+      (query: string) =>
+        ({
+          matches: coarse && query === '(pointer: coarse)',
+          media: query,
+          onchange: null,
+          addListener: () => {},
+          removeListener: () => {},
+          addEventListener: () => {},
+          removeEventListener: () => {},
+          dispatchEvent: () => false,
+        }) as MediaQueryList,
+    );
+  }
+  const sitter = (): string | null =>
+    document.querySelector('[data-sitter]')?.getAttribute('data-sitter') ?? null;
+  /**
+   * The figure's button — Home's reindeer, or the join screen's sitter — and
+   * its bubble's words. (Not `getByRole`: naming every button on a dressed
+   * Home takes seconds when the suite runs in full.)
+   */
+  function figure(words: string): HTMLButtonElement {
+    const button =
+      document.querySelector<HTMLButtonElement>('[data-sitter] > button') ??
+      document.querySelector('.xmas-peek')?.closest('button');
+    expect(button?.querySelector('bdi')?.textContent).toBe(words);
+    return button!;
+  }
+
+  beforeEach(() => {
+    forgetPackCode();
+    __resetPackCodeForTest();
+    // A December day, and timers the test moves itself.
+    vi.useFakeTimers({
+      now: Date.parse('2026-12-20T09:00:00Z'),
+      toFake: ['Date', 'setTimeout', 'clearTimeout'],
+    });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+    forgetPackCode();
+    __resetPackCodeForTest();
+  });
+
+  it('asks a mouse to click the reindeer on a paid phone, and says every story is a Christmas one', () => {
+    rememberPackCode(CODE);
+    const play = playing();
+    renderHome();
+    expect(screen.getByText(PAID_LINE)).toBeTruthy();
+    expect(screen.queryByText('🔔 One Christmas story in every new room')).toBeNull();
+    // The bubble's words are the button's name.
+    expect(screen.getByRole('button', { name: 'Click me' })).toBe(figure('Click me'));
+
+    fireEvent.click(figure('Click me'));
+    expect(play).toHaveBeenCalledOnce();
+    const bells = play.mock.contexts[0] as HTMLAudioElement;
+    expect(bells.src).toContain('sounds/sleigh-bells.mp3');
+    figure('Jingle!!!');
+
+    // The label comes back when the bells stop.
+    act(() => {
+      bells.dispatchEvent(new Event('ended'));
+      vi.advanceTimersByTime(0);
+    });
+    figure('Click me');
+  });
+
+  it('asks a touch screen to press it, in the picked language', async () => {
+    rememberPackCode(CODE);
+    pointer(true);
+    renderHome();
+    figure('Press me');
+    await chooseContentLanguage('ru');
+    expect(screen.getByText('🔔 В твоих комнатах каждая история — новогодняя')).toBeTruthy();
+    const deer = figure('Нажми меня');
+    playing();
+    fireEvent.click(deer);
+    figure('Дзынь!!!');
+  });
+
+  it('says "Jingle!!!" for a moment when the browser will not sound', async () => {
+    rememberPackCode(CODE);
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() =>
+      Promise.reject(new DOMException('no', 'NotAllowedError')),
+    );
+    renderHome();
+    fireEvent.click(figure('Click me'));
+    await act(async () => {
+      await Promise.resolve();
+    });
+    figure('Jingle!!!');
+    act(() => {
+      vi.advanceTimersByTime(1200);
+    });
+    figure('Click me');
+  });
+
+  it('gives the label back after 8 s if the bells never say they ended', () => {
+    rememberPackCode(CODE);
+    playing();
+    renderHome();
+    fireEvent.click(figure('Click me'));
+    act(() => {
+      vi.advanceTimersByTime(7999);
+    });
+    figure('Jingle!!!');
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
+    figure('Click me');
+  });
+
+  it('keeps "Jingle!!!" while bells that loaded slowly ring on', () => {
+    rememberPackCode(CODE);
+    const play = playing();
+    renderHome();
+    fireEvent.click(figure('Click me'));
+    const bells = play.mock.contexts[0] as HTMLAudioElement;
+    // They start 6 s after the tap, and last 5 s.
+    act(() => {
+      vi.advanceTimersByTime(6000);
+    });
+    Object.defineProperty(bells, 'duration', { value: 5, configurable: true });
+    Object.defineProperty(bells, 'currentTime', { value: 0, configurable: true, writable: true });
+    act(() => {
+      bells.dispatchEvent(new Event('playing'));
+      vi.advanceTimersByTime(4000);
+    });
+    // 10 s after the tap: past the 8 s, still ringing.
+    figure('Jingle!!!');
+    // No end heard: the word goes 1 s after it was due.
+    act(() => {
+      vi.advanceTimersByTime(1999);
+    });
+    figure('Jingle!!!');
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
+    figure('Click me');
+  });
+
+  it("seats the reindeer on a paid room's join screen, with its bubble and bells", () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.2);
+    const play = playing();
+    setUrl('?room=abcd&lang=en&xmas=1');
+    renderHome();
+    expect(sitter()).toBe('reindeer');
+    expect(screen.getByText(ROOM_LINE)).toBeTruthy();
+    const imgs = [...document.querySelectorAll('[data-sitter] img')].map((i) =>
+      i.getAttribute('src'),
+    );
+    expect(imgs.every((src) => src?.includes('reindeer/'))).toBe(true);
+    // Each raised hoof holds a bell.
+    expect(document.querySelectorAll('[data-sitter] [data-testid="peek-bell"]')).toHaveLength(2);
+
+    fireEvent.click(figure('Click me'));
+    expect(play).toHaveBeenCalledOnce();
+    figure('Jingle!!!');
+    // The join form is still there, under the line.
+    expect(screen.getByText('Join room')).toBeTruthy();
+  });
+
+  it('seats Santa there the other half of the time', () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.7);
+    setUrl('?room=abcd&lang=en&xmas=1');
+    renderHome();
+    expect(sitter()).toBe('santa');
+    const imgs = [...document.querySelectorAll('[data-sitter] img')].map((i) =>
+      i.getAttribute('src'),
+    );
+    expect(imgs).toHaveLength(6);
+    expect(imgs.every((src) => src?.includes('santa/'))).toBe(true);
+  });
+
+  it('seats no one without the mark, once the codes have stopped, or on the create screen', () => {
+    setUrl('?room=abcd&lang=en');
+    renderHome();
+    expect(sitter()).toBeNull();
+    cleanup();
+
+    setUrl('?xmas=1');
+    renderHome();
+    expect(sitter()).toBeNull();
+    cleanup();
+
+    vi.setSystemTime(Date.parse('2027-08-02T12:00:00Z'));
+    setUrl('?room=abcd&lang=en&xmas=1');
+    renderHome();
+    expect(sitter()).toBeNull();
+    expect(screen.queryByText(ROOM_LINE)).toBeNull();
   });
 });
 

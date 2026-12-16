@@ -144,6 +144,22 @@ describe('invite link', () => {
     expect(screen.getByText('Multi-language room')).toBeTruthy();
   });
 
+  // B-43 (Step 157): the join screen seats the reindeer or Santa for a paid room.
+  it('marks a paid Christmas room in the link, and not a free one or one switched off', () => {
+    const writeText = stubClipboard();
+    renderLobby({ roomCode: 'WXYZ', pack: { id: 'chr26', on: true, paid: true } });
+    fireEvent.click(screen.getByText('Copy link'));
+    expect(writeText.mock.calls[0]![0]).toMatch(/\?room=WXYZ&lang=en&xmas=1$/);
+    cleanup();
+    renderLobby({ roomCode: 'WXYZ', pack: { id: 'chr26', on: true, paid: false } });
+    fireEvent.click(screen.getByText('Copy link'));
+    expect(writeText.mock.calls[1]![0]).toMatch(/\?room=WXYZ&lang=en$/);
+    cleanup();
+    renderLobby({ roomCode: 'WXYZ', pack: { id: 'chr26', on: false, paid: true } });
+    fireEvent.click(screen.getByText('Copy link'));
+    expect(writeText.mock.calls[2]![0]).toMatch(/\?room=WXYZ&lang=en$/);
+  });
+
   it('shows no multi-language badge in an ordinary room', () => {
     renderLobby();
     expect(screen.queryByText('Multi-language room')).toBeNull();

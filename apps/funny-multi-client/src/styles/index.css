@@ -366,6 +366,15 @@ body {
     transform: rotate(9deg);
   }
 }
+/* B-43 (Step 157): the join screen's sitter swings its legs. */
+@keyframes xmas-swing {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(8deg);
+  }
+}
 @keyframes snow-fall {
   from {
     transform: translate3d(0, -15vh, 0);
@@ -396,6 +405,10 @@ body {
 }
 .xmas-bell {
   animation: xmas-bell 0.9s ease-in-out infinite alternate;
+  transform-origin: top center;
+}
+.xmas-swing {
+  animation: xmas-swing 1.6s ease-in-out infinite alternate;
   transform-origin: top center;
 }
 .snow-flake {
@@ -442,6 +455,7 @@ body {
   .xmas-bulb,
   .xmas-peek,
   .xmas-bell,
+  .xmas-swing,
   .snow-flake,
   .snow-sway,
   .snow-spin {

@@ -70,13 +70,25 @@
 // invitation (`&pack=`, proPack.ts `invitePack`) dresses the join screen the
 // same way — the word and the pack's background — so the invited player sees
 // the room's look from the first screen.
+//
+// B-43 (Step 157, owner request 2026-12-16): with a paid code on this phone the
+// reindeer's bubble asks for a tap and rings "Jingle!!!", and the line says
+// every story in this phone's rooms is a Christmas one (D1 A, D6 A). A paid
+// room's invitation (`&xmas=1`, LobbyScreen) puts the reindeer or Santa, half
+// and half per page load, on its join screen, sitting on a line that says the
+// game is all Christmas stories (D2 A); the screen's own QR code keeps the mark.
 
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { socket } from '../socket';
 import { homeUrl } from '../basePath';
 import Wordmark from '../components/art/Wordmark';
-import { ChristmasLights, ChristmasPeek } from '../components/art/ChristmasDressing';
+import {
+  ChristmasLights,
+  ChristmasPeek,
+  ChristmasSitter,
+  type SitterCharacter,
+} from '../components/art/ChristmasDressing';
 import QRCode from '../components/QRCode';
 import SourceFooter from '../components/SourceFooter';
 import ScrollBox from '../components/ScrollBox';
@@ -151,6 +163,8 @@ export default function HomeScreen({
   // join screen can say so before the join. It only explains: whether the room
   // is multi-language is the join ack's answer, not the link's.
   const urlMulti = params.get('multi') === '1';
+  // B-43: a paid Christmas room's invitation carries `&xmas=1` (LobbyScreen).
+  const urlXmas = params.get('xmas') === '1';
 
   const [mode, setMode] = useState<'create' | 'join'>(urlRoom ? 'join' : 'create');
   // B-33: the professional pack this page's link names; a join link has none.
@@ -188,6 +202,10 @@ export default function HomeScreen({
   // B-29: the Christmas dressing, while a new room here gets the free pack.
   const christmas =
     mode === 'create' && proPack === null && packForRoom(language, Date.now()) !== null;
+  // B-43 (D2 A): a paid Christmas room's invitation, while its codes work, and
+  // who sits on its join screen — picked once per page load.
+  const xmasInvite = mode === 'join' && urlXmas && isPackPaid('chr26', Date.now());
+  const [sitter] = useState<SitterCharacter>(() => (Math.random() < 0.5 ? 'reindeer' : 'santa'));
   useEffect(() => {
     onChristmas(christmas);
   }, [christmas, onChristmas]);
@@ -365,7 +383,8 @@ export default function HomeScreen({
       {hasAnyRail(support) && <SupportHeart onOpen={onOpenSupport} />}
       <Wordmark tag={lookPack ? { pack: lookPack, text: PACKS[lookPack].tag } : null} />
       <p className="text-center text-gray-700">{t('home.subtitle')}</p>
-      {christmas && <ChristmasPeek freeDay={freeDay} />}
+      {christmas && <ChristmasPeek freeDay={freeDay} paid={liveCode !== null} />}
+      {xmasInvite && !roomGone && <ChristmasSitter character={sitter} />}
       {/* Step 134: a gift link brought this visit; the pack card follows below. */}
       {liveCode && giftArrival() && (
         <p
@@ -569,7 +588,7 @@ export default function HomeScreen({
             <QRCode
               value={`${homeUrl()}?room=${urlRoom}${urlLang ? `&lang=${urlLang}` : ''}${
                 urlMulti ? '&multi=1' : ''
-              }${joinPack ? `&pack=${joinPack}` : ''}`}
+              }${joinPack ? `&pack=${joinPack}` : ''}${urlXmas ? '&xmas=1' : ''}`}
               size={160}
             />
             <p className="text-xs text-gray-600">{t('lobby.qrCaption')}</p>

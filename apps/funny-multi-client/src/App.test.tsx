@@ -1287,7 +1287,8 @@ describe('a seat lost while away (Step 132)', () => {
   });
 
   it('takes the invite off the address, so Home offers a new room, not the old one', async () => {
-    setUrl('?room=WXYZ&lang=en&multi=1');
+    // B-43 (Step 157): the paid Christmas room's mark goes with it.
+    setUrl('?room=WXYZ&lang=en&multi=1&xmas=1');
     const { container } = render(<App />);
     fireEvent.change(screen.getByRole('textbox'), { target: { value: 'guestie' } });
     fireEvent.click(screen.getByText('Join room'));

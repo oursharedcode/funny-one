@@ -10461,14 +10461,28 @@ story", one golden story and the slice, one drawn ending, **the pay card shown**
 **`npm audit`:** 14 moderate, the accepted ids alone, after Step 154 (audit) below — run on
 the working tree with this step in it; the full run before it found the new semver advisory.
 
-**RESUME HERE (2026-12-16, after Step 155; #13 committed, push and deploy next).** B-29 #13
-— the whole Christmas pack free on 25 December and 1 January, anywhere on Earth — is committed
-after Step 154's lockfile fix (semver; `ws` no longer an accepted id). **Next:** push, CI, the
-deploy (D4 A) with `deploy/ship.sh` by 23 December — no `.env` change, the days are the pack's
-own; then `/config`'s `freeDays` seen live, and the owner's look on 25 December. No deploys
-24–26 December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** the PayPal
-and Ko-fi links on `oursharedcode.com` and the books pages, in that project's session; the real
-US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader confirmation before
-1 Feb 2027. Never press "Set Up Payouts" in BMC studio: it undoes B-40. Full `npm test` runs time
-out while other projects hold the processor: rerun the failed files alone before calling a
-failure real.
+**Pushed, CI, deployed 2026-12-16** on the owner's "semver lockfile fix, then commit, push and
+deploy — go ahead": `2069b49..efbd9b9` (Steps 154 and 155); CI green (run 49788998554,
+`build`). The first `deploy/ship.sh` stopped at its first SSH (timed out, nothing changed): the
+home IP had moved to 115.128.48.184, so `py -3.10 deploy/oci/network.py` re-pointed the port-22
+rule, and the second run went through — the drain found no live room, only `funny-multi`
+recreated, its checks green. No `.env` change. Seen live: the container runs
+`funny-multi:efbd9b9`; `/config` and the landing host's `/api/config` give `freeDays`
+`["2026-12-25", "2027-01-01"]` beside `pay` and the rails; the live bundle
+`index-Bmof_DyA.js` carries the free-day code. The line itself shows from 24 December 10:00
+UTC (21:00 in Sydney); the owner's look on 25 December closes #13.
+
+~~RESUME HERE (2026-12-16, after Step 155; #13 committed, push and deploy next).~~ — carried
+into the note below.
+
+**RESUME HERE (2026-12-16, after Step 155; #13 deployed).** B-29 #13 is live: a free Christmas
+room plays the whole pack, every story golden and no pay card, from 24 December 10:00 UTC to 26
+December 12:00 UTC and from 31 December 10:00 UTC to 2 January 12:00 UTC. **Next:** the owner's
+look on 25 December (Home's line, a game, no pay card), which closes #13; meanwhile the next
+open task at /morning — #14, the back-translation check of the machine drafts, needs no deploy.
+No deploys 24–26 December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:**
+the PayPal and Ko-fi links on `oursharedcode.com` and the books pages, in that project's
+session; the real US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader
+confirmation before 1 Feb 2027. Never press "Set Up Payouts" in BMC studio: it undoes B-40.
+Full `npm test` runs time out while other projects hold the processor: rerun the failed files
+alone before calling a failure real.

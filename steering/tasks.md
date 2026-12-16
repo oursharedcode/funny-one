@@ -1329,8 +1329,9 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
     downloads lead to `/x26`; `paid` would thank a buyer there is none of); `PACK_FREE_DAYS`
     replaces the days; `/config` sends `freeDays`; `home.freeDay` on Home and in the lobby
     ("holiday" for the plan's "Christmas", since it stands on 1 January too); no pay card.
-    Checked in Chromium, 175 checks, with a control run. *Owed:* commit, push, CI, the deploy by
-    23 December; the owner's look on 25 December.
+    Checked in Chromium, 175 checks, with a control run. **Pushed and deployed 2026-12-16**
+    (`efbd9b9`, CI green, after Step 154's semver lockfile fix): live `/config` names both days.
+    *Owed:* the owner's look on 25 December, which closes #13.
 - **B-29a** A Southern-Hemisphere summer edition for Australia and Brazil (owner decision
   2026-11-05, D5 under B-29): Christmas in summer — the beach and the barbecue that chr26 had
   until the owner's ru edit of 2026-11-05 are its seed. An edition of its own beside chr26, not

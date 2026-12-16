@@ -10373,6 +10373,27 @@ paid. **B-42 closed** (block in `steering/tasks-done.md`; ACCEPTANCE's Part D re
 ~~RESUME HERE (2026-12-16, after Step 153; B-42 deployed, D7 owed).~~ — carried into the note
 below.
 
+## Step 154 (audit) — `npm audit fix`, lockfile only: semver, and `ws` no longer accepted (2026-12-16)
+
+**Found** at Step 155's gates: `npm audit` at 17 (15 moderate, 2 high), one over Step 137's
+accepted 16 — `semver` GHSA-rfgr-cjwv-66j6 (ReDoS in range parsing), new since Step 153, in
+production through fastify (7.8.5) and in dev through @typescript-eslint (7.8.5) and
+workbox-build's Babel (6.3.1). **Owner decision, 2026-12-16:** "semver lockfile fix, then
+commit, push and deploy — go ahead" — as its own lockfile-only step before #13's code.
+
+**Shipped:** `package-lock.json` only, by the local npm 10.9.9's `npm audit fix` (no `--force`).
+Bumped: `semver` 7.8.5 → 7.8.6 and 6.3.1 → 6.3.2 (GHSA-rfgr-cjwv-66j6); `engine.io-client`
+6.6.8 → 6.6.9, which lifts its `ws ~8.21.0` pin to `^8.23.0`, so the client's `ws` 8.21.3 →
+8.23.3 and the server's two nested `ws` 8.23.1 copies (engine.io, socket.io-adapter) dedupe
+into that one. No `libc` churn, no `package.json` change.
+
+**The `ws` acceptance of Step 137 ends:** GHSA-37g9-w4hg-h9qr is fixed, not accepted. `npm
+audit`: **14 moderate** — glob GHSA-3g3m-2fjr-6pw4 and GHSA-c6wh-w8c3-cv3g, minimatch
+GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4, i18next GHSA-6jcc-5g8w-32mx, all accepted;
+**no high**. `npm audit --omit=dev`: i18next alone.
+
+**Gates** on the working tree, Step 155 in it (as Step 137): see Step 155's checks.
+
 **RESUME HERE (2026-12-16, after Step 153; B-42 closed and deployed).** The PayPal button is
 live on both Support sheets, opening the fixed US$20 payment link, and the owner's D7 passed.
 **Next:** the next open task from `steering/tasks.md`, proposed at /morning. No deploys 24–26

@@ -170,6 +170,7 @@ and sends one real $1 gift over each rail (FM-TIER-3). Same URL as above.
 | D4  | waived (owner, 2026-10-03)      | Owner reported paying the $1 one-time tier; arrival not confirmed — the dashboard check was not done, and the agent's `gh` token (no `read:user`) listed 0 sponsorships — inconclusive, since that token may not see one-time or private ones. |
 | D5  | (b) pass; (a) waived (owner, 2026-10-03) | (b) pass: the address link on C opened a Lightning wallet with the address filled in. (a) not done — the QR payment from a second wallet. |
 | D6  | not yet run                     | Added with Step 75 (2026-10-17); runs after that deploy. |
+| D7  | pass                            | Step 153, 2026-12-16, commit 1d4cabd: the owner's phone, from the ♥ of the game and of the landing page. The PayPal page showed _A tip for Mark Web Tools_, $20.00 USD, no amount box; not paid. |
 
 **Owner waiver, 2026-10-03:** the owner will not run D4 (Sponsors arrival) or D5(a) (QR payment
 from a second wallet) in this project and does not want to be reminded of them. They are

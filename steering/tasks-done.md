@@ -1841,3 +1841,28 @@ unless they carry advisories:
     23 sections, dated 2026-12-15; `/config` and the landing host's `/api/config` still give
     `kofiUrl` and `bmcUrl: null`. Not done, on purpose: the BMC link on the owner's other sites
     is their project's (D3 B).
+- [x] **B-42** A PayPal gift on both Support screens, with a US$20 floor (owner request 2026-12-15:
+  "very important to have chargeback risk reduced by must have setting of minimal donation size
+  USD20"). PayPal has no minimum for a customer-set amount (its Donate button and its payment
+  links alike; seen in his link builder, where "Customer set price" offers only a label), so
+  the owner chose a **payment link at one set price, US$20** — the floor and the price at once.
+  Owner choices the same day, one operation at a time in his PayPal Business account: a link,
+  not PayPal's embedded buttons (no PayPal script in our pages; one link serves all his sites);
+  item "A tip for Mark Web Tools" with his About text and "nothing is owed and nothing is
+  delivered"; no shipping address; no auto-return; Pay Later off; Apple Pay on (cards have no
+  switch); business name, trading name and card-statement name all **MARK WEB TOOLS**
+  (statement MARKWEB / MARKWEBTOOLS, was the books' FREEIELTSB); a dispute-preferences message
+  offering a full refund instead of a case. Checked logged out: the link shows US$20.00 with no
+  amount box, and PayPal's window says "Let's check out with MARK WEB TOOLS". PayPal
+  Australia's chargeback fee is A$15 (US$10), its fee schedule of 23 July 2026.
+  - **Built (Step 153):** `DEPLOYER_PAYPAL_URL` → `paypalUrl` in `/config` and `/api/config`;
+    PayPal's wordmark on its yellow (#ffc439; #003087 and #0070ba, the logo's #009cde being too
+    faint) after Ko-fi on both sheets, the same in every language (`translate="no"`); gift rail
+    `paypal` in the funnel, the hub's clicks and `/stats/`; PayPal added to the privacy
+    policy's gifts sentence in all 23 languages; D-6(a) amended, FM-TIER-3/4, DD-12, README,
+    DEPLOYMENT, `.env.example`, ACCEPTANCE D7.
+  - **Deployed 2026-12-16** (`1d4cabd`; the game by `deploy/ship.sh`, the landing page by
+    `deploy/ship-funny-family.sh`); live `/config`, `/api/config` and `/privacy` checked.
+  - **Closed 2026-12-16 (Step 153)**: ACCEPTANCE D7 passed on the owner's phone ("done"): from
+    the ♥ of the game and of the landing page, the PayPal button opened "A tip for Mark Web
+    Tools", $20.00 USD, no amount box; not paid.

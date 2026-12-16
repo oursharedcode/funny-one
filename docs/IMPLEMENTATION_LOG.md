@@ -10353,14 +10353,32 @@ deploys the new image, before the 24–26 December freeze; then the owner's ACCE
 stays open until then. Not this repository's: the PayPal link on `oursharedcode.com` and the
 books pages, if wanted there (their project's session).
 
-**RESUME HERE (2026-12-16, after Step 153; B-42 committed, not deployed).** PayPal is set up at
-PayPal (a fixed US$20 link, MARK WEB TOOLS everywhere, a refund message before any case) and
-its button is on both Support sheets in the code. **Next:** CI green, then, one operation at a
-time, `DEPLOYER_PAYPAL_URL` into the VM's `.env` and `deploy/ship.sh` (a new image: code
-changed), then `/config`, `/api/config` and `/privacy` seen live, then the owner's D7 on his
-phone; close B-42 after that. No deploys 24–26 December, 31 December–1 January or 6–7 January
-(#16). **Owed, the owner's:** the BMC link (and, if wanted, the PayPal link) on
-`oursharedcode.com` and the books pages, in that project's session; the real US$2 sponsorship
-(D4 of Step 125); the live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.
-Never press "Set Up Payouts" in BMC studio: it undoes B-40. Full `npm test` runs time out while
-other projects hold the processor: rerun the failed files alone before calling a failure real.
+**Pushed, CI, deployed 2026-12-16** on the owner's "yes" (commit and push) and "yes, deploy":
+`3e00e2a..1d4cabd`; CI green (run 49553880394, `build`). The VM's `.env` was copied to
+`.env.bak-step153` (mode 600) and `DEPLOYER_PAYPAL_URL` appended (1,170 → 1,239 bytes).
+`deploy/ship.sh`: the drain found no live room, only `funny-multi` was recreated, its checks
+green; the container runs `funny-multi:1d4cabd`. The landing page's sheet is built into its
+static pages, so `deploy/ship-funny-family.sh` followed, its checks green. Seen live: `/config`
+and the landing host's `/api/config` give `paypalUrl` (the link), `kofiUrl` and `bmcUrl: null`;
+`/privacy` is byte-identical to the repo file, PayPal in all 23 sections; the landing pages `/`,
+`/he/` and `/ja/` carry the PayPal row. B-42 closes on the owner's D7.
+
+~~RESUME HERE (2026-12-16, after Step 153; B-42 committed, not deployed).~~ — carried into the
+note below.
+
+**D7 passed 2026-12-16** (the owner's "done"): on his phone, from the ♥ of the game and of the
+landing page, the PayPal button opened "A tip for Mark Web Tools", $20.00 USD, no amount box; not
+paid. **B-42 closed** (block in `steering/tasks-done.md`; ACCEPTANCE's Part D results gain D7).
+
+~~RESUME HERE (2026-12-16, after Step 153; B-42 deployed, D7 owed).~~ — carried into the note
+below.
+
+**RESUME HERE (2026-12-16, after Step 153; B-42 closed and deployed).** The PayPal button is
+live on both Support sheets, opening the fixed US$20 payment link, and the owner's D7 passed.
+**Next:** the next open task from `steering/tasks.md`, proposed at /morning. No deploys 24–26
+December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** the BMC link (and,
+if wanted, the PayPal link) on `oursharedcode.com` and the books pages, in that project's
+session; the real US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader
+confirmation before 1 Feb 2027. Never press "Set Up Payouts" in BMC studio: it undoes B-40.
+Full `npm test` runs time out while other projects hold the processor: rerun the failed files
+alone before calling a failure real.

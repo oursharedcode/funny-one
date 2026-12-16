@@ -9376,7 +9376,7 @@ Home: the pack goes, and the room is an ordinary French one with Christmas on. T
 count `pro_view` and `pro_game` by pack; a game counts once per player's tab, as the /stats/
 note says.
 
-**Before the deploy:** SSH timed out — the home IP had moved to 125.254.45.219;
+**Before the deploy:** SSH timed out — the home IP had moved;
 `py -3.10 deploy/oci/network.py` re-pointed the port-22 rule (the `oci` package is only in
 Python 3.10 here). The VM's `.env` has no `PACK_ROOMS` line, so pack rooms are on. No game open:
 0 sockets open, the last socket event 686 minutes old.
@@ -10464,7 +10464,7 @@ the working tree with this step in it; the full run before it found the new semv
 **Pushed, CI, deployed 2026-12-16** on the owner's "semver lockfile fix, then commit, push and
 deploy — go ahead": `2069b49..efbd9b9` (Steps 154 and 155); CI green (run 49788998554,
 `build`). The first `deploy/ship.sh` stopped at its first SSH (timed out, nothing changed): the
-home IP had moved to 115.128.48.184, so `py -3.10 deploy/oci/network.py` re-pointed the port-22
+home IP had moved, so `py -3.10 deploy/oci/network.py` re-pointed the port-22
 rule, and the second run went through — the drain found no live room, only `funny-multi`
 recreated, its checks green. No `.env` change. Seen live: the container runs
 `funny-multi:efbd9b9`; `/config` and the landing host's `/api/config` give `freeDays`
@@ -10606,22 +10606,44 @@ either bound as a note. The same `Audio` has rung Home's reindeer since B-29.
 
 **`npm audit`:** 14 moderate, the accepted ids alone; no dependency changed.
 
+**Pushed, CI, deployed 2026-12-17** on the owner's "Push both commits and deploy — go ahead",
+given after the report with the screenshots: `4a3c274..bb8a9d7` (Steps 156 and 157); CI green
+(run 49904748277, `build`). `deploy/ship.sh` went through at the first run: the drain found no
+live room, only `funny-multi` recreated, its checks green. No `.env` change. Seen live: the
+container runs `funny-multi:bb8a9d7`; `/config` still gives `support`, `pay` and `freeDays`
+`["2026-12-25", "2027-01-01"]`; the live bundle `index-Bfbv9sUy.js` carries `room:dropped`, the
+`&xmas=1` link, the sitter, `(pointer: coarse)` and the six new strings in each of the 23
+catalogues, its CSS `xmas-swing` and `room-top`, and `sw.js` precaches it beside
+`sleigh-bells.mp3`; the server's `dist` holds `room:dropped`, and its log shows no error since
+the start. Not seen live in a browser: auto mode refuses the agent's headless browser on
+production, and the paid parts need a code on the phone; hearing the bells on a real phone is
+left to the owner, optional. **B-43 closed:** its "Done" (the six gates, the screenshots before
+the go, deployed by 23 December) is met; its block moved to `steering/tasks-done.md`.
+
+**Noticed in the screenshots, the owner's call:** in Tamil at 320 px the join screen's line wraps
+to six lines beside the sitter's legs (the 80 px kept clear for them); readable, only tall.
+
+**Also, the same day:** the Step 140 and Step 155 deploy notes no longer give the home network's
+address, which stays out of the repo.
+
 ~~RESUME HERE (2026-12-16, after Step 155; #13 deployed).~~ — carried into the note below.
 
-**RESUME HERE (2026-12-17, after Step 157; B-43 committed, push and deploy next).** Steps 156
-and 157 (B-43) are committed, not pushed: the player's name chip and the host's list of who
-dropped out; on a paid phone the reindeer's "Press me" / "Jingle!!!" and the paid line, and a
-paid room's join screen with the reindeer or Santa. **Next:** on the owner's go, push both, CI
-green, `deploy/ship.sh` by 23 December (SSH takes only the home IP: if it times out, `py -3.10
-deploy/oci/network.py <ip>`); live checks — a paid code's Home bubble and line, a paid room's
-link with `&xmas=1` and its join screen, the chip and the host's list in a game — then close
-B-43. B-29 #13 is live: a free Christmas room plays the whole pack, every story golden and no
-pay card, from 24 December 10:00 UTC to 26 December 12:00 UTC and from 31 December 10:00 UTC to
-2 January 12:00 UTC; the owner's look on 25 December (Home's line, a game, no pay card) closes
-#13. The next open task at /morning — #14, the back-translation check of the machine drafts
-(B-43's six new strings join it), needs no deploy. No deploys 24–26 December, 31 December–1
-January or 6–7 January (#16). **Owed, the owner's:** the PayPal and Ko-fi links on
-`oursharedcode.com` and the books pages, in that project's session; the real US$2 sponsorship
-(D4 of Step 125); the live-badge look; Funny Multi's trader confirmation before 1 Feb 2027.
-Never press "Set Up Payouts" in BMC studio: it undoes B-40. Full `npm test` runs time out while
-other projects hold the processor: rerun the failed files alone before calling a failure real.
+~~RESUME HERE (2026-12-17, after Step 157; B-43 committed, push and deploy next).~~ — carried
+into the note below.
+
+**RESUME HERE (2026-12-17, after Step 157; B-43 deployed and closed).** B-43 is live (image
+`funny-multi:bb8a9d7`): the player's name chip and the host's list of who dropped out; on a paid
+phone the reindeer's "Press me" / "Jingle!!!" and the paid line; a paid room's join screen with
+the reindeer or Santa. **Next, at /morning:** #14, the back-translation check of the machine
+drafts (B-43's six new strings join it), needs no deploy. B-29 #13 is live: a free Christmas room
+plays the whole pack, every story golden and no pay card, from 24 December 10:00 UTC to 26
+December 12:00 UTC and from 31 December 10:00 UTC to 2 January 12:00 UTC; the owner's look on 25
+December (Home's line, a game, no pay card) closes #13. No deploys 24–26 December, 31 December–1
+January or 6–7 January (#16). **Open, the owner's call:** the timer bar in a right-to-left page
+(Step 156's "Noticed"); Tamil's six-line join line (above); a fix for `pack.socket.test.ts`'s
+case that fails only in a loaded full run (offered 2026-12-17). **Owed, the owner's:** the PayPal
+and Ko-fi links on `oursharedcode.com` and the books pages, in that project's session; the real
+US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader confirmation before
+1 Feb 2027. Never press "Set Up Payouts" in BMC studio: it undoes B-40. Full `npm test` runs time
+out while other projects hold the processor: rerun the failed files alone before calling a
+failure real.

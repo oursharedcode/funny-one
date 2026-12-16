@@ -1434,35 +1434,9 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
   Me a Coffee.
 - **B-42** — **closed 2026-12-16 (Step 153)**, block in `steering/tasks-done.md`. A PayPal
   gift on both Support screens: a payment link at a fixed US$20, PayPal's only floor.
-- **B-43** Christmas characters that ring at a tap; the player's own name always in view; the
-  host's list of the players who dropped out (owner request 2026-12-16). Funny Multi only:
-  Funny One passes one phone around. Owner decisions the same day ("Join screen, name
-  top-left, live list, one deploy — go ahead"); D1 and D6 were not mentioned and were taken at
-  the recommended A:
-  - *D1 A:* the label says "Press me" on a touch screen and "Click me" with a mouse
-    (`pointer: coarse`). A tap rings the sleigh bells and turns it to "Jingle!!!" (each
-    language's bell sound, ru «Дзынь!!!») until they stop.
-  - *D2 A:* the guest's first screen is the join screen. The invitation link and its QR code
-    mark a paid Christmas room (`&xmas=1`), and its join screen shows a reindeer or a Santa,
-    half and half per page load, sitting on the join form with the same label and bells.
-  - *D3 A:* a fixed "👤 Ada" chip at the top-left of every room screen (lobby, rounds, waiting,
-    reveal, end), in every version and pack.
-  - *D4 A:* a live list on the host's screen only: "Bob — connection lost" at once, "A bot
-    plays for Bob" once the 65 s wait runs out or Bob leaves, gone if Bob comes back; a new
-    game drops the bots' lines. The "Bob exited" notice stays.
-  - *D5 A:* two steps, one deploy by 23 December.
-  - *D6 A:* on a phone holding a paid code, Home's green line says "🔔 Every story in your
-    rooms is a Christmas story" in place of "One Christmas story in every new room".
-  - *Readings (the owner's to overturn):* the Android app gets it with the web; the free days
-    bring no characters (paid rooms only); the label returns when the bells stop.
-  - **Step 156:** the name chip and the host's list: the server's `room:dropped`, the header,
-    the timer's mascot kept clear of the chip; two strings in 23 languages.
-  - **Step 157:** the paid label and bells on Home, D6's line, the `&xmas=1` marker and the
-    join screen's reindeer or Santa; four strings in 23 languages.
-  - *Done:* the six gates; a real-browser check whose screenshots the owner sees before the
-    deploy; deployed by 23 December.
-  - *Status 2026-12-17:* Steps 156 and 157 committed, their browser checks passed (108 and 171
-    checks); push and deploy on the owner's go.
+- **B-43** — **closed 2026-12-17 (Step 157)**, block in `steering/tasks-done.md`. A paid
+  phone's reindeer says "Press me" and rings "Jingle!!!"; a paid room's join screen has a
+  reindeer or Santa; the player's name on every room screen; the host's list of who dropped out.
 
 ## Dependency notes
 

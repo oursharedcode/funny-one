@@ -194,7 +194,9 @@
   "playerLost": {
     "label": "{{nickname}} salió",
     "ignore": "Ignorar, seguir la partida",
-    "newRoom": "Crear una nueva sala"
+    "newRoom": "Crear una nueva sala",
+    "away": "{{nickname}}: se perdió la conexión",
+    "bot": "Un bot juega por {{nickname}}"
   },
   "footer": {
     "source": "Fuente en GitHub",

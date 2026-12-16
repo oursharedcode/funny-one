@@ -128,7 +128,7 @@ export default function EndScreen({
   }
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-md flex-col items-center gap-4 p-6">
+    <div className="room-top mx-auto flex min-h-screen max-w-md flex-col items-center gap-4 p-6">
       <EndMascots className="h-32 w-48" />
 
       {/* Item 8 of SRC's BUGS_AND_IMPROVEMENTS_02.md — "Game is over" felt

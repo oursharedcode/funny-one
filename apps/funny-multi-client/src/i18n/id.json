@@ -194,7 +194,9 @@
   "playerLost": {
     "label": "{{nickname}} keluar",
     "ignore": "Abaikan, lanjutkan permainan",
-    "newRoom": "Buat ruangan baru"
+    "newRoom": "Buat ruangan baru",
+    "away": "{{nickname}} — koneksi terputus",
+    "bot": "Bot bermain menggantikan {{nickname}}"
   },
   "footer": {
     "source": "Sumber di GitHub",

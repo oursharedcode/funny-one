@@ -194,7 +194,9 @@
   "playerLost": {
     "label": "{{nickname}}が退出しました",
     "ignore": "無視してゲームを続ける",
-    "newRoom": "新しいルームを作成"
+    "newRoom": "新しいルームを作成",
+    "away": "{{nickname}}：接続が切れました",
+    "bot": "{{nickname}}の代わりにボットがプレイ中"
   },
   "footer": {
     "source": "GitHub のソース",

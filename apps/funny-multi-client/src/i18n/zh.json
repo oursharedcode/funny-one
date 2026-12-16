@@ -194,7 +194,9 @@
   "playerLost": {
     "label": "{{nickname}} 已退出",
     "ignore": "忽略，继续游戏",
-    "newRoom": "创建新房间"
+    "newRoom": "创建新房间",
+    "away": "{{nickname}}：连接已断开",
+    "bot": "机器人正在替 {{nickname}} 玩"
   },
   "footer": {
     "source": "GitHub 上的源代码",

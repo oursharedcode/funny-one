@@ -194,7 +194,9 @@
   "playerLost": {
     "label": "{{nickname}} خارج اللعبة",
     "ignore": "تجاهل، وتابع اللعب",
-    "newRoom": "إنشاء غرفة جديدة"
+    "newRoom": "إنشاء غرفة جديدة",
+    "away": "{{nickname}} — انقطع الاتصال",
+    "bot": "روبوت يلعب بدلًا من {{nickname}}"
   },
   "footer": {
     "source": "الشيفرة المصدرية على GitHub",

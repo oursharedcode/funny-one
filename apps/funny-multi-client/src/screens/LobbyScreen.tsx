@@ -177,7 +177,7 @@ export default function LobbyScreen({ lobby, onLeave, freeDay = false }: Props) 
   }
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-md flex-col gap-4 p-6">
+    <div className="room-top mx-auto flex min-h-screen max-w-md flex-col gap-4 p-6">
       <div className="text-center">
         <p className="text-sm text-gray-600">{t('lobby.roomCodeLabel')}</p>
         <p className="font-display text-5xl font-bold tracking-widest text-pink-500">

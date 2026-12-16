@@ -130,6 +130,11 @@ Everything in this section is inherited from the source spec v4 unless marked **
   still away is removed as a lobby leaver is, and bots take the seats up to three. A page back
   after its window gets a new connection, never its old seat: from the lobby or a round it goes
   Home, which says the player was away too long; a reveal or end screen stays.*
+  *Amended 2026-12-16 (owner decisions, B-43 D4 A; Step 156): the host also sees a live list of
+  who dropped out of the game under way (`room:dropped`): a lost connection at once, the bot
+  that plays the seat once the window runs out or the player leaves, and no line for a player
+  back inside the window; "one more game" drops the bots' lines. The lobby keeps no list. Every
+  room screen shows the player's own name, fixed at the top-left (D3 A).*
 - **FM-CORE-4 (MUST)** Rate limits and capacity per spec §17: `room:create` 5/IP/min,
   `room:join` 30/IP/min, max rooms per process 500 (`MAX_ROOMS` override), nickname 2–20 chars.
   *Amended 2026-11-21 (owner decision, B-29 D3 A; Step 120): the nickname minimum is 2, not

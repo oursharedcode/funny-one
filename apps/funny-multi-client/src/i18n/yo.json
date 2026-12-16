@@ -194,7 +194,9 @@
   "playerLost": {
     "label": "{{nickname}} ti jáde",
     "ignore": "Fojú fò ó, máa bá eré lọ",
-    "newRoom": "Ṣẹ̀dá yàrá tuntun"
+    "newRoom": "Ṣẹ̀dá yàrá tuntun",
+    "away": "{{nickname}} — ìsopọ̀ ti já",
+    "bot": "Bọ́ọ̀tì ń ṣeré dípò {{nickname}}"
   },
   "footer": {
     "source": "Kóòdù orísun lórí GitHub",

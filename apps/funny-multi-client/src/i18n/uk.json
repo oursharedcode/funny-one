@@ -194,7 +194,9 @@
   "playerLost": {
     "label": "{{nickname}} вийшов з гри",
     "ignore": "Ігнорувати, продовжити гру",
-    "newRoom": "Створити нову кімнату"
+    "newRoom": "Створити нову кімнату",
+    "away": "{{nickname}} — зв’язок втрачено",
+    "bot": "За {{nickname}} грає бот"
   },
   "footer": {
     "source": "Вихідний код на GitHub",

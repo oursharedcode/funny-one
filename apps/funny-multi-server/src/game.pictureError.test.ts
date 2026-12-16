@@ -76,6 +76,7 @@ function makeRoom(players: Player[], stories: RoomStory[]): Room {
     readyForRestart: new Set(),
     galleryShared: false,
     revealedAt: null,
+    dropped: [],
   };
 }
 

@@ -736,6 +736,83 @@ describe('overlays', () => {
   });
 });
 
+// B-43 (Step 156, owner decisions D3 A and D4 A).
+describe('the name chip and the host’s list of who dropped out', () => {
+  const chip = () => screen.queryByTestId('name-chip');
+  const ROSTER = {
+    players: [
+      { id: 's1', nickname: 'hostie', isBot: false },
+      { id: 's2', nickname: 'guest', isBot: false },
+    ],
+    hostId: 's1',
+  };
+
+  it("shows this phone's own name on every screen of the room, and not on Home", async () => {
+    render(<App />);
+    expect(chip()).toBeNull();
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'hostie' } });
+    fireEvent.click(screen.getByText('Create room'));
+    socketMock.ackFor('room:create')({ roomCode: 'WXYZ', socketId: 's1' });
+    expect(chip()?.textContent).toBe('👤 hostie');
+
+    socketMock.fire('round:start', { roundNumber: 0, question: 'Who?', deadline: Date.now() });
+    expect(chip()?.textContent).toBe('👤 hostie');
+    socketMock.fire('round:waiting', { submitted: 1, total: 3 });
+    expect(chip()?.textContent).toBe('👤 hostie');
+    socketMock.fire('reveal:start', REVEAL);
+    expect(chip()?.textContent).toBe('👤 hostie');
+    socketMock.fire('game:over', undefined);
+    expect(chip()?.textContent).toBe('👤 hostie');
+  });
+
+  it("names a joiner by their own name, not the host's", () => {
+    setUrl('?room=wxyz');
+    render(<App />);
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'guest' } });
+    fireEvent.click(screen.getByText('Join room'));
+    socketMock.ackFor('room:join')({
+      socketId: 's2',
+      language: 'en',
+      multiLanguage: false,
+      ...ROSTER,
+    });
+    expect(chip()?.textContent).toBe('👤 guest');
+  });
+
+  it('lists on the host’s screen who dropped out, as the server last said', () => {
+    renderInLobby();
+    socketMock.fire('lobby:update', ROSTER);
+    socketMock.fire('round:start', { roundNumber: 0, question: 'Who?', deadline: Date.now() });
+    expect(screen.queryByTestId('dropped-list')).toBeNull();
+
+    socketMock.fire('room:dropped', { players: [{ id: 's2', nickname: 'guest', state: 'away' }] });
+    expect(screen.getByText('guest — connection lost')).toBeTruthy();
+    socketMock.fire('room:dropped', { players: [{ id: 's2', nickname: 'guest', state: 'bot' }] });
+    expect(screen.queryByText('guest — connection lost')).toBeNull();
+    expect(screen.getByText('A bot plays for guest')).toBeTruthy();
+    socketMock.fire('room:dropped', { players: [] });
+    expect(screen.queryByTestId('dropped-list')).toBeNull();
+  });
+
+  it('shows no list on a phone that is not the host’s', () => {
+    renderInLobby();
+    socketMock.fire('lobby:update', { ...ROSTER, hostId: 's2' });
+    socketMock.fire('round:start', { roundNumber: 0, question: 'Who?', deadline: Date.now() });
+    socketMock.fire('room:dropped', { players: [{ id: 's3', nickname: 'Cy', state: 'away' }] });
+    expect(screen.queryByTestId('dropped-list')).toBeNull();
+    expect(chip()?.textContent).toBe('👤 hostie');
+  });
+
+  it('forgets the list when the game is over', () => {
+    renderInLobby();
+    socketMock.fire('round:start', { roundNumber: 0, question: 'Who?', deadline: Date.now() });
+    socketMock.fire('room:dropped', { players: [{ id: 's2', nickname: 'guest', state: 'bot' }] });
+    expect(screen.getByTestId('dropped-list')).toBeTruthy();
+    socketMock.fire('game:over', undefined);
+    expect(screen.queryByTestId('dropped-list')).toBeNull();
+  });
+});
+
 describe('spec §17: the transition is forward-only', () => {
   // The lock is that direction never varies. A directional slide is the
   // obvious "improvement" someone reaches for later, and it is invisible in

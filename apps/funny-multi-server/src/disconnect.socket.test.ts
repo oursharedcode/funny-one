@@ -452,3 +452,68 @@ describe('the lobby waits longer (Step 132)', () => {
     expect(away.recovered).toBe(false);
   });
 });
+
+// B-43 (Step 156, owner decision D4 A): the host's screen lists who dropped
+// out of the game — at once, then the bot that took over; gone on return.
+describe('the host’s list of who dropped out (B-43)', () => {
+  interface Dropped {
+    players: { id: string; nickname: string; state: 'away' | 'bot' }[];
+  }
+
+  it('names a lost connection at once, then the bot that plays the seat', async () => {
+    const { sockets } = await started(3, { graceMs: 400 });
+    const lists = collect<Dropped>(sockets[0]!, 'room:dropped');
+    const awayId = sockets[1]!.id;
+
+    await goAway(sockets[1]!);
+    await until(() => lists.length > 0, 'the first list');
+    expect(lists[0]!.players).toEqual([{ id: awayId, nickname: 'player1', state: 'away' }]);
+
+    await until(() => lists.length > 1, 'the second list');
+    expect(lists[1]!.players).toEqual([{ id: awayId, nickname: 'player1', state: 'bot' }]);
+  });
+
+  it('takes a player who comes back inside the window off the list', async () => {
+    const { sockets } = await started(3, { graceMs: 5000 });
+    const lists = collect<Dropped>(sockets[0]!, 'room:dropped');
+
+    await goAway(sockets[2]!);
+    await until(() => lists.length > 0, 'the first list');
+    expect(lists[0]!.players.map((p) => p.state)).toEqual(['away']);
+
+    await comeBack(sockets[2]!);
+    expect(sockets[2]!.recovered).toBe(true);
+    await until(() => lists.length > 1, 'the list without them');
+    expect(lists[1]!.players).toEqual([]);
+  });
+
+  it('sends nothing to anyone but the host', async () => {
+    const { sockets } = await started(3, { graceMs: 400 });
+    const host = collect<Dropped>(sockets[0]!, 'room:dropped');
+    const guest = collect<Dropped>(sockets[1]!, 'room:dropped');
+
+    await goAway(sockets[2]!);
+    await until(() => host.length > 1, 'the bot’s list');
+    expect(guest).toEqual([]);
+  });
+
+  it('keeps no list in the lobby', async () => {
+    const { sockets } = await lobby(3);
+    const lists = collect<Dropped>(sockets[0]!, 'room:dropped');
+    const update = once(sockets[0]!, 'lobby:update');
+    sockets[2]!.disconnect();
+    await update;
+    await settle(40);
+    expect(lists).toEqual([]);
+  });
+
+  it('gives the whole list to the host promoted when the host is lost', async () => {
+    const { sockets } = await started(3);
+    const hostId = sockets[0]!.id;
+    const lists = collect<Dropped>(sockets[1]!, 'room:dropped');
+
+    sockets[0]!.disconnect();
+    await until(() => lists.length > 0, 'the new host’s list');
+    expect(lists.at(-1)!.players).toEqual([{ id: hostId, nickname: 'player0', state: 'bot' }]);
+  });
+});

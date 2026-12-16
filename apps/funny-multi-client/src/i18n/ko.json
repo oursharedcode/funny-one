@@ -194,7 +194,9 @@
   "playerLost": {
     "label": "{{nickname}}이(가) 나갔습니다",
     "ignore": "무시하고 게임 계속",
-    "newRoom": "새 방 만들기"
+    "newRoom": "새 방 만들기",
+    "away": "{{nickname}}: 연결이 끊겼습니다",
+    "bot": "{{nickname}} 대신 봇이 플레이합니다"
   },
   "footer": {
     "source": "GitHub 소스",

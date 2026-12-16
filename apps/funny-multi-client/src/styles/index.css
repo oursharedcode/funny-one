@@ -413,6 +413,17 @@ body {
   animation: snow-spin var(--snow-spin) linear infinite;
 }
 
+/* B-43 (Step 156): a room screen starts below the name chip and the host's
+   list while they cover its column (RoomHeader sets --room-top); a round
+   screen below the timer's mascot as well. After the utilities, so these win
+   over p-6. */
+.room-top {
+  padding-top: max(1.5rem, calc(var(--room-top, 0px) + 0.75rem));
+}
+.room-top-round {
+  padding-top: max(3rem, calc(var(--room-top, 0px) + 0.75rem));
+}
+
 /* Reduced motion: idle loops stop; color cues stay (DESIGN_SYSTEM §4). */
 @media (prefers-reduced-motion: reduce) {
   .bot-blink,

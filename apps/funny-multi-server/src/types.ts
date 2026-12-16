@@ -14,6 +14,7 @@
 export type {
   ClientConfig,
   ClientToServerEvents,
+  DroppedPlayer,
   ErrorCode,
   ErrorPayload,
   GalleryEntry,

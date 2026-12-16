@@ -194,7 +194,9 @@
   "playerLost": {
     "label": "{{nickname}} بیرون رفت",
     "ignore": "بی‌خیال، بازی را ادامه بدهیم",
-    "newRoom": "ساخت یک اتاق تازه"
+    "newRoom": "ساخت یک اتاق تازه",
+    "away": "{{nickname}} — اتصال قطع شد",
+    "bot": "یک ربات به‌جای {{nickname}} بازی می‌کند"
   },
   "footer": {
     "source": "کد منبع در GitHub",

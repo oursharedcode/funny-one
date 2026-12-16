@@ -35,7 +35,7 @@ import {
   type AuthoredLanguage,
   type SeasonalPackId,
 } from '@funny/shared';
-import type { ErrorCode, Language, Player, Room, RoomPack } from './types.js';
+import type { DroppedPlayer, ErrorCode, Language, Player, Room, RoomPack } from './types.js';
 
 // Constants from spec §17.
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -238,6 +238,7 @@ export function createRoom(
     readyForRestart: new Set(),
     galleryShared: false,
     revealedAt: null,
+    dropped: [],
   };
   rooms.set(code, room);
   return room;
@@ -322,6 +323,54 @@ export function removePlayer(socketId: string): RemoveResult | null {
     return { room, deleted: false, becameBot: false };
   }
   return null;
+}
+
+// ---- B-43 (Step 156): the host's list of who dropped out -------------------
+//
+// A game's players who lost their connection or whose seat a bot now plays,
+// for the host's screen (`room:dropped`). The lobby keeps no list: its roster
+// already shows who is there, and Start drops whoever is still away. Each
+// call returns whether the list changed, so the caller sends it then; each
+// change makes a new list, so one already sent is never altered after.
+
+/** The connection of a person in the game is lost: the seat waits for them. */
+export function markAway(room: Room, socketId: string): boolean {
+  if (room.phase === 'lobby') return false;
+  const player = room.players.find((p) => p.id === socketId);
+  if (!player || player.isBot) return false;
+  if (room.dropped.some((d) => d.id === socketId)) return false;
+  room.dropped = [...room.dropped, { id: socketId, nickname: player.nickname, state: 'away' }];
+  return true;
+}
+
+/** They came back inside the wait: off the list. */
+export function markBack(room: Room, socketId: string): boolean {
+  if (!room.dropped.some((d) => d.id === socketId && d.state === 'away')) return false;
+  room.dropped = room.dropped.filter((d) => d.id !== socketId);
+  return true;
+}
+
+/** A bot plays the seat now: the wait ran out, or they left. */
+export function markBot(room: Room, socketId: string): boolean {
+  const player = room.players.find((p) => p.id === socketId);
+  if (!player) return false;
+  const line: DroppedPlayer = { id: socketId, nickname: player.nickname, state: 'bot' };
+  const index = room.dropped.findIndex((d) => d.id === socketId);
+  if (index === -1) {
+    room.dropped = [...room.dropped, line];
+    return true;
+  }
+  if (room.dropped[index]!.state === 'bot') return false;
+  room.dropped = room.dropped.map((d, i) => (i === index ? line : d));
+  return true;
+}
+
+/** "One more game" seats no bot of the last one, so their lines go; a seat still waiting stays. */
+export function keepAway(room: Room): boolean {
+  const kept = room.dropped.filter((d) => d.state === 'away');
+  if (kept.length === room.dropped.length) return false;
+  room.dropped = kept;
+  return true;
 }
 
 // Test-only: the store is module-level singleton state, so suites that create

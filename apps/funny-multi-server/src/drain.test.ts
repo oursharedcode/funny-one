@@ -30,6 +30,7 @@ function room(phase: RoomPhase, extra: Partial<Room> = {}): Room {
     readyForRestart: new Set(),
     galleryShared: false,
     revealedAt: null,
+    dropped: [],
     ...extra,
   };
 }

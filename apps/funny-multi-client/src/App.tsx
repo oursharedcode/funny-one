@@ -29,6 +29,10 @@
 // back in a minute — and the new connection then goes Home without the "away
 // too long" line. A story or the end screen stays, under a notice the player
 // closes; on Home the updating toast is all there is to say.
+//
+// B-43 (Step 156, owner decisions D3 A and D4 A): every room screen shows the
+// player's own name, fixed at the top-left, and the host's screen the players
+// who dropped out of the game under way (`room:dropped`) — RoomHeader.
 
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -42,6 +46,7 @@ import EndScreen from './screens/EndScreen';
 import BackgroundDoodle from './components/art/BackgroundDoodle';
 import { Snowfall } from './components/art/ChristmasDressing';
 import PayScreen from './components/PayScreen';
+import RoomHeader from './components/RoomHeader';
 import SupportScreen from './components/SupportScreen';
 import { hasAnyRail } from './support';
 import { trackChristmasGame, trackProGame, trackSupportOpen } from './funnel';
@@ -57,6 +62,7 @@ import { APP_VERSION } from './version';
 import type {
   AuthoredLanguage,
   ClientConfig,
+  DroppedPlayer,
   ErrorPayload,
   GalleryReadyPayload,
   GameRestartReadyPayload,
@@ -68,6 +74,7 @@ import type {
   ProPackId,
   RevealStartPayload,
   RoundStartPayload,
+  RoomDroppedPayload,
   RoomPack,
   RoundWaitingPayload,
   SupportConfig,
@@ -158,6 +165,9 @@ export default function App() {
   // Nickname of a player lost after the §7 grace window; drives the host's
   // notice banner (spec §12). Only the host's client ever receives the event.
   const [lostPlayer, setLostPlayer] = useState<string | null>(null);
+  // B-43: the players who dropped out of the game under way, as the server
+  // last listed them. Only the host's client ever receives the list.
+  const [dropped, setDropped] = useState<readonly DroppedPlayer[]>([]);
   // Step 132: Home's "you were away too long" line, until the next room.
   const [awayTooLong, setAwayTooLong] = useState(false);
   // B-27 (b): the server's restart notice — 'seated' over a lobby or a round,
@@ -285,6 +295,7 @@ export default function App() {
     const onGameOver = (): void => {
       setGameOver(true);
       setLostPlayer(null);
+      setDropped([]);
       setPhase('end');
     };
     const onGalleryReady = (data: GalleryReadyPayload): void => {
@@ -292,6 +303,9 @@ export default function App() {
     };
     const onPlayerLost = (data: PlayerLostPayload): void => {
       setLostPlayer(data.nickname);
+    };
+    const onRoomDropped = (data: RoomDroppedPayload): void => {
+      setDropped(Array.isArray(data?.players) ? data.players : []);
     };
     const onError = (data: ErrorPayload): void => {
       // Localize via the error code; fall back to the server's message text.
@@ -326,6 +340,7 @@ export default function App() {
       setGameOver(false);
       setGallery(null);
       setLostPlayer(null);
+      setDropped([]);
       setAwayTooLong(!restarted);
       setPhase('home');
     };
@@ -339,6 +354,7 @@ export default function App() {
     socket.on('game:over', onGameOver);
     socket.on('gallery:ready', onGalleryReady);
     socket.on('player:lost', onPlayerLost);
+    socket.on('room:dropped', onRoomDropped);
     socket.on('error', onError);
     return () => {
       socket.off('connect', onConnect);
@@ -351,6 +367,7 @@ export default function App() {
       socket.off('game:over', onGameOver);
       socket.off('gallery:ready', onGalleryReady);
       socket.off('player:lost', onPlayerLost);
+      socket.off('room:dropped', onRoomDropped);
       socket.off('error', onError);
     };
   }, []);
@@ -417,6 +434,10 @@ export default function App() {
     window.location.assign(baseUrl());
   }
 
+  // B-43: this phone's own name, on every screen of the room.
+  const ownName =
+    phase !== 'home' ? lobby?.players.find((p) => p.id === lobby.socketId)?.nickname : undefined;
+
   let body: JSX.Element;
   if (phase === 'end' && lobby) {
     body = (
@@ -469,6 +490,7 @@ export default function App() {
         onJoined={(state) => {
           setAwayTooLong(false);
           setRestart(null);
+          setDropped([]);
           setLobby(state);
           setPhase('lobby');
         }}
@@ -506,6 +528,9 @@ export default function App() {
           </motion.div>
         </AnimatePresence>
       </div>
+      {lobby && ownName && (
+        <RoomHeader nickname={ownName} dropped={lobby.socketId === lobby.hostId ? dropped : []} />
+      )}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed bottom-1 right-1 z-40 rounded bg-white/70 px-1.5 py-0.5 text-[10px] leading-none text-gray-500"

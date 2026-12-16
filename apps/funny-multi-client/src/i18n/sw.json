@@ -194,7 +194,9 @@
   "playerLost": {
     "label": "{{nickname}} ametoka",
     "ignore": "Puuza, endelea na mchezo",
-    "newRoom": "Unda chumba kipya"
+    "newRoom": "Unda chumba kipya",
+    "away": "{{nickname}} — muunganisho umekatika",
+    "bot": "Roboti inacheza badala ya {{nickname}}"
   },
   "footer": {
     "source": "Msimbo chanzo kwenye GitHub",

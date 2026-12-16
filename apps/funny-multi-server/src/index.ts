@@ -27,6 +27,10 @@ import {
   freeDaysOnOffer,
   isValidLanguage,
   joinRoom,
+  keepAway,
+  markAway,
+  markBack,
+  markBot,
   openPaidPack,
   packOnSale,
   removePlayer,
@@ -602,6 +606,13 @@ export async function buildServer({
     io.to(room.code).emit('lobby:update', payload);
   }
 
+  // B-43 (Step 156): the host's list of who dropped out, whole, at each change
+  // and to each new host. A copy, as a page that recovers is sent the packet
+  // as it was.
+  function sendDropped(room: Room): void {
+    io.to(room.hostId).emit('room:dropped', { players: room.dropped.map((d) => ({ ...d })) });
+  }
+
   // ---- T-2.4: disconnect grace window (spec §7, FM-CORE-3) ----------------
   //
   // A dropped socket is not removed at once. It is removed only if the grace
@@ -645,6 +656,10 @@ export async function buildServer({
       // their slot and nickname, which is what the message names.
       const lost = result.room.players.find((p) => p.id === socketId);
       if (lost) io.to(result.room.hostId).emit('player:lost', { nickname: lost.nickname });
+      // B-43: and the list says a bot plays the seat now — sent even unchanged,
+      // as the host it goes to may be new.
+      markBot(result.room, socketId);
+      sendDropped(result.room);
     }
 
     if (!result.deleted) broadcastLobby(result.room);
@@ -677,6 +692,9 @@ export async function buildServer({
       // game's point of view the player never left.
       disconnects.cancel(socket.id);
       fastify.log.info({ socketId: socket.id }, 'socket recovered');
+      // B-43: back inside the wait, so off the host's list.
+      const room = findRoomForSocket(socket.id);
+      if (room && markBack(room, socket.id)) sendDropped(room);
     } else {
       fastify.log.info({ socketId: socket.id }, 'socket connected');
     }
@@ -943,6 +961,8 @@ export async function buildServer({
       recheckCode(room);
       fillEmptySeats(room);
       broadcastLobby(room);
+      // B-43: the last game's bots are gone, and their lines with them.
+      if (keepAway(room)) sendDropped(room);
       startGame(room, io);
     });
 
@@ -975,6 +995,8 @@ export async function buildServer({
       // botifies or removes the player; a lobby waits longer (Step 132).
       const room = findRoomForSocket(socket.id);
       disconnects.schedule(socket.id, room?.phase === 'lobby' ? lobbyGraceMs : disconnectGraceMs);
+      // B-43: in a game the host sees it at once, not only when a bot takes over.
+      if (room && markAway(room, socket.id)) sendDropped(room);
     });
   });
 

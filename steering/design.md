@@ -654,6 +654,11 @@ it, from an older server, as `null` until that `lobby:update`.
 lobby keeps the look its invitation gave the join screen; an ack without it is taken as `null`
 in the same way.
 
+**Amended 2026-12-16 (Step 156, B-43 — the host's list, §6, §8.7):** one event to the host.
+`room:dropped { players: DroppedPlayer[] }`, `DroppedPlayer { id, nickname, state: 'away' |
+'bot' }`, the whole list each time it changes; the server-only `Room.dropped` holds it and is
+never sent otherwise. A client that does not know the event ignores it.
+
 ## 6. Server design — `apps/funny-multi-server`
 
 `game.ts` deltas (everything else per SRC):
@@ -714,6 +719,14 @@ Disconnect handling (T-2.4) follows SRC, with two deltas:
   a lobby leaver is, then `fillEmptySeats` tops the seats up to three. The lobby's page also
   sends `room:leave` on a `pagehide` that is not `persisted`, so a closed or reloaded tab does
   not leave a seat waiting 10 min.
+- **Step 156 (B-43): the host's list of who dropped out** (`rooms.ts` `markAway`, `markBack`,
+  `markBot`, `keepAway`; `sendDropped` in `index.ts`). A person's `disconnect` in a game adds
+  an `away` line; a recovered connection takes it off; `finalizePlayerRemoval`'s botification
+  turns it into `bot` (or adds one, for a player who left) and sends the list to the host even
+  unchanged, as the host may just have been promoted; "one more game" keeps only the `away`
+  lines, as `prepareRestart` drops the last game's bots. Each change makes a new array, and the
+  emit sends a copy, so a packet kept for a page's recovery still says what it said. The lobby
+  keeps no list: its roster shows who is there, and Start removes whoever is away.
 
 **Deploys that do not cut games off (B-27, DD-18), `drain.ts`.** A drain switch, off by
 default, at `${base}internal/drain` (GET status, POST on, DELETE off; each answers
@@ -1102,6 +1115,32 @@ made there would play the pack and on the join screen of a pack room's invitatio
 reads "Funny Multi AI SLOP". The lobby still names the pack beside the host's switch.
 Since B-36 put the packs in every language (§4.4), the tab sits under the title's *reading* end
 (`text-end`): the right of a left-to-right title, the left of an Arabic, Hebrew or Persian one.
+
+### 8.7 The player's name and the host's list (Step 156, B-43)
+
+Owner request 2026-12-16, decisions D3 A and D4 A; every version and pack. `RoomHeader.tsx`,
+drawn by App on every room screen (lobby, round, waiting, reveal, end), is fixed at the top-left,
+physical left in a right-to-left language too, as Home's ♥ is physical right (each line keeps
+left by its right margin; a flex `items-start` would turn right there). It holds:
+
+- **The name chip**, "👤 Ada": this phone's own player, `lobby.players` by `lobby.socketId`,
+  cut with an ellipsis past 45% of the screen's width.
+- **The host's list** of the players who dropped out of the game under way, from the server's
+  `room:dropped` (§6): "⚠️ Bob — connection lost" (`playerLost.away`) while the seat waits, "🤖 A
+  bot plays for Bob" (`playerLost.bot`) once a bot plays it; at most 20rem or 70% of the width
+  wide, wrapping. It sits in a polite live region that is always there, so each line is read out
+  as it comes. Every other phone gets no list; App forgets it at `game:over`, at Home and at the
+  next room. The "Bob exited" notice (`player:lost`) stays as it was.
+
+The screens scroll under it. While it reaches over the screens' column (448 px, `p-6` inside)
+it sets `--room-top` on the root to its bottom edge, else `0px`; every room screen's top padding
+is `max(1.5rem, var(--room-top) + 0.75rem)` (`.room-top` in `index.css`, after the utilities so
+it wins over `p-6`), the round's `max(3rem, …)` so it still clears the timer's mascot
+(`.room-top-round`). It sets `--name-chip-end` to the chip's right edge plus 20 px, and
+TimerBar's bar starts there instead of at the left edge: the mascot, which walks left as time
+runs out, stops beside the name, never over it. A ResizeObserver and the window's resize keep
+both up to date; on a desktop the chip sits in the margin beside the column, which keeps its
+24 px top.
 
 ## 9. i18n (D-2, FM-POOL-2/3/5)
 

@@ -193,7 +193,9 @@
   "playerLost": {
     "label": "{{nickname}} exited",
     "ignore": "Ignore, continue the game",
-    "newRoom": "Create a new room"
+    "newRoom": "Create a new room",
+    "away": "{{nickname}} — connection lost",
+    "bot": "A bot plays for {{nickname}}"
   },
   "footer": {
     "source": "Source on GitHub",

@@ -151,6 +151,7 @@ export {
 export type {
   ClientConfig,
   ClientToServerEvents,
+  DroppedPlayer,
   ErrorCode,
   ErrorPayload,
   GalleryEntry,
@@ -182,6 +183,7 @@ export type {
   RoomStory,
   RoomCreateAck,
   RoomCreatePayload,
+  RoomDroppedPayload,
   RoomJoinAck,
   RoomJoinPayload,
   RoomPhase,

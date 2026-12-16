@@ -31,7 +31,7 @@ export default function WaitingScreen({ waiting, content }: Props) {
   const { t } = useTranslation();
   const hat = content?.kind === 'paid' && content.pack === 'chr26';
   return (
-    <div className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-6 p-6">
+    <div className="room-top mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-6 p-6">
       <WaitingMascot className={hat ? 'h-36 w-32' : 'h-32 w-32'} hat={hat} />
       <h2 className="font-display text-3xl font-semibold text-pink-500">{t('waiting.title')}</h2>
       {/* Keyed on the count so each new submission re-runs the pop — the one

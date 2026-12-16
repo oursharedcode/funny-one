@@ -144,7 +144,7 @@ export default function RevealScreen({ reveal, roomLanguage, defaultLanguage, on
   }, [golden, showsCartoon]);
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-md flex-col gap-6 p-6">
+    <div className="room-top mx-auto flex min-h-screen max-w-md flex-col gap-6 p-6">
       <div className="flex items-start justify-between gap-3">
         <h2 className="font-display text-2xl font-semibold text-pink-500">{t('reveal.title')}</h2>
         <StoryLanguageSwitch value={language} onChange={setLanguage} />

@@ -3,6 +3,10 @@
 // Copied verbatim from SRC/client/src/components/TimerBar.tsx. Carried at
 // T-3.3 rather than T-3.4 (which lists it) because RoundScreen is what puts a
 // 60 s deadline on screen; WaitingScreen has no timer of its own.
+//
+// B-43 (Step 156): the bar starts after the player's name chip (RoomHeader's
+// `--name-chip-end`), so the mascot, walking left as time runs out, stops
+// short of the name instead of covering it.
 
 import { useEffect, useState } from 'react';
 import TimerCharacter from './art/TimerCharacter';
@@ -28,7 +32,10 @@ export default function TimerBar({ deadline, duration }: Props) {
   const panicking = remaining > 0 && remaining < 10_000;
 
   return (
-    <div className="fixed top-0 left-0 right-0 h-2 bg-amber-200 z-10">
+    <div
+      className="fixed top-0 right-0 h-2 bg-amber-200 z-10"
+      style={{ left: 'var(--name-chip-end, 0px)' }}
+    >
       <div className={`h-full ${color}`} style={{ width: `${pct}%` }} />
       <div
         className={`absolute top-2 -translate-x-1/2 ${panicking ? 'timer-panic' : ''}`}

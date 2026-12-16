@@ -10475,6 +10475,65 @@ UTC (21:00 in Sydney); the owner's look on 25 December closes #13.
 ~~RESUME HERE (2026-12-16, after Step 155; #13 committed, push and deploy next).~~ — carried
 into the note below.
 
+## Step 156 (task B-43) — the player's name on every room screen; the host's list of who dropped out (2026-12-16)
+
+**Owner request** (2026-12-16): "In all versions and packages, On a player's screen, Name of the
+player all time visible; In all versions and packages, On the Host screen, show the
+player/players disappeared /disconnected during the current game in the room." **Owner
+decisions** the same day ("Join screen, name top-left, live list, one deploy — go ahead"): D3 A,
+a fixed "👤 Ada" chip at the top-left of every room screen; D4 A, a live list on the host's
+screen; D5 A, two steps (this and Step 157), one deploy by 23 December. B-43's block in
+`steering/tasks.md`; FM-CORE-3 amended; design §5, §6 and §8.7.
+
+**Shipped (committed, not pushed):**
+
+- **Shared:** `DroppedPlayer { id, nickname, state: 'away' | 'bot' }`, `RoomDroppedPayload`,
+  the host-only event `room:dropped`; the server-only `Room.dropped`.
+- **Server** (`rooms.ts`, `index.ts`): `markAway` at a person's `disconnect` in a game,
+  `markBack` at a recovered connection, `markBot` at botification (and for a player who left
+  without a drop first), `keepAway` at "one more game", whose restart drops the last game's
+  bots. `sendDropped` sends the host the whole list, a copy, at each change, and at each
+  botification even unchanged, as the host may just have been promoted. Each change makes a new
+  array, so a packet kept for a page's recovery still says what it said. No list in the lobby.
+- **Client:** `RoomHeader.tsx` on every room screen — the chip, cut with an ellipsis past 45%
+  of the width, and on the host's phone the lines "⚠️ Bob — connection lost" and "🤖 A bot plays
+  for Bob" (`playerLost.away`, `playerLost.bot`; 23 catalogues, en and ru the agent's, 21
+  machine drafts on B-3's pile) in a polite live region that is always there. Fixed top-left,
+  physical left in a right-to-left page. While it reaches over the screens' column it sets
+  `--room-top`, and each room screen starts below it (`.room-top`, `.room-top-round` in
+  `index.css`); `--name-chip-end` starts TimerBar's bar after the chip, so the mascot never
+  walks over the name. App forgets the list at `game:over`, at Home and at the next room.
+- **Readings** (the owner's to overturn): Funny Multi only; only the host sees the list; the
+  "Bob exited" notice stays as it was, with its "Create a new room".
+- Tests: rooms 7 (lines, no lobby list, back, bot, leaver, restart, new arrays), the real-socket
+  disconnect suite 5 (away at once then the bot; back inside the window; nothing to guests;
+  none in the lobby; the promoted host gets the list), game socket 1 (restart clears the bots'
+  lines), RoomHeader 5, App 5 (the chip on every screen and not Home, a joiner's own name, the
+  host's list as last sent, none on a guest's phone, forgotten at game over).
+
+**Checks:** typecheck, lint and format clean. `npm test`: client 848/848, shared, site, Funny
+One and cloudflare green; server 576/577 — `pack.socket.test.ts`'s "ignores a payload that is
+not a boolean" caught a late `lobby:update` from its own setup while other projects held the
+processor; alone, 10/10. A scratch browser check (`.screens/step156-check.mjs` with
+`.screens/step156-server.mjs`, both gitignored: the production build, the real server with a
+15 s game window, the picture stand-in on 5185): **108 checks passed.** A, en at 360 px, three
+phones: the chip on lobby, round, waiting, reveal and end, at the top-left, each screen's first
+line below it, the timer's bar starting after it; Cy's connection cut through a routed
+WebSocket — "Cy — connection lost" on the host's phone at once and on no guest's; Cy back,
+recovered ("socket recovered") and still in the round, the line gone; Bob's page closed — "Bob —
+connection lost", then "A bot plays for Bob" beside the old notice; the list on the waiting
+screen, the reveal and the end screen; the chip still at the top as the end screen scrolls. B,
+ru at 360 px, ta and he at 320: the bot's line in the language, inside the screen; in he the
+chip and the line keep left — the first run found them pushed right by flex `items-start` in a
+right-to-left page, so each line now keeps left by its right margin. C, a 1280 px desktop: the
+chip beside the column, the lobby's 24 px top kept. Screenshots in `.screens/step156/`.
+
+**Noticed, not changed:** in a right-to-left page TimerBar's fill shrinks from the left (the
+page's direction anchors it right) while its mascot walks left (`left: pct%`), so the two part
+during a round; so since SRC. Anchoring the fill left is the owner's call.
+
+**`npm audit`:** 14 moderate, the accepted ids alone; no dependency changed.
+
 **RESUME HERE (2026-12-16, after Step 155; #13 deployed).** B-29 #13 is live: a free Christmas
 room plays the whole pack, every story golden and no pay card, from 24 December 10:00 UTC to 26
 December 12:00 UTC and from 31 December 10:00 UTC to 2 January 12:00 UTC. **Next:** the owner's

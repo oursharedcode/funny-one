@@ -186,7 +186,9 @@
   "playerLost": {
     "label": "{{nickname}} יצא מהמשחק",
     "ignore": "להתעלם ולהמשיך במשחק",
-    "newRoom": "יצירת חדר חדש"
+    "newRoom": "יצירת חדר חדש",
+    "away": "{{nickname}} — החיבור נותק",
+    "bot": "בוט משחק במקום {{nickname}}"
   },
   "footer": {
     "source": "קוד המקור ב-GitHub",

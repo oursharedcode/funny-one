@@ -176,6 +176,9 @@ export interface Room {
   // Server only (B-27, owner decision D8 C): when this game's reveal opened,
   // epoch ms; null before it. A drain waits for the room 10 minutes from it.
   revealedAt: number | null;
+  // Server only (B-43): the players who dropped out of the game under way,
+  // sent to the host as `room:dropped`. Empty in the lobby.
+  dropped: DroppedPlayer[];
 }
 
 // ============================================================================
@@ -513,6 +516,24 @@ export interface PlayerLostPayload {
   nickname: string;
 }
 
+/**
+ * B-43 (Step 156): a player who dropped out of the game under way, as the
+ * host's list names them. 'away' while the seat waits for the lost
+ * connection (65 s); 'bot' once a bot plays the seat, because the wait ran
+ * out or the player left. Someone who comes back inside the wait leaves the
+ * list, and a new game drops the bots' lines.
+ */
+export interface DroppedPlayer {
+  id: string;
+  nickname: string;
+  state: 'away' | 'bot';
+}
+
+// Sent to the host with the whole list each time it changes (B-43).
+export interface RoomDroppedPayload {
+  players: DroppedPlayer[];
+}
+
 // Server stats fetched by the Home screen via stats:get (spec §13, §15, §26).
 export interface StatsPayload {
   // Number of rooms currently open on this server.
@@ -598,6 +619,8 @@ export interface ServerToClientEvents {
   'game:over': () => void;
   // Host-only: a player was lost (botified after the grace window — spec §12).
   'player:lost': (payload: PlayerLostPayload) => void;
+  // Host-only (B-43): the players who dropped out of the game under way.
+  'room:dropped': (payload: RoomDroppedPayload) => void;
   // The shared room gallery — sent to every player after the host shares, and
   // re-sent when a late picture arrives (spec §24).
   'gallery:ready': (payload: GalleryReadyPayload) => void;

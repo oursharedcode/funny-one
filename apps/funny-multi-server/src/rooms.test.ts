@@ -19,6 +19,10 @@ import {
   getRoom,
   isValidLanguage,
   joinRoom,
+  keepAway,
+  markAway,
+  markBack,
+  markBot,
   removePlayer,
   roomCount,
   validateNickname,
@@ -279,5 +283,86 @@ describe('lookup and teardown', () => {
     return new Promise((resolve) => setTimeout(resolve, 30)).then(() => {
       expect(fired).toBe(false);
     });
+  });
+});
+
+// B-43 (Step 156): the host's list of the players who dropped out of a game.
+describe('the dropped list (B-43)', () => {
+  function game(): ReturnType<typeof createRoom> {
+    const room = createRoom('Ada', 'en', 'ada');
+    joinRoom(room.code, 'Bob', 'bob');
+    joinRoom(room.code, 'Cy', 'cy');
+    room.phase = 'playing';
+    return room;
+  }
+
+  it('starts empty, and keeps nothing in the lobby', () => {
+    const room = createRoom('Ada', 'en', 'ada');
+    joinRoom(room.code, 'Bob', 'bob');
+    expect(room.dropped).toEqual([]);
+    expect(markAway(room, 'bob')).toBe(false);
+    expect(room.dropped).toEqual([]);
+  });
+
+  it('names a lost connection once, then the bot that plays the seat', () => {
+    const room = game();
+    expect(markAway(room, 'bob')).toBe(true);
+    expect(markAway(room, 'bob'), 'one line per player').toBe(false);
+    expect(room.dropped).toEqual([{ id: 'bob', nickname: 'Bob', state: 'away' }]);
+
+    removePlayer('bob');
+    expect(markBot(room, 'bob')).toBe(true);
+    expect(markBot(room, 'bob')).toBe(false);
+    expect(room.dropped).toEqual([{ id: 'bob', nickname: 'Bob', state: 'bot' }]);
+  });
+
+  it('takes a player who comes back off the list, but never a bot', () => {
+    const room = game();
+    markAway(room, 'bob');
+    markAway(room, 'cy');
+    expect(markBack(room, 'bob')).toBe(true);
+    expect(room.dropped.map((d) => d.id)).toEqual(['cy']);
+    expect(markBack(room, 'bob')).toBe(false);
+
+    removePlayer('cy');
+    markBot(room, 'cy');
+    expect(markBack(room, 'cy')).toBe(false);
+    expect(room.dropped).toEqual([{ id: 'cy', nickname: 'Cy', state: 'bot' }]);
+  });
+
+  it('lists a player who left without losing a connection first', () => {
+    const room = game();
+    removePlayer('cy');
+    expect(markBot(room, 'cy')).toBe(true);
+    expect(room.dropped).toEqual([{ id: 'cy', nickname: 'Cy', state: 'bot' }]);
+  });
+
+  it('ignores a bot, and a socket in no seat', () => {
+    const room = game();
+    room.players[2] = { ...room.players[2]!, isBot: true };
+    expect(markAway(room, 'cy')).toBe(false);
+    expect(markAway(room, 'ghost')).toBe(false);
+    expect(markBot(room, 'ghost')).toBe(false);
+    expect(room.dropped).toEqual([]);
+  });
+
+  it('drops the bots’ lines for a new game and keeps a seat still waiting', () => {
+    const room = game();
+    markAway(room, 'bob');
+    removePlayer('cy');
+    markBot(room, 'cy');
+    expect(keepAway(room)).toBe(true);
+    expect(room.dropped).toEqual([{ id: 'bob', nickname: 'Bob', state: 'away' }]);
+    expect(keepAway(room), 'nothing more to drop').toBe(false);
+  });
+
+  it('makes a new list at each change, leaving one already sent as it was', () => {
+    const room = game();
+    markAway(room, 'bob');
+    const sent = room.dropped;
+    removePlayer('bob');
+    markBot(room, 'bob');
+    expect(sent).toEqual([{ id: 'bob', nickname: 'Bob', state: 'away' }]);
+    expect(room.dropped).not.toBe(sent);
   });
 });

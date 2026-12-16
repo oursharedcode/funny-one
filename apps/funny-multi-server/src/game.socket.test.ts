@@ -380,4 +380,23 @@ describe('Gate 2 — restart into a second game', () => {
       'bot:1',
     ]);
   });
+
+  it('clears the host’s list of the last game’s bots at "one more game" (B-43)', async () => {
+    const { roomCode, sockets, stopAutoPlay } = await playFullGame(3);
+    stopAutoPlay();
+    const lists: { players: { id: string; nickname: string; state: string }[] }[] = [];
+    sockets[0]!.on('room:dropped', (list: (typeof lists)[number]) => lists.push(list));
+
+    sockets[2]!.emit('room:leave');
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(lists.at(-1)?.players).toEqual([
+      { id: expect.any(String), nickname: 'player2', state: 'bot' },
+    ]);
+
+    const restarted = once<{ roundNumber: number }>(sockets[0]!, 'round:start');
+    sockets[0]!.emit('game:restart');
+    await restarted;
+    expect(lists.at(-1)?.players).toEqual([]);
+    expect(getRoom(roomCode)!.dropped).toEqual([]);
+  });
 });

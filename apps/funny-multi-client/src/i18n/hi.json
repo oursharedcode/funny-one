@@ -194,7 +194,9 @@
   "playerLost": {
     "label": "{{nickname}} खेल से बाहर हो गए",
     "ignore": "अनदेखा करें, खेल जारी रखें",
-    "newRoom": "नया रूम बनाएँ"
+    "newRoom": "नया रूम बनाएँ",
+    "away": "{{nickname}} — कनेक्शन टूट गया",
+    "bot": "{{nickname}} की जगह बॉट खेल रहा है"
   },
   "footer": {
     "source": "GitHub पर सोर्स कोड",

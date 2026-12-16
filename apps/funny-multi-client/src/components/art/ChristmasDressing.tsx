@@ -68,7 +68,11 @@ export function ChristmasLights() {
   );
 }
 
-export function ChristmasPeek() {
+/**
+ * `freeDay` (Step 155, B-29 #13): on 25 December and 1 January the line says
+ * the whole pack is free today, in place of "one Christmas story".
+ */
+export function ChristmasPeek({ freeDay = false }: { freeDay?: boolean }) {
   const { t } = useTranslation();
   const bells = useRef<HTMLAudioElement | null>(null);
   const [taps, setTaps] = useState(0);
@@ -126,7 +130,7 @@ export function ChristmasPeek() {
         </span>
       </button>
       <p className="relative z-10 rounded-full border-2 border-amber-400 bg-green-800 px-4 py-2 text-center font-display font-semibold text-amber-300 shadow">
-        {t('home.christmasLine')}
+        {freeDay ? t('home.freeDay') : t('home.christmasLine')}
       </p>
     </div>
   );

@@ -312,6 +312,20 @@ export function optionsFor(slot: SlotIndex, content: StoryContent): readonly Ans
   after its scene (`endingFor`, an `/exists` hit) and sent with it; any failure leaves
   `ending: null`, and the client shows the ending as the text card a slice story gets.
   `PACK_ROOMS=off` (§11) makes every new room an ordinary one.
+- **Free days** (Step 155, B-29 #13, owner decisions 2026-12-16). A seasonal pack carries
+  `freeDays` — chr26: 2026-12-25 and 2027-01-01 — each held, like FM-PACK-6's dates, through
+  the whole of that day anywhere on Earth: from its midnight in UTC+14 (10:00 UTC the day
+  before) to its end in UTC−12 (noon UTC the day after), 50 hours (`isFreeDay`). A free room's
+  game that starts inside one plays `freeDayContents`: every story `full`, so golden — the whole
+  pack, every ending drawn, "🔔 A Christmas story" over each, the reveal bell on each phone, the
+  downloads naming the edition and leading to its page. Not `paid`, whose footer thanks a buyer
+  there is none of, and no receipt, there being no code. The server's clock decides, at each
+  start (`packFreeDays`, rooms.ts; `PACK_FREE_DAYS` replaces the list, §11). `/config` sends the
+  list as `freeDays` (empty under `PACK_ROOMS=off` and after the free part), and the client
+  reads it against the phone's clock: Home's Christmas line and the lobby's line say "🎁 A
+  holiday gift: the whole Christmas pack is free today" (`home.freeDay`), and the end screen
+  shows no pay card. A paid room keeps its own line; the Android app gets the line and the
+  pack, still without a price.
 - **On the client** (Step 117): the lobby's line and the host's switch; each round's options
   from `optionsFor(slot, content)`; the ending under the scene in the reveal and the gallery —
   a picture for a golden story, a card otherwise (`StoryEnding`); "🔔 A Christmas story" over a
@@ -1217,6 +1231,7 @@ retired by D-6; nothing of it was built.*
 | `DEPLOYER_KOFI_URL` / `DEPLOYER_BMC_URL` | server | support rails (§10.2, D-6(a) as amended 2026-10-17): Ko-fi and Buy Me a Coffee pages |
 | `DEPLOYER_PAYPAL_URL` | server | support rail (§10.2, D-6(a) as amended 2026-12-15, B-42): a PayPal payment link at one set price |
 | `PACK_ROOMS` | server | `off` makes every new room an ordinary one (Step 117, §4.4) — the launch's lever; unset = packs offered |
+| `PACK_FREE_DAYS` | server | the days a free Christmas room plays the whole pack (Step 155, B-29 #13, §4.4): `YYYY-MM-DD` days split by commas or spaces, or `off`; unset = the pack's own `freeDays` (2026-12-25, 2027-01-01); anything else is ignored with a warning at boot |
 | `PACK_ADMIN_SECRET` | server | the owner's admin page's key (Step 124, §4.4): its address is `/admin/<key>`; unset or under 16 characters, there is no page. The VM's `.env` only, never the repository; a new one only moves the page |
 | `PACK_CODE_SECRET` | server | signs and checks the paid codes (Step 122, §4.4); under 16 characters, every code is refused and no pack is on sale (Step 123: `/config` answers `pay: null`). The VM's `.env` only, never the repository: a new one voids every code sold |
 | `RECEIPTS_FILE` | server | the paid codes' receipt log, JSONL (Step 122, §4.4); compose sets `/data/receipts.jsonl` in the stats volume; unset = memory only |

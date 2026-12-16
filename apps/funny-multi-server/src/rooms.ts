@@ -24,11 +24,13 @@ import {
   AUTHORED_LANGUAGES,
   NICKNAME_MAX,
   NICKNAME_MIN,
+  PACKS,
   SEASONAL_PACK_IDS,
   isPackFree,
   isProPackId,
   packForRoom,
   packHasLanguage,
+  parseFreeDays,
   proPackRoom,
   type AuthoredLanguage,
   type SeasonalPackId,
@@ -154,6 +156,29 @@ export function proRoomPack(language: Language, link: unknown): RoomPack | null 
 export function packOnSale(now = Date.now()): SeasonalPackId | null {
   if (process.env.PACK_ROOMS === 'off') return null;
   return SEASONAL_PACK_IDS.find((id) => isPackFree(id, now)) ?? null;
+}
+
+/**
+ * The days a room with seasonal pack `id` plays the whole of it free (B-29
+ * #13, Step 155): `PACK_FREE_DAYS` when it is set and reads as a list of days
+ * (`parseFreeDays`: `YYYY-MM-DD` entries, or `off` for none), otherwise the
+ * pack's own `freeDays`. Read per call, as `PACK_ROOMS` is, so each game's
+ * start checks the date; a value that is no list of days is ignored here and
+ * warned of at boot (index.ts). `PACK_ROOMS=off` leaves none.
+ */
+export function packFreeDays(id: SeasonalPackId): readonly string[] {
+  if (process.env.PACK_ROOMS === 'off') return [];
+  const set = process.env.PACK_FREE_DAYS?.trim();
+  return (set ? parseFreeDays(set) : null) ?? PACKS[id].freeDays;
+}
+
+/**
+ * The free days /config tells the client of (Step 155): the pack on offer's,
+ * or none once every pack's free part is over or under `PACK_ROOMS=off`.
+ */
+export function freeDaysOnOffer(now = Date.now()): readonly string[] {
+  const id = packOnSale(now);
+  return id ? packFreeDays(id) : [];
 }
 
 /**

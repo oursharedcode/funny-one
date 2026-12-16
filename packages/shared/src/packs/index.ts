@@ -63,6 +63,8 @@ export const PACKS: { readonly [P in PackId]: PackConfigOf<P> } = {
     // a month more for a paid code, for Australia's Christmas-in-July parties.
     freeUntil: '2027-07-01',
     paidUntil: '2027-08-01',
+    // B-29 #13 (owner decisions 2026-12-16): Christmas Day and New Year's Day.
+    freeDays: ['2026-12-25', '2027-01-01'],
     prices: { payid: 'A$2.60', sponsors: 'US$2' },
   },
   // B-33 (owner decisions 2026-12-07): free, link only. Every authored
@@ -195,6 +197,43 @@ export function isPackFree(id: SeasonalPackId, now: number): boolean {
   return now < cutoffOf(PACKS[id].freeUntil);
 }
 
+/** A free day's window: the 24 hours of the day plus the 26 between UTC+14 and UTC−12. */
+const FREE_DAY_MS = 50 * 60 * 60 * 1000;
+
+/**
+ * True while one of `days` (`YYYY-MM-DD`) is on somewhere on Earth (B-29 #13,
+ * owner decision D1 A, 2026-12-16): from its midnight in UTC+14, 10:00 UTC the
+ * day before, to its end in UTC−12, `cutoffOf`'s noon UTC the day after — 50
+ * hours, so nobody's holiday ends early, whatever their time zone.
+ */
+export function isFreeDay(days: readonly string[], now: number): boolean {
+  return days.some((day) => {
+    const end = cutoffOf(day);
+    return now >= end - FREE_DAY_MS && now < end;
+  });
+}
+
+/**
+ * A list of free days as an operator writes it (`PACK_FREE_DAYS`, Step 155):
+ * `YYYY-MM-DD` entries split by commas or spaces, or `off` for none. Null
+ * when anything in it is not a real day, so a typo is refused, not ignored.
+ */
+export function parseFreeDays(text: string): string[] | null {
+  const trimmed = text.trim();
+  if (trimmed === 'off') return [];
+  const days = trimmed.split(/[\s,]+/u).filter((day) => day !== '');
+  for (const day of days) {
+    try {
+      cutoffOf(day);
+    } catch {
+      return null;
+    }
+    // Date.parse takes 2026-02-30 as 2 March; a free day must be one as written.
+    if (new Date(`${day}T00:00:00Z`).toISOString().slice(0, 10) !== day) return null;
+  }
+  return days;
+}
+
 /** True while a pack's paid codes work (FM-PACK-6): a month past the free part for chr26. */
 export function isPackPaid(id: SeasonalPackId, now: number): boolean {
   return now < cutoffOf(PACKS[id].paidUntil);
@@ -255,6 +294,16 @@ export function freeGameContents(
     kind: goldenSet.has(i) ? 'full' : 'slice',
     pack,
   }));
+}
+
+/**
+ * The stories of a free game started on a free day (B-29 #13, Step 155): the
+ * whole pack in every story, each one golden — each a free sample, its ending
+ * drawn, its downloads naming the edition and leading to its page — and not
+ * `paid`, whose footer thanks a buyer there is none of.
+ */
+export function freeDayContents(pack: SeasonalPackId, storyCount: number): StoryContent[] {
+  return Array.from({ length: storyCount }, (): StoryContent => ({ kind: 'full', pack }));
 }
 
 // ---------------------------------------------------------------------------

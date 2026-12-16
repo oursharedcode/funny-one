@@ -8,7 +8,7 @@ import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest }
 import fastifyCors from '@fastify/cors';
 import fastifyStatic from '@fastify/static';
 import { Server as SocketIOServer } from 'socket.io';
-import { isPackFree, isSeasonalPackId, normalizeBasePath } from '@funny/shared';
+import { isPackFree, isSeasonalPackId, normalizeBasePath, parseFreeDays } from '@funny/shared';
 import type {
   ClientConfig,
   ClientToServerEvents,
@@ -24,6 +24,7 @@ import {
   createRoom,
   deleteRoom,
   findRoomForSocket,
+  freeDaysOnOffer,
   isValidLanguage,
   joinRoom,
   openPaidPack,
@@ -298,6 +299,13 @@ export async function buildServer({
       'PACK_CODE_SECRET is unset or under 16 characters: every paid code is refused and no pack is on sale',
     );
   }
+  // Step 155: a PACK_FREE_DAYS that is no list of days leaves the pack's own (rooms.ts).
+  const freeDaysSet = process.env.PACK_FREE_DAYS?.trim();
+  if (freeDaysSet && parseFreeDays(freeDaysSet) === null) {
+    fastify.log.warn(
+      'PACK_FREE_DAYS is not a list of YYYY-MM-DD days or "off": each pack keeps its own free days',
+    );
+  }
 
   // Step 123 (B-29): `pay`, the pack on sale and the rail this visitor is
   // offered first (owner decision D2 A) — PayID where geo.ts places their
@@ -310,13 +318,19 @@ export async function buildServer({
   // cache it.
   const config = async (request: FastifyRequest, reply: FastifyReply): Promise<ClientConfig> => {
     reply.header('cache-control', 'no-store');
+    // Step 155 (B-29 #13): the free days, whether or not anything is sold.
+    const freeDays = freeDaysOnOffer();
     const pack = codes.enabled ? packOnSale() : null;
-    if (!pack) return { support, pay: null };
+    if (!pack) return { support, pay: null, freeDays };
     const ip = clientIp(
       { headers: request.headers, address: request.socket.remoteAddress },
       TRUSTED_PROXY_HOPS,
     );
-    return { support, pay: { pack, rail: countryOf?.(ip) === 'AU' ? 'payid' : 'sponsors' } };
+    return {
+      support,
+      pay: { pack, rail: countryOf?.(ip) === 'AU' ? 'payid' : 'sponsors' },
+      freeDays,
+    };
   };
   fastify.get(`${base}config`, config);
   fastify.get(`${base}api/config`, config);

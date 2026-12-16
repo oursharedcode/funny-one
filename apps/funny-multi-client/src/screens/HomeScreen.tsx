@@ -125,6 +125,8 @@ interface Props {
   onProPack?: (pack: ProPackId | null) => void;
   /** Step 134: the pack on sale and the way to give it; null where nothing is sold. */
   gift?: { pack: SeasonalPackId; open: () => void } | null;
+  /** Step 155 (B-29 #13): today a free day, so the Christmas line says the whole pack is free. */
+  freeDay?: boolean;
 }
 
 const NO_SNOW_TOLD = (): void => {};
@@ -138,6 +140,7 @@ export default function HomeScreen({
   onChristmas = NO_SNOW_TOLD,
   onProPack = NO_PACK_TOLD,
   gift = null,
+  freeDay = false,
 }: Props) {
   const { t, i18n } = useTranslation();
 
@@ -362,7 +365,7 @@ export default function HomeScreen({
       {hasAnyRail(support) && <SupportHeart onOpen={onOpenSupport} />}
       <Wordmark tag={lookPack ? { pack: lookPack, text: PACKS[lookPack].tag } : null} />
       <p className="text-center text-gray-700">{t('home.subtitle')}</p>
-      {christmas && <ChristmasPeek />}
+      {christmas && <ChristmasPeek freeDay={freeDay} />}
       {/* Step 134: a gift link brought this visit; the pack card follows below. */}
       {liveCode && giftArrival() && (
         <p

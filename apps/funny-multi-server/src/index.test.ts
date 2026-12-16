@@ -150,6 +150,8 @@ describe('GET /config', () => {
         donateUrl: null,
       },
       pay: null,
+      // The tests' PACK_ROOMS=off leaves no free day (Step 155).
+      freeDays: [],
     });
   });
 
@@ -188,6 +190,7 @@ describe('GET /config', () => {
         donateUrl: DONATE_URL,
       },
       pay: null,
+      freeDays: [],
     });
   });
 
@@ -288,6 +291,39 @@ describe('GET /config', () => {
       } finally {
         vi.useRealTimers();
       }
+    });
+  });
+
+  // Step 155 (B-29 #13): the days the Christmas pack plays whole and free.
+  describe('freeDays', () => {
+    afterEach(() => vi.unstubAllEnvs());
+
+    async function freeDaysOf(packCodeSecret: string | null): Promise<unknown> {
+      built = await buildServer({ logger: false, receiptsFile: null, packCodeSecret });
+      const res = await built.fastify.inject({ method: 'GET', url: '/config' });
+      return res.json<{ freeDays: unknown }>().freeDays;
+    }
+
+    it("names the pack's own days, sold or not", async () => {
+      vi.stubEnv('PACK_ROOMS', 'on');
+      vi.stubEnv('PACK_FREE_DAYS', '');
+      expect(await freeDaysOf('a-test-secret-of-some-length')).toEqual([
+        '2026-12-25',
+        '2027-01-01',
+      ]);
+      await built?.io.close();
+      await built?.fastify.close();
+      expect(await freeDaysOf(null)).toEqual(['2026-12-25', '2027-01-01']);
+    });
+
+    it('names PACK_FREE_DAYS in their place, and none with the rooms off', async () => {
+      vi.stubEnv('PACK_ROOMS', 'on');
+      vi.stubEnv('PACK_FREE_DAYS', '2026-12-16');
+      expect(await freeDaysOf(null)).toEqual(['2026-12-16']);
+      await built?.io.close();
+      await built?.fastify.close();
+      vi.stubEnv('PACK_ROOMS', 'off');
+      expect(await freeDaysOf(null)).toEqual([]);
     });
   });
 

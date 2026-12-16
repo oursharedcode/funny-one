@@ -898,10 +898,11 @@ describe('the pay page (Step 123)', () => {
   const PAYID: PayConfig = { pack: 'chr26', rail: 'payid' };
   const CLOSED = "The pack can't be bought right now. Please come back later.";
 
-  function resolvePay(pay: PayConfig | null): void {
+  function resolvePay(pay: PayConfig | null, freeDays?: unknown): void {
     fetchMock.mockResolvedValueOnce({
       json: () =>
         Promise.resolve({
+          ...(freeDays === undefined ? {} : { freeDays }),
           support: {
             payId: null,
             payIdName: null,
@@ -1018,6 +1019,41 @@ describe('the pay page (Step 123)', () => {
     // A lobby, an end screen and the pay page in one test: past 5 s when the
     // whole repository's suites run at once on a busy machine (Step 125).
   }, 15_000);
+
+  // Step 155 (B-29 #13): the free days come with /config; the phone's clock reads them.
+  it('shows no pay card on a free day', async () => {
+    resolvePay(SPONSORS, ['2026-12-20']);
+    renderInLobby();
+    await act(async () => {});
+    finishChristmasGame();
+    expect(document.querySelector('[data-pay-card]')).toBeNull();
+  }, 15_000);
+
+  it('shows it again once the free day has ended everywhere', async () => {
+    vi.setSystemTime(Date.parse('2026-12-21T12:00:00Z'));
+    resolvePay(SPONSORS, ['2026-12-20']);
+    renderInLobby();
+    await act(async () => {});
+    finishChristmasGame();
+    expect(document.querySelector('[data-pay-card="chr26"]')).not.toBeNull();
+  }, 15_000);
+
+  it('reads a free-day list that is not one of real days as none', async () => {
+    resolvePay(SPONSORS, ['20 December']);
+    renderInLobby();
+    await act(async () => {});
+    finishChristmasGame();
+    expect(document.querySelector('[data-pay-card="chr26"]')).not.toBeNull();
+  });
+
+  it("says on Home's Christmas line that the whole pack is free today", async () => {
+    resolvePay(SPONSORS, ['2026-12-20']);
+    render(<App />);
+    await act(async () => {});
+    expect(
+      screen.getByText('🎁 A holiday gift: the whole Christmas pack is free today'),
+    ).toBeTruthy();
+  });
 
   it('shows no pay card when the server sells nothing', async () => {
     resolvePay(null);

@@ -302,6 +302,40 @@ describe('Christmas stories (Step 117)', () => {
     expect(screen.getByText('🔔 В этой игре одна новогодняя история')).toBeTruthy();
     expect(screen.getByLabelText('Играть с историями «Новый год 2027»')).toBeTruthy();
   });
+
+  // Step 155 (B-29 #13): 25 December and 1 January play the whole pack.
+  it('says on a free day that the whole pack is free today, to host and guest', () => {
+    const FREE = '🎁 A holiday gift: the whole Christmas pack is free today';
+    render(<LobbyScreen lobby={lobbyState({ pack: ON })} onLeave={vi.fn()} freeDay />);
+    expect(screen.getByText(FREE)).toBeTruthy();
+    expect(screen.queryByText(LINE)).toBeNull();
+    cleanup();
+    render(
+      <LobbyScreen
+        lobby={lobbyState({ pack: ON, socketId: 's1', hostId: 's0' })}
+        onLeave={vi.fn()}
+        freeDay
+      />,
+    );
+    expect(screen.getByText(FREE)).toBeTruthy();
+  });
+
+  it('keeps a paid room its own line, and a switched-off room none, on a free day', () => {
+    render(
+      <LobbyScreen lobby={lobbyState({ pack: { ...ON, paid: true } })} onLeave={vi.fn()} freeDay />,
+    );
+    expect(screen.getByText('🔔 Every story in this game is a Christmas story')).toBeTruthy();
+    expect(screen.queryByText(/free today/)).toBeNull();
+    cleanup();
+    render(
+      <LobbyScreen
+        lobby={lobbyState({ pack: OFF, socketId: 's1', hostId: 's0' })}
+        onLeave={vi.fn()}
+        freeDay
+      />,
+    );
+    expect(screen.queryByText(/free today/)).toBeNull();
+  });
 });
 
 // Step 126 (B-29 #2): a Christmas room's box invites friends through the share

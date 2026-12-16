@@ -18,6 +18,8 @@ export default defineConfig({
     // Step 117: every room the suites create is an ordinary one, so the
     // fixtures that pick base options keep working. The pack tests turn packs
     // back on for themselves (vi.stubEnv('PACK_ROOMS', 'on')).
-    env: { PACK_ROOMS: 'off' },
+    // Step 155: and no free day, so a run on 25 December or 1 January plays
+    // the free game the pack tests expect; the free-day tests name their own.
+    env: { PACK_ROOMS: 'off', PACK_FREE_DAYS: 'off' },
   },
 });

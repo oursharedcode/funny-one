@@ -1314,6 +1314,23 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
     picture left out; the button from two pictures up; one footer by room; leaving the screen
     stops the recording; a paid game's video is one export; the count is once per tab. Fitted in
     one step. en and ru the agent's, 21 machine drafts on B-3's pile.
+  - *#13 the whole pack free on the holidays — Step 155, owner decisions 2026-12-16 ("Worldwide
+    window, 25 December and 1 January, show the line, deploy — go ahead"):* D1 A, each free day
+    is honoured through the whole of that day anywhere on Earth — from its midnight in UTC+14
+    (10:00 UTC the day before) to its end in UTC−12 (noon UTC the day after), the window
+    FM-PACK-6's dates already use; D2, **25 December 2026 and 1 January 2027** (the owner's own
+    pick, between the plan's A and C; 7 January not taken); D3 A, one line — "🎁 A Christmas
+    gift: …free today" — on Home's Christmas line and in the lobby in place of "one Christmas
+    story", and no pay card after a game that day; D4 A, deployed on its own right after the
+    step, by 23 December. The 1 January window falls inside the 31 December–1 January freeze
+    (#16), which forbids deploys, not dates already deployed. **Code done 2026-12-16 (Step
+    154):** `PACKS.chr26.freeDays`, `isFreeDay`, `freeDayContents` (every story golden — the
+    agent's reading, the owner's to overturn: a free day's stories are free samples, so their
+    downloads lead to `/x26`; `paid` would thank a buyer there is none of); `PACK_FREE_DAYS`
+    replaces the days; `/config` sends `freeDays`; `home.freeDay` on Home and in the lobby
+    ("holiday" for the plan's "Christmas", since it stands on 1 January too); no pay card.
+    Checked in Chromium, 175 checks, with a control run. *Owed:* commit, push, CI, the deploy by
+    23 December; the owner's look on 25 December.
 - **B-29a** A Southern-Hemisphere summer edition for Australia and Brazil (owner decision
   2026-11-05, D5 under B-29): Christmas in summer — the beach and the barbecue that chr26 had
   until the owner's ru edit of 2026-11-05 are its seed. An edition of its own beside chr26, not

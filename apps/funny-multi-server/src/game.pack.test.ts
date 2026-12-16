@@ -44,7 +44,15 @@ vi.mock('./image.js', () => {
   };
 });
 
-import { __resetRoomsForTest, createRoom, joinRoom, packOffer, packOnSale } from './rooms.js';
+import {
+  __resetRoomsForTest,
+  createRoom,
+  freeDaysOnOffer,
+  joinRoom,
+  packFreeDays,
+  packOffer,
+  packOnSale,
+} from './rooms.js';
 import {
   ROUNDS,
   buildGallery,
@@ -200,6 +208,106 @@ describe('a free game’s stories (owner decision 1C)', () => {
     prepareRestart(room, 's0');
     startGame(room, io);
     expect(kinds(room).filter((k) => k === 'full')).toHaveLength(1);
+  });
+});
+
+describe('a free day’s game (B-29 #13, Step 155)', () => {
+  // Christmas Day 2026, at noon UTC.
+  const CHRISTMAS = Date.parse('2026-12-25T12:00:00Z');
+
+  function onTheDay(at: number): void {
+    vi.useFakeTimers();
+    vi.setSystemTime(at);
+  }
+
+  it("names the pack's own days unless PACK_FREE_DAYS replaces them", () => {
+    vi.stubEnv('PACK_FREE_DAYS', '');
+    expect(packFreeDays('chr26')).toEqual(['2026-12-25', '2027-01-01']);
+    vi.stubEnv('PACK_FREE_DAYS', '2026-12-16');
+    expect(packFreeDays('chr26')).toEqual(['2026-12-16']);
+    vi.stubEnv('PACK_FREE_DAYS', 'off');
+    expect(packFreeDays('chr26')).toEqual([]);
+    // A typo is no list: the pack's own stand (index.ts warns at boot).
+    vi.stubEnv('PACK_FREE_DAYS', '25 December');
+    expect(packFreeDays('chr26')).toEqual(['2026-12-25', '2027-01-01']);
+    vi.stubEnv('PACK_ROOMS', 'off');
+    expect(packFreeDays('chr26')).toEqual([]);
+  });
+
+  it('tells /config the days while the pack is offered, and none after or with rooms off', () => {
+    vi.stubEnv('PACK_FREE_DAYS', '');
+    expect(freeDaysOnOffer(CHRISTMAS)).toEqual(['2026-12-25', '2027-01-01']);
+    expect(freeDaysOnOffer(FREE_CUTOFF)).toEqual([]);
+    vi.stubEnv('PACK_ROOMS', 'off');
+    expect(freeDaysOnOffer(CHRISTMAS)).toEqual([]);
+  });
+
+  for (const n of [3, 5, 7]) {
+    it(`makes every one of ${n} stories golden on Christmas Day`, () => {
+      vi.stubEnv('PACK_FREE_DAYS', '');
+      onTheDay(CHRISTMAS);
+      const room = makeRoom(n);
+      startGame(room, makeIo().io);
+      expect(kinds(room)).toEqual(Array.from({ length: n }, () => 'full'));
+      expect(room.stories.every((story) => isGolden(story.content))).toBe(true);
+      // No code, so no paid game and no receipt to keep.
+      expect(room.paidGame).toBeNull();
+    });
+  }
+
+  it('holds the day from 10:00 UTC the day before to noon UTC the day after', () => {
+    vi.stubEnv('PACK_FREE_DAYS', '');
+    const golden = (at: number): number => {
+      onTheDay(at);
+      const room = makeRoom(4);
+      startGame(room, makeIo().io);
+      return kinds(room).filter((k) => k === 'full').length;
+    };
+    expect(golden(Date.parse('2026-12-24T09:59:00Z'))).toBe(1);
+    expect(golden(Date.parse('2026-12-24T10:00:00Z'))).toBe(4);
+    expect(golden(Date.parse('2026-12-26T11:59:00Z'))).toBe(4);
+    expect(golden(Date.parse('2026-12-26T12:00:00Z'))).toBe(1);
+    expect(golden(Date.parse('2027-01-01T00:00:00Z'))).toBe(4);
+    expect(golden(Date.parse('2027-01-03T00:00:00Z'))).toBe(1);
+  });
+
+  it('decides at each start: a lobby opened the day before plays the day', () => {
+    vi.stubEnv('PACK_FREE_DAYS', '');
+    onTheDay(Date.parse('2026-12-24T09:00:00Z'));
+    const room = makeRoom(3);
+    vi.setSystemTime(Date.parse('2026-12-24T10:30:00Z'));
+    startGame(room, makeIo().io);
+    expect(kinds(room)).toEqual(['full', 'full', 'full']);
+  });
+
+  it('plays the base pools on the day when the host switched the pack off', () => {
+    vi.stubEnv('PACK_FREE_DAYS', '');
+    onTheDay(CHRISTMAS);
+    const room = makeRoom(3);
+    room.pack = { id: 'chr26', on: false, paid: false };
+    startGame(room, makeIo().io);
+    expect(kinds(room)).toEqual(['base', 'base', 'base']);
+  });
+
+  it('offers an ar, he or fa room nothing on the day either', () => {
+    vi.stubEnv('PACK_FREE_DAYS', '');
+    onTheDay(CHRISTMAS);
+    const room = makeRoom(3, 'he');
+    startGame(room, makeIo().io);
+    expect(kinds(room)).toEqual(['base', 'base', 'base']);
+  });
+
+  it('reveals every story golden, in the players’ order', () => {
+    vi.stubEnv('PACK_FREE_DAYS', '');
+    onTheDay(CHRISTMAS);
+    const room = makeRoom(3);
+    const { io } = makeIo();
+    startGame(room, io);
+    playThrough(room, io);
+    expect(room.phase).toBe('reveal');
+    const gallery = buildGallery(room);
+    expect(gallery.entries.map((e) => e.nickname)).toEqual(room.players.map((p) => p.nickname));
+    expect(gallery.entries.every((e) => e.content && isGolden(e.content))).toBe(true);
   });
 });
 

@@ -10373,6 +10373,9 @@ paid. **B-42 closed** (block in `steering/tasks-done.md`; ACCEPTANCE's Part D re
 ~~RESUME HERE (2026-12-16, after Step 153; B-42 deployed, D7 owed).~~ — carried into the note
 below.
 
+~~RESUME HERE (2026-12-16, after Step 153; B-42 closed and deployed).~~ — carried into the
+note below.
+
 ## Step 154 (audit) — `npm audit fix`, lockfile only: semver, and `ws` no longer accepted (2026-12-16)
 
 **Found** at Step 155's gates: `npm audit` at 17 (15 moderate, 2 high), one over Step 137's
@@ -10394,12 +10397,78 @@ GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4, i18next GHSA-6jcc-5g8w-32mx, all ac
 
 **Gates** on the working tree, Step 155 in it (as Step 137): see Step 155's checks.
 
-**RESUME HERE (2026-12-16, after Step 153; B-42 closed and deployed).** The PayPal button is
-live on both Support sheets, opening the fixed US$20 payment link, and the owner's D7 passed.
-**Next:** the next open task from `steering/tasks.md`, proposed at /morning. No deploys 24–26
-December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** the BMC link (and,
-if wanted, the PayPal link) on `oursharedcode.com` and the books pages, in that project's
-session; the real US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader
-confirmation before 1 Feb 2027. Never press "Set Up Payouts" in BMC studio: it undoes B-40.
-Full `npm test` runs time out while other projects hold the processor: rerun the failed files
-alone before calling a failure real.
+## Step 155 (task B-29, #13) — the whole Christmas pack free on 25 December and 1 January (2026-12-16)
+
+**Owner decisions** (2026-12-16, `/morning`: "Worldwide window, 25 December and 1 January, show
+the line, deploy — go ahead"): D1 A, each free day held through the whole of that day anywhere on
+Earth; D2, 25 December 2026 and 1 January 2027 (7 January not taken); D3 A, one line on Home and
+in the lobby, and no pay card that day; D4 A, deployed on its own right after the step, by 23
+December. Recorded in B-29's block (#13); FM-PACK-4 amended; design §4.4 "Free days" and §11.
+
+**Shipped (not yet committed):**
+
+- **Shared** (`packs/`): `PACKS.chr26.freeDays` = `['2026-12-25', '2027-01-01']`;
+  `isFreeDay(days, now)` — from a day's midnight in UTC+14 (10:00 UTC the day before) to
+  `cutoffOf`'s noon UTC the day after, 50 hours; `parseFreeDays` for an operator's list (commas
+  or spaces, `off` for none, null on anything that is not a real day — 2027-02-30 included);
+  `freeDayContents`, every story `full`. `ClientConfig.freeDays`.
+- **Server:** `contentsFor` (game.ts) plays `freeDayContents` for a free room's game that starts
+  on a free day — so every story golden, every ending drawn, no receipt (no code). A paid room
+  is unchanged. `packFreeDays` (rooms.ts) reads `PACK_FREE_DAYS` per call, as `PACK_ROOMS` is
+  read, else the pack's own; `/config` and `/api/config` send `freeDays` (`freeDaysOnOffer`:
+  empty under `PACK_ROOMS=off` and after the free part), whether or not anything is on sale. A
+  `PACK_FREE_DAYS` that is no list of days is ignored, with a warning at boot.
+- **Client:** App keeps `/config`'s list and reads it against the phone's clock at every
+  render. Home's green Christmas line and the lobby's line (not a paid room's) say
+  `home.freeDay` — en "🎁 A holiday gift: the whole Christmas pack is free today", ru
+  «🎁 Праздничный подарок: сегодня весь новогодний набор бесплатно»; "holiday" in place of the
+  plan's "Christmas", the line standing on 1 January too. The end screen shows no pay card. 23
+  catalogues (the key test wants every language): en and ru the agent's, 21 machine drafts on
+  B-3's pile.
+- **Golden, not `paid`** — the agent's reading, the owner's to overturn: a free day's story is
+  a free sample, so "🔔 A Christmas story" over each, the reveal bell on each phone, and the
+  downloads' footer naming the edition and leading to `/x26`; `paid` would print the buyer's
+  thank-you on a gift's pictures.
+- Tests: shared — the window's edges, both days, nothing between them, the list parser, the
+  contents; server — every story golden on Christmas Day at 3, 5 and 7 players, the window
+  decided at each start (a lobby opened the day before plays the day), the switch off and a
+  he room still base, the gallery all golden in the players' order, `packFreeDays` and
+  `/config`'s `freeDays`; client — the lobby's line for host and guest, a paid room's own line,
+  Home's line in en and ru, no pay card on a free day and the card back once it has ended
+  everywhere, a malformed list read as none. The server's vitest config sets
+  `PACK_FREE_DAYS=off`, so a run on 25 December or 1 January still plays the free game the
+  older pack tests expect.
+
+**Checks:** typecheck, lint and format clean (Prettier rewrapped three test files). `npm test`:
+the full run failed 2 tests, both App.test's first two, by timeout (6.5 s and 5.1 s against
+5 s) while other projects held the processor; App.test alone then passed 80/80, and the
+touched files earlier 295/295 (client), 73/73 (server), 527/527 (shared). After Step 154's
+lockfile, a second full run failed 76 tests in 8 of Funny Multi's client files and 5 of Funny
+One's (untouched here), the processor at 70%: one timeout in a file with fake timers takes the
+rest of it down ("Unable to find … textbox"). Alone, every one passed — Funny One's 8/8,
+RoomGallery 53/53, HomeScreen 78/78, RoundScreen 38/38, App.test 80/80 on its second run (its
+first 79/80, the pay link's first test at 5.9 s). Server 564/564, shared, site and
+cloudflare green in both full runs. A scratch browser
+check (`.screens/step155-check.mjs`, gitignored) against the production build, the server on
+3000 and the picture Worker stand-in on 5185: **175 checks passed.** A,
+`PACK_FREE_DAYS=2026-12-16` with a code secret set: `/config` and `/api/config` name the day,
+the pack on sale; Home's line in all 20 pack languages at 320 px, inside the screen, the page
+never wider; the lobby's line in en and ru; a game with two bots — round 0 `full`, the gallery
+three golden stories, three pictures and three drawn endings, "🔔 A Christmas story" on the
+reveal, **no pay card**. B, the control, `PACK_FREE_DAYS=off`: no days, Home's "one Christmas
+story", one golden story and the slice, one drawn ending, **the pay card shown**.
+
+**`npm audit`:** 14 moderate, the accepted ids alone, after Step 154 (audit) below — run on
+the working tree with this step in it; the full run before it found the new semver advisory.
+
+**RESUME HERE (2026-12-16, after Step 155; #13 committed, push and deploy next).** B-29 #13
+— the whole Christmas pack free on 25 December and 1 January, anywhere on Earth — is committed
+after Step 154's lockfile fix (semver; `ws` no longer an accepted id). **Next:** push, CI, the
+deploy (D4 A) with `deploy/ship.sh` by 23 December — no `.env` change, the days are the pack's
+own; then `/config`'s `freeDays` seen live, and the owner's look on 25 December. No deploys
+24–26 December, 31 December–1 January or 6–7 January (#16). **Owed, the owner's:** the PayPal
+and Ko-fi links on `oursharedcode.com` and the books pages, in that project's session; the real
+US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader confirmation before
+1 Feb 2027. Never press "Set Up Payouts" in BMC studio: it undoes B-40. Full `npm test` runs time
+out while other projects hold the processor: rerun the failed files alone before calling a
+failure real.

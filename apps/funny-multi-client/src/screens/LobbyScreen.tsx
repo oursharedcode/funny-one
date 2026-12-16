@@ -68,9 +68,14 @@ import {
 interface Props {
   lobby: LobbyState;
   onLeave: () => void;
+  /**
+   * Step 155 (B-29 #13): today a free day, so a free Christmas room's line
+   * says the whole pack is free today, not "one Christmas story".
+   */
+  freeDay?: boolean;
 }
 
-export default function LobbyScreen({ lobby, onLeave }: Props) {
+export default function LobbyScreen({ lobby, onLeave, freeDay = false }: Props) {
   const { t, i18n } = useTranslation();
   const [copied, setCopied] = useState(false);
   const [inviteCopied, setInviteCopied] = useState(false);
@@ -225,7 +230,11 @@ export default function LobbyScreen({ lobby, onLeave }: Props) {
         <div className="flex flex-col gap-2 rounded border border-amber-300 bg-white p-3">
           {christmasPack.on && (
             <p className="text-center font-semibold text-pink-600" role="status">
-              {christmasPack.paid ? t('lobby.christmasPaid') : t('lobby.christmasOn')}
+              {christmasPack.paid
+                ? t('lobby.christmasPaid')
+                : freeDay
+                  ? t('home.freeDay')
+                  : t('lobby.christmasOn')}
             </p>
           )}
           {isHost && (

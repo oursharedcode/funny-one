@@ -246,7 +246,9 @@ Packs — a second set of the seven pools a room can play with (B-29, DD-16, des
   story takes the pack's when, why and ending only, its picture slots staying on the base pools
   (the ending shown as a text card); a free game's **one golden story**, whatever the number of
   players (owner, 2026-11-25; two from 2026-11-21 to then), picked at random and revealed last, and every story of a paid room
-  take the pack in every slot. The slice never touches a picture slot.
+  take the pack in every slot. The slice never touches a picture slot. *Amended 2026-12-16
+  (owner, B-29 #13): on a pack's free days — chr26: 25 December 2026 and 1 January 2027, each
+  anywhere on Earth — every story of a free game is golden, and no pay card follows it.*
 - **FM-PACK-5 (MUST)** A pack is offered only in the languages it names (chr26: 20, every
   authored language but ar, he and fa). Its display texts are **local glosses, not
   translations** — the local gift-bringer and dishes — written for each slot under FM-POOL-3/4;

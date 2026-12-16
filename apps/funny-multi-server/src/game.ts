@@ -72,7 +72,9 @@ import {
   QUESTIONS,
   SLOT_COUNT,
   drawsEnding,
+  freeDayContents,
   freeGameContents,
+  isFreeDay,
   isGolden,
   isPackFree,
   isPackPaid,
@@ -105,6 +107,7 @@ import type {
 import { buildAftermathPrompt, buildPrompt } from './prompt.js';
 import { ImageCapReachedError, generateImage } from './image.js';
 import type { ReceiptInput } from './receipts.js';
+import { packFreeDays } from './rooms.js';
 
 // One round per pool slot. Tied to the shared schema rather than restated, so
 // adding a slot cannot silently leave a round unplayed.
@@ -145,6 +148,10 @@ function optionIdsFor(slot: SlotIndex, content: StoryContent): ReadonlySet<Optio
  *
  * B-33: a professional pack's room plays the whole pack in every story while
  * its switch is on — free and undated, nothing golden, every ending drawn.
+ *
+ * B-29 #13 (Step 155): a free room's game that starts on a free day — 25
+ * December or 1 January anywhere on Earth (`packFreeDays`, `isFreeDay`) —
+ * plays the whole pack too, every story golden.
  */
 function contentsFor(room: Room): StoryContent[] {
   const pack = room.pack;
@@ -157,7 +164,9 @@ function contentsFor(room: Room): StoryContent[] {
     return paidGameContents(pack.id, room.players.length);
   }
   if (isPackFree(pack.id, now)) {
-    return freeGameContents(pack.id, room.players.length);
+    return isFreeDay(packFreeDays(pack.id), now)
+      ? freeDayContents(pack.id, room.players.length)
+      : freeGameContents(pack.id, room.players.length);
   }
   return room.players.map(() => BASE_CONTENT);
 }

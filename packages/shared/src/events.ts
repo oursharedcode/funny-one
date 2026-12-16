@@ -346,6 +346,15 @@ export interface PayConfig {
 export interface ClientConfig {
   support: SupportConfig;
   pay: PayConfig | null;
+  /**
+   * B-29 #13 (Step 155): the days, `YYYY-MM-DD`, a room with the Christmas
+   * pack switched on plays the whole of it free (`isFreeDay`) — the pack's
+   * `freeDays` or the server's `PACK_FREE_DAYS`; empty under `PACK_ROOMS=off`
+   * and once the free part is over. The client shows the day's line and no pay
+   * card; the server, whose clock decides, plays the game. Absent from a
+   * server older than Step 155.
+   */
+  freeDays?: readonly string[];
 }
 
 /**

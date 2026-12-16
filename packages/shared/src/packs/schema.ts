@@ -111,6 +111,13 @@ export interface SeasonalPackConfig extends PackConfigBase {
   /** The last day a paid code works, `YYYY-MM-DD`, honoured the same way. */
   readonly paidUntil: string;
   /**
+   * The holidays a free room plays the whole pack, `YYYY-MM-DD` (B-29 #13,
+   * Step 155): every story of a game started on one is golden, and no pay
+   * card follows it. Each honoured through the whole of that day anywhere on
+   * Earth (`isFreeDay`). The server's `PACK_FREE_DAYS` can replace the list.
+   */
+  readonly freeDays: readonly string[];
+  /**
    * The price on each rail, written the same in every language (Step 123,
    * owner decision D3 A): what the buyer is charged and never a conversion —
    * Australian dollars by PayID, and the US dollars GitHub charges for the

@@ -75,9 +75,11 @@ import type {
 import {
   BASE_CONTENT,
   SLOT_COUNT,
+  isFreeDay,
   isGolden,
   isPackFree,
   isProPackId,
+  parseFreeDays,
   seatBotNumber,
 } from '@funny/shared';
 
@@ -192,6 +194,11 @@ export default function App() {
     const linked = payLinkPack();
     return linked ? { pack: linked, door: 'link' } : null;
   });
+  // Step 155 (B-29 #13): the days the Christmas pack plays whole and free,
+  // from the same fetch — none until it answers or when it fails. Read against
+  // this phone's clock at every render, for the day's line and no pay card.
+  const [freeDays, setFreeDays] = useState<readonly string[]>([]);
+  const freeDay = isFreeDay(freeDays, Date.now());
 
   function closePayPage(): void {
     setPayPage(null);
@@ -226,6 +233,9 @@ export default function App() {
         if (cancelled) return;
         if (data?.support) setSupport(data.support);
         setPay(data?.pay ?? null);
+        // A list that is not one of real days is none.
+        const days = Array.isArray(data?.freeDays) ? data.freeDays.join(' ') : '';
+        setFreeDays(parseFreeDays(days) ?? []);
       })
       .catch(() => {
         // No config route reachable — leave support at null; nothing is on sale.
@@ -419,6 +429,7 @@ export default function App() {
         onOpenSupport={openSupport}
         pay={pay ?? null}
         onOpenPay={(pack) => setPayPage({ pack, door: 'card' })}
+        freeDay={freeDay}
       />
     );
   } else if (phase === 'reveal' && reveal && lobby) {
@@ -449,6 +460,7 @@ export default function App() {
           setLobby(null);
           setPhase('home');
         }}
+        freeDay={freeDay}
       />
     );
   } else {
@@ -470,6 +482,7 @@ export default function App() {
             ? { pack: pay.pack, open: () => setPayPage({ pack: pay.pack, door: 'home' }) }
             : null
         }
+        freeDay={freeDay}
       />
     );
   }

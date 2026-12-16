@@ -43,13 +43,16 @@ import {
   PACK_TEXTS,
   cutoffOf,
   drawsEnding,
+  freeDayContents,
   freeGameContents,
+  isFreeDay,
   isGolden,
   isPackFree,
   isSeasonalContent,
   optionTexts,
   optionsFor,
   packForRoom,
+  parseFreeDays,
   proGameContents,
   proPackRoom,
 } from './index.js';
@@ -429,6 +432,68 @@ describe('the dates (FM-PACK-6)', () => {
     expect(isPackFree('chr26', Date.parse('2026-11-29T00:00:00Z'))).toBe(true);
     expect(isPackFree('chr26', cutoff - 1)).toBe(true);
     expect(isPackFree('chr26', cutoff)).toBe(false);
+  });
+});
+
+describe('the free days (B-29 #13, Step 155)', () => {
+  it("names chr26's: Christmas Day 2026 and New Year's Day 2027 (owner, 2026-12-16)", () => {
+    expect(PACKS.chr26.freeDays).toEqual(['2026-12-25', '2027-01-01']);
+  });
+
+  it('keeps each inside the free part, so a free room is still offered the pack', () => {
+    for (const day of PACKS.chr26.freeDays) {
+      expect(isPackFree('chr26', cutoffOf(day) - 1), day).toBe(true);
+    }
+  });
+
+  it('holds a day from its midnight in UTC+14 to its end in UTC−12', () => {
+    const days = ['2026-12-25'];
+    expect(isFreeDay(days, Date.parse('2026-12-24T09:59:59.999Z'))).toBe(false);
+    expect(isFreeDay(days, Date.parse('2026-12-24T10:00:00Z'))).toBe(true);
+    expect(isFreeDay(days, Date.parse('2026-12-25T12:00:00Z'))).toBe(true);
+    expect(isFreeDay(days, Date.parse('2026-12-26T11:59:59.999Z'))).toBe(true);
+    expect(isFreeDay(days, Date.parse('2026-12-26T12:00:00Z'))).toBe(false);
+  });
+
+  it('holds both of chr26 and nothing between them', () => {
+    const days = PACKS.chr26.freeDays;
+    expect(isFreeDay(days, Date.parse('2026-12-28T00:00:00Z'))).toBe(false);
+    expect(isFreeDay(days, Date.parse('2026-12-31T09:59:59Z'))).toBe(false);
+    expect(isFreeDay(days, Date.parse('2026-12-31T10:00:00Z'))).toBe(true);
+    expect(isFreeDay(days, Date.parse('2027-01-02T11:59:59Z'))).toBe(true);
+    expect(isFreeDay(days, Date.parse('2027-01-02T12:00:00Z'))).toBe(false);
+    expect(isFreeDay(days, Date.parse('2026-12-16T00:00:00Z'))).toBe(false);
+  });
+
+  it('holds no day for an empty list', () => {
+    expect(isFreeDay([], Date.parse('2026-12-25T12:00:00Z'))).toBe(false);
+  });
+
+  it("reads an operator's list, split by commas or spaces, and off as none", () => {
+    expect(parseFreeDays('2026-12-25,2027-01-01')).toEqual(['2026-12-25', '2027-01-01']);
+    expect(parseFreeDays(' 2026-12-16 , 2026-12-25 ')).toEqual(['2026-12-16', '2026-12-25']);
+    expect(parseFreeDays('2026-12-16 2026-12-17')).toEqual(['2026-12-16', '2026-12-17']);
+    expect(parseFreeDays('off')).toEqual([]);
+    expect(parseFreeDays('')).toEqual([]);
+  });
+
+  it('refuses a list with anything but real days in it', () => {
+    expect(parseFreeDays('2026-12-25,25 Dec')).toBeNull();
+    expect(parseFreeDays('2026-12-5')).toBeNull();
+    expect(parseFreeDays('2027-02-30')).toBeNull();
+    expect(parseFreeDays('yes')).toBeNull();
+  });
+
+  it("makes every story of a free day's game golden, the whole pack in every slot", () => {
+    for (const n of [3, 5, 7]) {
+      const contents = freeDayContents('chr26', n);
+      expect(contents).toHaveLength(n);
+      for (const content of contents) {
+        expect(content).toEqual({ kind: 'full', pack: 'chr26' });
+        expect(isGolden(content)).toBe(true);
+        expect(drawsEnding(content)).toBe(true);
+      }
+    }
   });
 });
 

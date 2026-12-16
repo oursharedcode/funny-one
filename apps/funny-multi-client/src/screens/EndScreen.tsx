@@ -33,6 +33,10 @@
 // the host's switch off, or in a room whose language has no pack (ar, he, fa
 // — such a room was offered none). The price is the one the server's rail for
 // this visitor charges.
+//
+// Step 155 (B-29 #13): and not on a free day — 25 December or 1 January
+// anywhere on Earth — whose games play the whole pack: the card's "you just
+// saw one Christmas story" would be untrue.
 
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -67,6 +71,8 @@ interface Props {
   // or null; and the pay card's button, which opens the pay page.
   pay?: PayConfig | null;
   onOpenPay?: (pack: SeasonalPackId) => void;
+  /** Step 155 (B-29 #13): today a free day, whose games had the whole pack: no pay card. */
+  freeDay?: boolean;
 }
 
 export default function EndScreen({
@@ -78,6 +84,7 @@ export default function EndScreen({
   onOpenSupport = () => {},
   pay = null,
   onOpenPay = () => {},
+  freeDay = false,
 }: Props) {
   const { t, i18n } = useTranslation();
 
@@ -97,6 +104,7 @@ export default function EndScreen({
     roomPack?.on &&
     !roomPack.paid &&
     pay.pack === roomPack.id &&
+    !freeDay &&
     !isStoreShell() &&
     readPackCode() === null
       ? pay

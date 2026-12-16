@@ -127,6 +127,7 @@ function renderEnd(props: {
   onOpenSupport?: () => void;
   pay?: PayConfig | null;
   onOpenPay?: (pack: PackId) => void;
+  freeDay?: boolean;
 }) {
   return render(
     <EndScreen
@@ -138,6 +139,7 @@ function renderEnd(props: {
       onOpenSupport={props.onOpenSupport}
       pay={props.pay}
       onOpenPay={props.onOpenPay}
+      freeDay={props.freeDay}
     />,
   );
 }
@@ -526,6 +528,13 @@ describe('the pay card (Step 123)', () => {
   it('is not shown in a room whose language has no pack', async () => {
     await i18n.changeLanguage('ar');
     renderEnd({ lobby: lobby({ language: 'ar', myLanguage: 'ar', pack: null }), pay: SPONSORS });
+    expect(document.querySelector('[data-pay-card]')).toBeNull();
+    expect(trackPayCard).not.toHaveBeenCalled();
+  });
+
+  it('is not shown, or counted, on a free day, whose game had the whole pack (Step 155)', () => {
+    renderEnd({ lobby: lobby({ pack: ON }), pay: SPONSORS, freeDay: true });
+    expect(screen.queryByText(CARD)).toBeNull();
     expect(document.querySelector('[data-pay-card]')).toBeNull();
     expect(trackPayCard).not.toHaveBeenCalled();
   });

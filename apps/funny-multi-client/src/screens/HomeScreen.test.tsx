@@ -812,6 +812,21 @@ describe('the Christmas dressing (B-29, 2026-11-26)', () => {
     expect(screen.queryByText(/🔔/)).toBeNull();
   });
 
+  // Step 155 (B-29 #13): App tells Home when today is a free day.
+  it('says on a free day that the whole pack is free today', async () => {
+    at('2026-12-25T10:00:00Z');
+    render(<HomeScreen onJoined={vi.fn()} freeDay />);
+    expect(
+      screen.getByText('🎁 A holiday gift: the whole Christmas pack is free today'),
+    ).toBeTruthy();
+    expect(screen.queryByText(LINE)).toBeNull();
+    expect(screen.getByRole('button', { name: PEEK })).toBeTruthy();
+    await chooseContentLanguage('ru');
+    expect(
+      screen.getByText('🎁 Праздничный подарок: сегодня весь новогодний набор бесплатно'),
+    ).toBeTruthy();
+  });
+
   it('is gone once the free part has ended', () => {
     at('2027-07-03T00:00:00Z');
     const { onChristmas } = renderHome();

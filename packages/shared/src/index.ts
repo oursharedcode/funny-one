@@ -91,7 +91,9 @@ export {
   REFUND_POLICY_VERSION,
   cutoffOf,
   drawsEnding,
+  freeDayContents,
   freeGameContents,
+  isFreeDay,
   isGolden,
   isPackFree,
   isPackPaid,
@@ -101,6 +103,7 @@ export {
   packForRoom,
   packHasLanguage,
   paidGameContents,
+  parseFreeDays,
   proGameContents,
   proPackRoom,
 } from './packs/index.js';

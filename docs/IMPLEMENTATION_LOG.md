@@ -10887,7 +10887,14 @@ Friday's "three campaigns stopped" is two.
 **Gates:** no code. This step's tracked files are this log and `steering/tasks.md`, which Prettier
 does not read; the gates ran on this same tree for Step 158.
 
-**RESUME HERE (2026-12-21, after Step 160; committed, the push next).** B-44, the Christmas
+**Pushed 2026-12-21** on the owner's "ok": `590cbd9`; CI green (run 50802775004, `build`). No
+deploy: nothing in it is served.
+
+~~RESUME HERE (2026-12-21, after Step 160; committed, the push next).~~ — carried into the note
+below.
+
+**RESUME HERE (2026-12-21, after Step 160; pushed, CI green).** Step 160 is `590cbd9`. B-44, the
+Christmas
 campaign, is open. Two paid campaigns run, each with its own hard stop: Reddit "FF Xmas 2026"
 (A$56 lifetime, ends Friday 25 December 18:00 Sydney) and Google "FF Xmas 2026 Search AU" (A$70
 campaign total, ends at midnight on the 25th). Meta is cancelled (owner) and its A$63 is unspent.

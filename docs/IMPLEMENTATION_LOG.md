@@ -10798,16 +10798,107 @@ same tree for Step 158, above.
 ~~RESUME HERE (2026-12-21, after Step 159; Steps 158 and 159 committed, the push next).~~ —
 carried into the note below.
 
-**RESUME HERE (2026-12-21, after Step 159; Steps 158 and 159 pushed, CI green).** Steps 158 and
-159 are `38eec8a` and `bf1292d`. B-44, the Christmas campaign, is open and in the owner's hands:
-the materials are in `local_docs/Marketing/campaign/` (README first), the ads run from 21 December
-18:00 to 25 December 18:00, Sydney time, and the owner's operations go one at a time — the first,
-the Reddit Ads account in AUD, was handed over on 21 December and is not yet "done". Its dates:
-Tuesday 18:00, a platform whose ads are not approved gives its money to the others; Wednesday
-noon, the reserve; Friday 18:00, the campaigns stopped and the numbers into the log. **Next, at
-/morning on 22 December: Step 160, #14**, the back-translation check of the machine drafts —
-German, French, Spanish, Portuguese and Italian first (owner, 2026-12-21), and any fix in one
-deploy on 23 December, the last day before the freeze. Its five questions of 21 December are
+~~RESUME HERE (2026-12-21, after Step 159; Steps 158 and 159 pushed, CI green).~~ — carried into
+the note after Step 160.
+
+## Step 160 (task B-44) — the campaign's ads: Reddit live, Google published, Meta cancelled (2026-12-21)
+
+No code. B-44 stays open: the ads run to 25 December and the free posts are not out yet. The owner
+did every operation in his own browser, one at a time, and sent a screenshot after each; the agent
+entered nothing, paid nothing and saw no card number.
+
+**Shipped:**
+
+- **Reddit, live.** Campaign "FF Xmas 2026" with a lifetime budget of A$56 that ends on Friday 25
+  December at 18:00, Sydney time. Two ad groups in the six countries, automated targeting off:
+  "Party" (r/boardgames, r/jackboxgames, r/WebGames, r/tabletop, r/GameNight) and "Builders"
+  (r/ClaudeAI, r/ClaudeCode, r/vibecoding, r/SideProject, r/indiehackers, r/webdev, r/gamedev,
+  r/IndieDev). Four picture ads, two a group, each with the paid link and "Play Now". Submitted
+  about 22:20; all four "Active" by about 22:35.
+- **Google, published.** Search campaign "FF Xmas 2026 Search AU": a campaign total budget of
+  A$70, 21 to 25 December, people in Australia, Google Search only (no partners, no Display),
+  bidding for clicks with a A$1.00 limit, AI Max off. One ad group: the plan's 16 phrase keywords,
+  one responsive ad with ten headlines and four descriptions, and 26 negative keywords on the
+  campaign. Published about 23:15; "Eligible (Learning)", its keywords "Under review".
+- **Meta, cancelled by the owner** ("cancel facebook") at the Ads Manager login page, before any
+  login: no account, Page or ad exists. Its A$63 is unspent: "decide tomorrow at 18:00 with real
+  numbers" (owner, the same evening).
+- `local_docs/Marketing/campaign/01-ads.md` (not tracked) says what was built wherever that
+  differs from the plan; `media/` there has four 4:3 thumbnails cut from the stills, which Reddit
+  asks for beside each picture.
+
+**Where the build left Step 159's plan:**
+
+- The start: about 22:35 on Reddit and 23:15 on Google, not 18:00.
+- Reddit's hard stop is a lifetime budget, not a campaign spend cap: Reddit refuses a cap below
+  the budget, and with a lifetime budget the cap's field is greyed out.
+- Reddit gives a picture ad one text and advises under 50 characters, so each ad got a new
+  headline of 48 or 49 characters and the plan's longer texts are unused. All four say
+  "Christmas" (owner: "I think Chrismas must be in the Headline").
+- Reddit asks for an AI label on every picture and thumbnail. "Created or edited with AI" is
+  ticked on all of them; "AI-generated performers" as well on the one ad whose cartoon shows
+  people. That second tick is the agent's cautious reading: Reddit's help page says only
+  "people".
+- The Builders ads link to the landing page with the mark, not to `/dev/`: that door forwards to
+  the game without the mark (`renderProForward` in `render/extra.ts`), so its clicks would go
+  uncounted. The landing page shows the "AI Slop" button at its top and foot.
+- Google has no "Expert Mode" now. The account was opened through "Set up an account only" and
+  the campaign through "Create a campaign without guidance". Every route demands a conversion
+  goal: "Page view" is selected and never set up, so it records nothing. No Google tag is on the
+  page, and enhanced conversions are off.
+- Ten headlines, not fifteen (one field each). Four negative keywords were added for plurals,
+  which a negative keyword does not cover.
+- Google ends at midnight on 25 December, six hours after Reddit, and has no language set: the
+  keywords are English phrases.
+
+**Checked**, on the owner's screenshots: Reddit's review page line by line against the plan (the
+budget, the dates, both groups' communities and countries, the four ads' headlines, pictures,
+link and button), then its Ads tab (four "Active") and the first approval email; Google's review
+page and, after publishing, the live settings row (A$70.00 total, Maximise clicks, Google Search,
+Australia, the dates) and the negative keywords' table (all at campaign level). By count: every
+headline and description inside its limit, and Google's own counters agreed. In code:
+`takeXmasMark()` in `apps/funny-family-site/src/client/track.ts` still turns `?from=xmas` into a
+`hub_view` with `r: 'xmas'`; the site has 23 locales (`OG_LOCALE`), as one Google description
+says.
+
+**Not checked:** whether Google approved the ad (its keywords were still under review); the
+counters' marked visits since the ads began; GST on either invoice; why Google's review page
+printed "Text customisation and Final URL expansion turned on" while all three switches on the AI
+Max page were off (looked at again before publishing; the live settings table has no column for
+it); an orange "Warning" mark beside Google's Bidding step, which showed no text and did not
+block publishing.
+
+**Corrects Step 159:** Reddit's "campaign spend cap" there is the lifetime budget above, and
+Friday's "three campaigns stopped" is two.
+
+**Owed (B-44 stays open):**
+
+- Tuesday 22 December, 18:00 Sydney: from the owner, clicks and cost per click on Reddit and
+  Google and whether Google approved the ad; then his decision on Meta's A$63. Google's total can
+  be raised without a new review. Any edit to the Reddit campaign pauses it for a new review of
+  up to one business day (its approval email), so nothing there changes but a pause.
+- Wednesday noon: the reserve (A$21) and the pause rule.
+- The free side: Habr's sandbox was handed over as the next operation and is not started; then
+  the posts on their days, and a look at PayID claims each day.
+- Friday 25 December: Reddit stops by itself at 18:00 and Google at midnight; each platform's
+  spend and clicks, and the counters' marked visits, Christmas games and pay pages, into this log.
+- One Google draft is left from the first try. It spends nothing; delete it after the campaign.
+
+**Gates:** no code. This step's tracked files are this log and `steering/tasks.md`, which Prettier
+does not read; the gates ran on this same tree for Step 158.
+
+**RESUME HERE (2026-12-21, after Step 160; committed, the push next).** B-44, the Christmas
+campaign, is open. Two paid campaigns run, each with its own hard stop: Reddit "FF Xmas 2026"
+(A$56 lifetime, ends Friday 25 December 18:00 Sydney) and Google "FF Xmas 2026 Search AU" (A$70
+campaign total, ends at midnight on the 25th). Meta is cancelled (owner) and its A$63 is unspent.
+Change nothing in the Reddit campaign: an edit pauses it for a new review. The owner's operations
+go one at a time, each with a screenshot; the next one handed over is Habr's sandbox
+(`local_docs/Marketing/campaign/07-habr-nine-forks-ru.md`). The campaign's dates: **Tuesday 22
+December 18:00**, the numbers from both platforms, Google's ad approval and the owner's decision
+on the A$63; Wednesday noon, the reserve; Friday, both stopped and the numbers into the log.
+**Next, at /morning on 22 December: Step 161, #14**, the back-translation check of the machine
+drafts — German, French, Spanish, Portuguese and Italian first (owner, 2026-12-21), and any fix in
+one deploy on 23 December, the last day before the freeze. Its five questions of 21 December are
 unanswered, each recommended A: the scope (all Christmas text in the 18 languages: the 630 story
 phrases, the landing page's two buttons, about 70 game strings, B-43's six among them); who
 back-translates (fresh subagents that never see the English); the findings (clear meaning and

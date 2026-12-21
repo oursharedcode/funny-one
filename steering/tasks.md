@@ -1461,6 +1461,9 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
     what the second one changed; Russian texts name no price, since no rail takes a Russian card.
   - **Step 159:** the materials, in `local_docs/Marketing/campaign/` (not tracked): the ads'
     fields and texts, the posts, six articles, seven clips and seven stills.
+  - **Step 160:** the ads, in the owner's hands on 21 December: Reddit live (A$56 lifetime, to
+    Friday 18:00), Google Search published (A$70 campaign total, to midnight on the 25th); Meta
+    cancelled by the owner, its A$63 unspent until his decision on 22 December at 18:00.
   - *Done:* the ads ran inside the budget and stopped on Friday 25 December; each platform's spend
     and clicks, and the counters' marked visits, Christmas games and pay pages, are in the log.
 

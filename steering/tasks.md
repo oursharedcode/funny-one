@@ -1437,6 +1437,32 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
 - **B-43** — **closed 2026-12-17 (Step 157)**, block in `steering/tasks-done.md`. A paid
   phone's reindeer says "Press me" and rings "Jingle!!!"; a paid room's join screen has a
   reindeer or Santa; the player's name on every room screen; the host's list of who dropped out.
+- **B-44** A four-day campaign for the landing page before Christmas, US$150 (owner request
+  2026-12-21: social, AI, gaming, parents and home leisure, with the articles in
+  `local_docs/Marketing` as a funnel to visit, play and buy the pack). No code: the page counts a
+  paid click by the `?from=xmas` mark it already knows and gets no ad pixel ("No cookies and no
+  ads"). The owner publishes and pays from his own accounts, one operation at a time; the agent
+  writes the materials and reads the counters. Owner decisions the same day ("A, A, A, no, A — go
+  ahead"):
+  - *D1 A:* the paid money goes to Australia first, where PayID sells, and to developer
+    communities abroad, where GitHub Sponsors does. Everyone else only plays.
+  - *D2 A:* three ad platforms, each with a hard stop: Google Search and Instagram with Facebook
+    in Australia, Reddit in six English-speaking countries. A reserve goes on the third day to
+    the cheapest click; a platform not approved by the second evening gives its money to the
+    others.
+  - *D3 A:* Monday 21 December 18:00 to Friday 25 December 18:00, Sydney time; from Thursday
+    21:00, when the free day opens (B-29 #13), the ads say "free today".
+  - *D4, no* (to a full Habr account): «Девять развилок» goes to Habr's sandbox and nowhere else
+    in Russian; vc.ru, Pikabu and DTF carry the Russian side.
+  - *D5 A:* the materials first; B-29 #14 the day after, German, French, Spanish, Portuguese and
+    Italian first, with one deploy on 23 December.
+  - *Rules:* ads go to adults, "friends and family" and never "for kids" (FM-ID-2); every post
+    says who the author is; an article about the first version ends with an honest account of
+    what the second one changed; Russian texts name no price, since no rail takes a Russian card.
+  - **Step 159:** the materials, in `local_docs/Marketing/campaign/` (not tracked): the ads'
+    fields and texts, the posts, six articles, seven clips and seven stills.
+  - *Done:* the ads ran inside the budget and stopped on Friday 25 December; each platform's spend
+    and clicks, and the counters' marked visits, Christmas games and pay pages, are in the log.
 
 ## Dependency notes
 

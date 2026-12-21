@@ -10631,6 +10631,9 @@ address, which stays out of the repo.
 ~~RESUME HERE (2026-12-17, after Step 157; B-43 committed, push and deploy next).~~ — carried
 into the note below.
 
+~~RESUME HERE (2026-12-17, after Step 157; B-43 deployed and closed).~~ — carried into the
+note below.
+
 ## Step 158 (audit) — Vite's last 8.3 patch, lockfile only: 8.3.5 → 8.3.8 (2026-12-21)
 
 **Found** at this session's end, with no code changed: `npm audit` at 15 (14 moderate, 1
@@ -10694,19 +10697,127 @@ their stories were read from the screen, each game's own 15 s video came out wit
 sound, and two screens were looked at (an English story with its picture, the Russian gallery).
 **Not seen:** Safari.
 
-**RESUME HERE (2026-12-17, after Step 157; B-43 deployed and closed).** B-43 is live (image
-`funny-multi:bb8a9d7`): the player's name chip and the host's list of who dropped out; on a paid
-phone the reindeer's "Press me" / "Jingle!!!" and the paid line; a paid room's join screen with
-the reindeer or Santa. **Next, at /morning:** #14, the back-translation check of the machine
-drafts (B-43's six new strings join it), needs no deploy. B-29 #13 is live: a free Christmas room
+## Step 159 (task B-44) — the Christmas campaign's materials: ads, posts, articles and clips (2026-12-21)
+
+No code. B-44 is new (its block in `steering/tasks.md`) and stays open: the campaign runs to 25
+December in the owner's hands.
+
+**Owner request** (2026-12-21): "Plan a short (4 days, 24x7, before christmas) campaign to
+advertise the landing page https://www.funny-family.oursharedcode.com/ over the internet (social,
+AI, gaming, parents/kids, home leisure time, something else you suggest ) consider how to use the
+articles for a funnel (to encourage people to visit, play and buy the Christmas pack), located
+here local_docs\Marketing budget usd 150". **Owner decisions** the same day on the plan's five
+questions ("A, A, A, no, A — go ahead"): the paid money goes to Australia first and to developer
+communities abroad; three ad platforms, each with a hard stop; Monday 21 December 18:00 to Friday
+25 December 18:00, Sydney time, the ads saying "free today" from Thursday 21:00; Habr through its
+sandbox, with vc.ru, Pikabu and DTF carrying the Russian side; the materials today, #14 tomorrow.
+
+**What the plan rests on**, read before it was written:
+
+- The counters, 21 November to 20 December: 42 landing visits, 276 game visits, 75 Christmas
+  games started, 8 pay pages opened and 3 presses of a pay button, nearly all from Australia and
+  mostly our own tests. At A$2.60 a pack the budget would need about 90 sales, so the campaign
+  cannot pay for itself: it buys a first audience and the numbers of where visitors drop off.
+- Who can pay: PayID in Australia, GitHub Sponsors abroad. A Russian card works with neither, so
+  the Russian texts name no price and count on games, not sales.
+- The free days (#13): a sale is possible only until Thursday 24 December 21:00, Sydney time.
+- The owner's Russian drafts describe the first version, Funny Stories ("I host nothing, no
+  landing page, no payment link, no sound"), and the hosted game contradicts them.
+
+**Shipped**, all in `local_docs/Marketing/campaign/` (not tracked); the agent posted, paid for and
+opened nothing:
+
+- `README.md`: the funnel, the files, what to do on each of the five days, how to read the result.
+- `01-ads.md`: Reddit, Google Search and Meta, every field and text. The amounts are in AUD, so
+  that with 10% GST the charge stays inside US$150; each platform has its hard stop (a campaign
+  spend cap, a campaign total budget, lifetime budgets under an account spending limit); a
+  reserve goes on Wednesday noon to the cheapest click, and a channel above US$1.50 a click is
+  paused. Adults only, "friends and family", never "for kids" (FM-ID-2).
+- `02-posts-en.md` and `03-posts-ru.md`: free posts by venue and time, for developers, for
+  Australian families and community groups, for families spread across countries and for Russian
+  speakers; each says who the author is.
+- The articles: the owner's own text, word for word but for the few changes each file lists at
+  its head (placeholders filled, a wrong code comment replaced, a note removed), and a new
+  ending in the article's own voice that says what the second version changed — it is hosted,
+  its pictures are drawn in advance, it has sound. «Девять развилок» for Habr's sandbox and in
+  English, «Самоирония» for Pikabu, «Бесполезная игра» for DTF, «Игра, в которой нет почти
+  ничего» in English. One is rewritten, not pasted: «Кольцевая композиция», moved to the New
+  Year table for vc.ru. `04-closing-block.md` holds a general "December 2026 update" for other
+  posts.
+- `media/`: seven clips (1080×1920, about 19 s) — two English ones, a Russian one and the
+  developers' deck, and a "free today" cut of the first three — and seven stills, all from games
+  played on the production build. Two scratch scripts made them, `.screens/campaign-clips.mjs`
+  (plays and records) and `.screens/campaign-compose.mjs` (cards drawn by Chromium, joined by
+  ffmpeg); neither is tracked. Every story quoted in a text is the game's own wording: recorded
+  in a game with the picture it showed, or, for the two GIS stories, built by the game's own
+  `renderProse` from the deck's answers.
+
+**No tracker on the page.** Every paid link is the landing page with `?from=xmas`. The page
+already counts that mark as the referrer class `xmas`, left from `/x26`, and the stats page shows
+it in "The Christmas 2026 edition" as "Landing visits from /x26": zero in the 30 days before. No
+ad pixel is added: the page says "No cookies and no ads". One mark serves all three platforms,
+and a browser that asks not to be tracked sends nothing, so the platforms are compared by their
+own click counts.
+
+**Checks:** every address in an ad or a post answers 200 (the landing page with the mark, `/ru/`,
+`/dev/`, `/gis/`, the game, its `?pack=dev`, the stats page, both repositories); every media file
+a text names exists; Google's 15 headlines and 4 descriptions are inside 30 and 90 characters by
+count; each clip read by ffprobe (H.264 and AAC, 1080×1920) with its sound level measured, and
+seen with the stills on contact sheets. What the texts state was read from the code and git: the
+rotation's tests landed on 12 August and the first screen on 13 August; four picture questions of
+10 options make the 10,000 pictures (about US$21, measured 2026-10-02) and the three text
+questions have 22 each; a seat waits 65 s for a dropped player and a bot's story gets its
+picture; the 25-a-day counter is still in the code, and a ready picture takes no slot of it.
+
+**Not checked:** whether Reddit adds GST (the plan assumes it does); whether a new Google Ads
+account offers a campaign total budget (a fallback is written); the game inside Instagram's and
+Facebook's own browser; the clips' sound by ear; the server under a crowd, one 1 GB machine that
+was never load-tested.
+
+**Noticed, the owner's call:** the stats page still heads that column "Landing visits from /x26",
+though `/x26` has led to the pay page since it went live, and the column now counts the ads; the
+Russian gift screens say «рождественские истории» where the rest of the Russian game says
+«новогодние».
+
+**Owed (B-44 stays open):**
+
+- The owner, one operation at a time: the three ad accounts and their campaigns (the first, the
+  Reddit Ads account in AUD, was handed over on 2026-12-21); the posts on their days; a look at
+  PayID claims each day, Christmas Day included.
+- Friday 25 December 18:00: the three campaigns stopped; each platform's spend and clicks from
+  the owner and the marked visits, Christmas games and pay pages from the counters, into this log.
+
+**Gates:** no code. This step's tracked files are this log and `steering/tasks.md`, which
+Prettier does not read (`docs/` and `steering/` are in `.prettierignore`); the gates ran on this
+same tree for Step 158, above.
+
+**RESUME HERE (2026-12-21, after Step 159; Steps 158 and 159 committed, the push next).** B-44,
+the Christmas campaign, is open and in the owner's hands: the materials are in
+`local_docs/Marketing/campaign/` (README first), the ads run from 21 December 18:00 to 25
+December 18:00, Sydney time, and the owner's operations go one at a time — the first, the Reddit
+Ads account in AUD, was handed over on 21 December and is not yet "done". Its dates: Tuesday
+18:00, a platform whose ads are not approved gives its money to the others; Wednesday noon, the
+reserve; Friday 18:00, the campaigns stopped and the numbers into the log. **Next, at /morning on
+22 December: Step 160, #14**, the back-translation check of the machine drafts — German, French,
+Spanish, Portuguese and Italian first (owner, 2026-12-21), and any fix in one deploy on 23
+December, the last day before the freeze. Its five questions of 21 December are unanswered, each
+recommended A: the scope (all Christmas text in the 18 languages: the 630 story phrases, the
+landing page's two buttons, about 70 game strings, B-43's six among them); who back-translates
+(fresh subagents that never see the English); the findings (clear meaning and grammar errors
+fixed, nuances listed for B-3); the deploy (by 23 December, after the owner's go on the
+screenshots); Tamil's six-line join line (shortened in the same step). That deploy is the first
+with bundles built by Vite 8.3.8: the same code as the live ones but for Vite's own preload
+helper (Step 158), and Safari stays unseen here. The lockfile holds Vite on 8.3.8; `npm update`
+would take 8.4.x, so leave that until after the freeze. B-29 #13 is live: a free Christmas room
 plays the whole pack, every story golden and no pay card, from 24 December 10:00 UTC to 26
 December 12:00 UTC and from 31 December 10:00 UTC to 2 January 12:00 UTC; the owner's look on 25
 December (Home's line, a game, no pay card) closes #13. No deploys 24–26 December, 31 December–1
 January or 6–7 January (#16). **Open, the owner's call:** the timer bar in a right-to-left page
-(Step 156's "Noticed"); Tamil's six-line join line (above); a fix for `pack.socket.test.ts`'s
-case that fails only in a loaded full run (offered 2026-12-17). **Owed, the owner's:** the PayPal
-and Ko-fi links on `oursharedcode.com` and the books pages, in that project's session; the real
-US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader confirmation before
-1 Feb 2027. Never press "Set Up Payouts" in BMC studio: it undoes B-40. Full `npm test` runs time
-out while other projects hold the processor: rerun the failed files alone before calling a
-failure real.
+(Step 156's "Noticed"); a fix for `pack.socket.test.ts`'s case that fails only in a loaded full
+run (offered 2026-12-17); the stats page's column still named "Landing visits from /x26" and the
+Russian gift screens' «рождественские истории» (Step 159's "Noticed"). **Owed, the owner's:** the
+PayPal and Ko-fi links on `oursharedcode.com` and the books pages, in that project's session; the
+real US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader confirmation
+before 1 Feb 2027. Never press "Set Up Payouts" in BMC studio: it undoes B-40. Full `npm test`
+runs time out while other projects hold the processor: rerun the failed files alone before
+calling a failure real.

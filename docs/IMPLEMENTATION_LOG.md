@@ -10631,6 +10631,69 @@ address, which stays out of the repo.
 ~~RESUME HERE (2026-12-17, after Step 157; B-43 committed, push and deploy next).~~ — carried
 into the note below.
 
+## Step 158 (audit) — Vite's last 8.3 patch, lockfile only: 8.3.5 → 8.3.8 (2026-12-21)
+
+**Found** at this session's end, with no code changed: `npm audit` at 15 (14 moderate, 1
+critical), one over the accepted 14 — Vite GHSA-p4f5-76q4-ffq7 (CVE-2026-140097, published
+2026-12-16; Step 157's audit of 17 December did not list it yet): a request to Vite's
+development server can run code on the machine, when that server is opened to the network
+(`--host` or `server.host`). Vite 8.3.5 was inside the affected 8.3.0–8.3.6. Not reachable as
+this repo stands: none of the three Vite configs or npm scripts opens the dev server to the
+network, and production runs no Vite (`npm audit --omit=dev` listed i18next alone, before and
+after). **Owner decision, 2026-12-21:** "continue", to the question "Shall I run npm audit fix
+without force, to lift Vite to a fixed 8.x version in package-lock.json, as its own step before
+the campaign's entry?". Which fixed version was the agent's choice, put to the owner with this
+entry.
+
+**Shipped:** `package-lock.json` only, by the local npm 10.9.9's `npm audit fix
+--before=2026-11-25` (no `--force`). The date keeps the fix on the 8.3 line: Vite 8.3.5 → 8.3.8
+(2026-11-11, that line's last patch), inside the declared `^8.2.1`. With it, what 8.3.8 asks
+for: rolldown 1.2.15 → 1.2.19 and its platform bindings, `@oxc-project/types` 0.155.0 → 0.156.0,
+postcss 8.5.31 → 8.5.33. Rolldown 1.2.19 also names a WebAssembly fallback, which adds six
+entries: `@rolldown/binding-wasm32-wasi`, `@napi-rs/wasm-runtime`, `@emnapi/core`,
+`@emnapi/runtime`, `@emnapi/wasi-threads` and `@tybys/wasm-util`. All six are `dev` and
+`optional` and are reached only through that binding, which is for `cpu: wasm32`: none is
+installed on this x64 PC, and the x64 Linux of CI and of the image's build falls under the same
+rule. No `libc` churn, no `package.json` change; a plain `npm install --package-lock-only`
+afterwards leaves the file byte for byte the same.
+
+**Why not the newest.** A plain `npm audit fix` took Vite 8.4.4 (2026-12-15, six days old) with
+rolldown 1.5.1 and a new Windows-only native package, `napi-windows-process-start-time`. That
+tree passed typecheck, lint, format and the game's build too, and the game's scripts came out
+4,623 bytes smaller: the bundler's output had moved. It was set aside because the next deploy,
+by 23 December, serves the campaign's visitors (Step 159), many of them on iPhones, and Safari's
+engine cannot be run here (WebKit checks are off on this PC since Step 107). The 8.3 patch
+changes so little that the change could be read in full:
+
+- **The game.** Against the live files (`funny-multi:bb8a9d7`, built by 8.3.5 from the same
+  source): the stylesheet, the manifest, `registerSW.js` and the workbox script are byte for
+  byte the same. The main script is 94 bytes longer (1,222,230 → 1,222,324) and differs in
+  seven places: Vite's own CSS-preload helper now removes its two listeners once the stylesheet
+  has loaded or failed (8.3.6, #23922), in two places; two expressions whose value is not used
+  are written `a||b` where they were `!a&&b`; the build date; and the lazy chunk's hashed name,
+  twice. That chunk, `index.html` and `sw.js` differ by the hashed names alone.
+- **The landing page.** Against the build of 16 December on this PC: 70 of 94 files are the
+  same; the 23 language pages differ by the script's hashed name alone, and the script by the
+  same helper, 96 bytes.
+- **Funny One** builds, 40 files. Not compared: its last build here, of 27 October, is older
+  than the shared package's latest changes.
+
+**`npm audit`:** **14 moderate**, the accepted ids alone — glob GHSA-3g3m-2fjr-6pw4 and
+GHSA-c6wh-w8c3-cv3g, minimatch GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4, i18next
+GHSA-6jcc-5g8w-32mx. `npm audit --omit=dev`: i18next alone.
+
+**Gates** on this tree: typecheck, lint and format clean. `npm test` green at the first full
+run, 3,089 tests in 120 files: the game's client 857, its server 577, the landing page 581,
+Funny One 178, shared 808, cloudflare 88 (Step 157's entry swapped three labels: its "shared
+581, site 178, Funny One 808" are the landing page's, Funny One's and the shared package's).
+All three apps build. In Chromium the scratch recorder of Step 159
+(`.screens/campaign-clips.mjs`) played four whole games on the new build through the real
+server: a paid Christmas room and the developers' deck in English and the base game in Russian,
+three phones each, and one phone with two bots. All four ran to the end with no page error;
+their stories were read from the screen, each game's own 15 s video came out with picture and
+sound, and two screens were looked at (an English story with its picture, the Russian gallery).
+**Not seen:** Safari.
+
 **RESUME HERE (2026-12-17, after Step 157; B-43 deployed and closed).** B-43 is live (image
 `funny-multi:bb8a9d7`): the player's name chip and the host's list of who dropped out; on a paid
 phone the reindeer's "Press me" / "Jingle!!!" and the paid line; a paid room's join screen with

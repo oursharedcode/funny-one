@@ -10791,22 +10791,29 @@ Russian gift screens say «рождественские истории» where t
 Prettier does not read (`docs/` and `steering/` are in `.prettierignore`); the gates ran on this
 same tree for Step 158, above.
 
-**RESUME HERE (2026-12-21, after Step 159; Steps 158 and 159 committed, the push next).** B-44,
-the Christmas campaign, is open and in the owner's hands: the materials are in
-`local_docs/Marketing/campaign/` (README first), the ads run from 21 December 18:00 to 25
-December 18:00, Sydney time, and the owner's operations go one at a time — the first, the Reddit
-Ads account in AUD, was handed over on 21 December and is not yet "done". Its dates: Tuesday
-18:00, a platform whose ads are not approved gives its money to the others; Wednesday noon, the
-reserve; Friday 18:00, the campaigns stopped and the numbers into the log. **Next, at /morning on
-22 December: Step 160, #14**, the back-translation check of the machine drafts — German, French,
-Spanish, Portuguese and Italian first (owner, 2026-12-21), and any fix in one deploy on 23
-December, the last day before the freeze. Its five questions of 21 December are unanswered, each
-recommended A: the scope (all Christmas text in the 18 languages: the 630 story phrases, the
-landing page's two buttons, about 70 game strings, B-43's six among them); who back-translates
-(fresh subagents that never see the English); the findings (clear meaning and grammar errors
-fixed, nuances listed for B-3); the deploy (by 23 December, after the owner's go on the
-screenshots); Tamil's six-line join line (shortened in the same step). That deploy is the first
-with bundles built by Vite 8.3.8: the same code as the live ones but for Vite's own preload
+**Pushed 2026-12-21** on the owner's "ok": `38eec8a` (Step 158) and `bf1292d` (Step 159); CI green
+(run 50721318606, `build`). No deploy: the new lockfile reaches production with the next one, by
+23 December.
+
+~~RESUME HERE (2026-12-21, after Step 159; Steps 158 and 159 committed, the push next).~~ —
+carried into the note below.
+
+**RESUME HERE (2026-12-21, after Step 159; Steps 158 and 159 pushed, CI green).** Steps 158 and
+159 are `38eec8a` and `bf1292d`. B-44, the Christmas campaign, is open and in the owner's hands:
+the materials are in `local_docs/Marketing/campaign/` (README first), the ads run from 21 December
+18:00 to 25 December 18:00, Sydney time, and the owner's operations go one at a time — the first,
+the Reddit Ads account in AUD, was handed over on 21 December and is not yet "done". Its dates:
+Tuesday 18:00, a platform whose ads are not approved gives its money to the others; Wednesday
+noon, the reserve; Friday 18:00, the campaigns stopped and the numbers into the log. **Next, at
+/morning on 22 December: Step 160, #14**, the back-translation check of the machine drafts —
+German, French, Spanish, Portuguese and Italian first (owner, 2026-12-21), and any fix in one
+deploy on 23 December, the last day before the freeze. Its five questions of 21 December are
+unanswered, each recommended A: the scope (all Christmas text in the 18 languages: the 630 story
+phrases, the landing page's two buttons, about 70 game strings, B-43's six among them); who
+back-translates (fresh subagents that never see the English); the findings (clear meaning and
+grammar errors fixed, nuances listed for B-3); the deploy (by 23 December, after the owner's go on
+the screenshots); Tamil's six-line join line (shortened in the same step). That deploy is the
+first with bundles built by Vite 8.3.8: the same code as the live ones but for Vite's own preload
 helper (Step 158), and Safari stays unseen here. The lockfile holds Vite on 8.3.8; `npm update`
 would take 8.4.x, so leave that until after the freeze. B-29 #13 is live: a free Christmas room
 plays the whole pack, every story golden and no pay card, from 24 December 10:00 UTC to 26
@@ -10819,5 +10826,5 @@ Russian gift screens' «рождественские истории» (Step 159'
 PayPal and Ko-fi links on `oursharedcode.com` and the books pages, in that project's session; the
 real US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader confirmation
 before 1 Feb 2027. Never press "Set Up Payouts" in BMC studio: it undoes B-40. Full `npm test`
-runs time out while other projects hold the processor: rerun the failed files alone before
-calling a failure real.
+runs time out while other projects hold the processor: rerun the failed files alone before calling
+a failure real.

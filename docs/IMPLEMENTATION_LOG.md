@@ -11138,8 +11138,14 @@ GHSA-6jcc-5g8w-32mx); `--omit=dev`: i18next alone. Typecheck, lint, format and t
 tree for Step 161, above; this step's tracked files are this log and `steering/tasks.md`, which
 Prettier does not read.
 
-**RESUME HERE (2026-12-22, after Step 163; committed, the push next).** Steps 161 and 162 are
-pushed (`4ada3f4`, `3a513a9`; CI green); Step 163 is a record only, so nothing is deployed.
+**Pushed 2026-12-22** on the owner's "yes, commit and push": `16dfcd2`; CI green (run
+51051603768, `build`). No deploy: nothing in it is served.
+
+~~RESUME HERE (2026-12-22, after Step 163; committed, the push next).~~ — carried into the note
+below.
+
+**RESUME HERE (2026-12-22, after Step 163; pushed, CI green).** Step 163 is `16dfcd2`, a record
+only, after Steps 161 (`4ada3f4`) and 162 (`3a513a9`); nothing is deployed.
 `npm audit` at 22:42: 10 moderate, the four accepted ids alone; `--omit=dev`: i18next alone.
 B-44, the Christmas campaign, is open. **Paid:** Reddit "FF Xmas 2026" (A$56 lifetime, stops
 Friday 25 December 18:00 Sydney; A$12.91 spent by 22 December 17:50) and Google "FF Xmas 2026

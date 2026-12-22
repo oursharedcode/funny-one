@@ -1471,6 +1471,11 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
     AI-written text); the dev.to article published by the owner, labelled AI-assisted. Each
     venue's rule on AI text is in the log; Hacker News bans it, so Show HN goes only with the
     owner's own comment.
+  - **Step 163:** 22 December: the r/ClaudeAI comment removed by a moderator (the account is too
+    new for the feed's karma rule; the owner asked the moderators); the owner's 18:00 decisions
+    (Meta's A$63 waits for Wednesday noon; Google blocks "kids" searches); the vc.ru article
+    published in «Трибуна»; Show HN skipped (no Hacker News account, and HN restricts Show HNs
+    from newcomers).
   - *Done:* the ads ran inside the budget and stopped on Friday 25 December; each platform's spend
     and clicks, and the counters' marked visits, Christmas games and pay pages, are in the log.
 

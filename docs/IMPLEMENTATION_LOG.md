@@ -11029,40 +11029,155 @@ served.
 ~~RESUME HERE (2026-12-22, after Step 162; Steps 161 and 162 committed, the push next).~~ —
 carried into the note below.
 
-**RESUME HERE (2026-12-22, after Step 162; Steps 161 and 162 pushed, CI green).** Step 161 is
-`4ada3f4` and Step 162 `3a513a9`. Step 161 lifts parse5 to 8.1.1 in the lockfile, for tests only,
-so nothing is deployed. `npm audit`:
-10 moderate, the four accepted ids alone (glob GHSA-3g3m-2fjr-6pw4, minimatch
-GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4, i18next GHSA-6jcc-5g8w-32mx); `--omit=dev`: i18next
-alone. B-44, the Christmas campaign, is open. **Paid:** Reddit "FF Xmas 2026" (A$56 lifetime,
-stops Friday 25 December 18:00 Sydney) and Google "FF Xmas 2026 Search AU" (A$70 campaign total,
-stops at midnight on the 25th); Meta cancelled (owner), its A$63 unspent. Change nothing in the
-Reddit campaign: an edit pauses it for a new review. **Free:** the dev.to article is live,
-labelled AI-assisted
+~~RESUME HERE (2026-12-22, after Step 162; Steps 161 and 162 pushed, CI green).~~ — carried into
+the note after Step 163.
+
+## Step 163 (task B-44) — the r/ClaudeAI comment removed, "kids" searches blocked, the vc.ru article published, Show HN skipped (2026-12-22)
+
+No code. B-44 stays open: the ads run to 25 December and posts remain for Wednesday and Thursday.
+The owner did every operation in his own browser, one at a time, with a screenshot after each;
+the agent posted nothing.
+
+**Owner decisions, 2026-12-22:**
+
+- "no older Reddit account"; then, since r/ClaudeAI's rule 7 lets only accounts above 100 karma
+  post projects to the feed, "post it as a comment in the megathread". When the comment was
+  removed: "A", ask the moderators.
+- At the 18:00 check: "keep A$63 until Wednesday, block the kids searches". Meta's A$63 is
+  decided at Wednesday noon, together with the A$21 reserve.
+- vc.ru: his own title, «Для новогоднего застолья: чипсы «Чепуха»», his opening paragraph on
+  «чепуха на постном масле» and his picture of a chips bag; of five pairs of joining sentences
+  the agent offered, he chose the first. He then swapped the picture for a copy without Grok's
+  mark.
+- "no Hacker News account, skip Show HN".
+
+**Shipped:**
+
+- **r/ClaudeAI:** a comment in the pinned weekly thread "Show us what you've created with
+  Claude!", posted about 16:30 Sydney from `u/mark_web_tools`
+  (<https://www.reddit.com/r/ClaudeAI/comments/1ymlw7p/comment/19uhqbibiwm81/>). Seen signed out
+  three minutes later as "Comment removed by moderator", most likely by an automatic filter (the
+  account was a day old, with 1 karma). The owner messaged the moderators about 16:40; no answer
+  yet. The text is `02-posts-en.md` part 1, its numbers brought up to date (162 steps, 247
+  commits), ending "Claude drafted this text from my project log." The word "slop" came out (the
+  subreddit flags it) and `CLAUDE.md` went in as code (Reddit had linked it to the domain
+  claude.md). Reddit's editor pasted the HTML twice; the owner deleted the flat copy.
+- **Google "FF Xmas 2026 Search AU", four negative keywords:** `kids`, `kid`, `children` and
+  `child`, broad match at campaign level, saved about 20:35 Sydney, so the campaign has 30
+  negatives. The game is 12+ (FM-ID-2), and the ad had shown on "christmas games for kids" and
+  "party games for kids christmas".
+- **vc.ru, published** about 22:25 Sydney (14:25 Moscow) in «Трибуна», the section for presenting
+  your own project, from a new account «MarkM» (he had none; the site offers sign-in by email,
+  Yandex ID or VK ID, and he used email):
+  <https://vc.ru/tribuna/3344825-dlya-novogodnego-zastolya-chipsy-chepuha>. Under his title and
+  opening comes the article «Новогодний стол», its counts brought to 247 commits and 162 steps:
+  seven headings, four pictures (two with captions), the 19-second New Year clip, no price, one
+  link to the landing page's `/ru/` and one to the repository. The body went in as one HTML paste;
+  the pictures were pasted from the clipboard as images and the clip as a file, each in place of
+  a marked line.
+- Files, not tracked, in `local_docs/Marketing/campaign/`: `10-vc-novogodniy-stol-ru.md` (the
+  article as posted; its notes hold the owner's changes and the post's address),
+  `media/pictures/ru-chips-bag.jpg` (the picture used) and `ru-chips-chepukha.jpg` (his first, with
+  Grok's mark); `01-ads.md`, section "The 22 December 18:00 check"; `02-posts-en.md`, the
+  r/ClaudeAI notes and Show HN marked skipped.
+
+**Read, the 18:00 check** (about 17:50 Sydney; the platforms from the owner's screenshots, the
+counters by UTC day):
+
+- Reddit (its 16–22 December view): A$12.91 spent, 3,594 impressions, 20 clicks, A$0.65 a click,
+  CTR 0.556%; on pace to spend the A$56 by Friday 18:00.
+- Google (21–22 December): A$2.98 (A$3.28 with GST), 35 impressions, 3 clicks, A$0.99 a click,
+  CTR 8.57%, the ad "Enabled / Eligible"; all the cost on mobile phones; so few searches that it
+  is on pace for about A$15 of the A$70.
+- Counters: 78 landing visits marked `xmas`. On 21 December UTC, 70: 47 desktop visits, all in
+  the first 80 minutes and likely the platforms' checks (19 from Ireland), then 23 mobile; on
+  22 December UTC, 8 so far. About 23 real ad visitors, matching the platforms' 23 clicks; 4
+  presses of the Christmas button; 1 Christmas game started from the landing page; no pay press
+  from an ad (the one PayID press came from a direct visit). The weak step is after the click.
+
+**Checked:**
+
+- r/ClaudeAI's twelve rules, from the owner's screenshots (Reddit refuses this PC's automated
+  reads): rule 7 lets project posts onto the feed only from accounts above 100 karma; no rule's
+  title mentions AI-written text.
+- vc.ru: its rules page (2019) allows a link to your own project when not used for commercial
+  purposes, counts aggressive link placement as spam, and says nothing about new accounts or AI
+  text; the «Трибуна» guide (2019) asks for money and metrics. One author on Habr reports a new
+  vc.ru account banned within 15 minutes of its first article, with no reason given: one story,
+  not confirmed.
+- Hacker News: its live page `news.ycombinator.com/showlim` says Show HNs are temporarily
+  restricted for users not yet familiar with the site; its moderator wrote in March 2026 that
+  this applies to new accounts. With HN's ban on AI-written text, a Show HN needs an account that
+  already takes part, and the owner's own words.
+- The vc.ru text: both links answered 200; the button «Начать с 2 ботами» matches the client's
+  `ru.json`; the story of «чепуха на постном масле» matches Rambler's explainer; no long dashes.
+  In the editor, from nine screenshots: the body in once, seven headings, both links.
+- The published article, fetched as an anonymous visitor at 22:27 Sydney: status 200, the title,
+  the text and both links. Again at 22:45, twenty minutes after
+  posting: still there, with the title, the text and the game link.
+
+**Not checked:** the r/ClaudeAI moderators' answer; the vc.ru article's views and comments; the
+counters after 18:00.
+
+**Owed (B-44 stays open):**
+
+- The r/ClaudeAI moderators' answer, in the owner's Reddit inbox; the comment counts as live only
+  when seen signed out.
+- dev.to and vc.ru comments, answered by the owner in his own words.
+- Wednesday 23 December: 08:00 r/WebGames, its rules for new accounts first (`u/mark_web_tools`
+  has 1 karma); 12:00 the owner's decision on Meta's A$63 and the A$21 reserve, on two days of
+  numbers; the posts for Russian speakers in Australia and the two "families" posts; 18:00
+  Pikabu, its rules first; 20:00 DTF. Thursday: community groups and OzBargain.
+- Friday 25 December: Reddit stops at 18:00 and Google at midnight; each platform's spend and
+  clicks and the counters into this log; the owner's look at the free Christmas day closes #13.
+  After the campaign, delete the leftover Google draft (Step 160).
+
+**Gates:** no code. `npm audit` again at 22:42: 10 moderate, the four accepted ids alone (glob
+GHSA-3g3m-2fjr-6pw4, minimatch GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4, i18next
+GHSA-6jcc-5g8w-32mx); `--omit=dev`: i18next alone. Typecheck, lint, format and tests ran on this
+tree for Step 161, above; this step's tracked files are this log and `steering/tasks.md`, which
+Prettier does not read.
+
+**RESUME HERE (2026-12-22, after Step 163; committed, the push next).** Steps 161 and 162 are
+pushed (`4ada3f4`, `3a513a9`; CI green); Step 163 is a record only, so nothing is deployed.
+`npm audit` at 22:42: 10 moderate, the four accepted ids alone; `--omit=dev`: i18next alone.
+B-44, the Christmas campaign, is open. **Paid:** Reddit "FF Xmas 2026" (A$56 lifetime, stops
+Friday 25 December 18:00 Sydney; A$12.91 spent by 22 December 17:50) and Google "FF Xmas 2026
+Search AU" (A$70 campaign total, stops at midnight on the 25th; 30 negatives since 22 December,
+"kids" searches among them; so few searches that it is on pace for about A$15). Change nothing in
+the Reddit campaign: an edit pauses it for a new review. Meta is cancelled (owner); its A$63
+waits for Wednesday noon. **Free:** the dev.to article is live, labelled AI-assisted
 (<https://dev.to/mark_web_tools/nine-forks-in-a-small-party-game-and-where-i-turned-at-each-1ba5>);
-Habr is skipped (its rules ban AI-written text); Hacker News bans it too, so Show HN goes only
-with a comment of the owner's own; vc.ru and DTF state no rule; read Pikabu's, r/ClaudeAI's and
-LinkedIn's rules before their posts. The owner's operations go one at a time, each with a
-screenshot. **Next: the r/ClaudeAI post** (planned for 08:00 on 22 December): its rules first,
-then its numbers brought up to date, then one operation at a time. **Tuesday 22 December
-18:00:** the numbers from both platforms, Google's ad approval and the counters (the first
-evening: 57 marked visits, 3 presses of the Christmas button), then the owner's decision on the
-A$63; the vc.ru post; 23:00 Show HN. Wednesday noon, the reserve; Friday, both stopped and the
-numbers into the log. **#14 is cancelled** (owner, 2026-12-22): the 18 languages' Christmas text
-stays as drafted, on B-3's pile, Tamil's six-line join line with it, and no deploy is planned
-before the freeze. The next deploy, whenever it comes, is the first with bundles built by Vite
-8.3.8: the same code as the live ones but for Vite's own preload helper (Step 158), and Safari
-stays unseen here. The lockfile holds Vite on 8.3.8; `npm update` would take 8.4.x, so leave that
-until after the freeze. B-29 #13 is live: a free Christmas room plays the whole pack, every story
-golden and no pay card, from 24 December 10:00 UTC to 26 December 12:00 UTC and from 31 December
-10:00 UTC to 2 January 12:00 UTC; the owner's look on 25 December (Home's line, a game, no pay
-card) closes #13. No deploys 24–26 December, 31 December–1 January or 6–7 January (#16). **Open,
-the owner's call:** the timer bar in a right-to-left page (Step 156's "Noticed"); a fix for
-`pack.socket.test.ts`'s case that fails only in a loaded full run (offered 2026-12-17); the stats
-page's column still named "Landing visits from /x26" and the Russian gift screens'
-«рождественские истории» (Step 159's "Noticed"). **Owed, the owner's:** the PayPal and Ko-fi
-links on `oursharedcode.com` and the books pages, in that project's session; the real US$2
-sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader confirmation before 1 Feb
-2027. Never press "Set Up Payouts" in BMC studio: it undoes B-40. Full `npm test` runs time out
-while other projects hold the processor: rerun the failed files alone before calling a failure
-real.
+the vc.ru article is live in «Трибуна»
+(<https://vc.ru/tribuna/3344825-dlya-novogodnego-zastolya-chipsy-chepuha>), still there at 22:45;
+the r/ClaudeAI comment was removed by a moderator and the owner has asked the moderators; Habr
+and Show HN are skipped (both ban AI-written text, HN restricts Show HNs from newcomers, and the
+owner has no HN account). Read a venue's rules on AI text and on new accounts before writing for
+it: r/WebGames', Pikabu's and LinkedIn's are unread; DTF runs on vc.ru's platform. The owner's
+operations go one at a time, each with a screenshot. The 18:00 numbers put the funnel's weak step
+after the click: about 23 ad visitors, 4 presses of the Christmas button, 1 game, no pay press.
+**Next: Wednesday 23 December.** 08:00 r/WebGames, its rules for new accounts first
+(`u/mark_web_tools` is two days old, with 1 karma). **12:00 the reserve:** the numbers from both
+platforms (the owner's screenshots) and the counters, then the owner's decision on Meta's A$63
+with the A$21 reserve (the plan: pause a channel above A$2.30 a click, add the reserve to the
+cheapest; Google's total can be raised without a review, while a Reddit edit pauses the
+campaign). Then the posts for Russian speakers in Australia and the two "families" posts; 18:00
+Pikabu; 20:00 DTF. Thursday: community groups and OzBargain; at 21:00 the pack turns free.
+Friday: both campaigns stopped, the numbers into the log. **#14 is cancelled** (owner,
+2026-12-22): the 18 languages' Christmas text stays as drafted, on B-3's pile, Tamil's six-line
+join line with it, and no deploy is planned before the freeze. The next deploy, whenever it
+comes, is the first with bundles built by Vite 8.3.8: the same code as the live ones but for
+Vite's own preload helper (Step 158), and Safari stays unseen here. The lockfile holds Vite on
+8.3.8; `npm update` would take 8.4.x, so leave that until after the freeze. B-29 #13 is live: a
+free Christmas room plays the whole pack, every story golden and no pay card, from 24 December
+10:00 UTC to 26 December 12:00 UTC and from 31 December 10:00 UTC to 2 January 12:00 UTC; the
+owner's look on 25 December (Home's line, a game, no pay card) closes #13. No deploys
+24–26 December, 31 December–1 January or 6–7 January (#16). **Open, the owner's call:** the timer
+bar in a right-to-left page (Step 156's "Noticed"); a fix for `pack.socket.test.ts`'s case that
+fails only in a loaded full run (offered 2026-12-17); the stats page's column still named
+"Landing visits from /x26" and the Russian gift screens' «рождественские истории» (Step 159's
+"Noticed"). **Owed, the owner's:** the PayPal and Ko-fi links on `oursharedcode.com` and the
+books pages, in that project's session; the real US$2 sponsorship (D4 of Step 125); the
+live-badge look; Funny Multi's trader confirmation before 1 Feb 2027. Never press "Set Up
+Payouts" in BMC studio: it undoes B-40. Full `npm test` runs time out while other projects hold
+the processor: rerun the failed files alone before calling a failure real.

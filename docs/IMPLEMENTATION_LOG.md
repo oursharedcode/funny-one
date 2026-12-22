@@ -10893,36 +10893,168 @@ deploy: nothing in it is served.
 ~~RESUME HERE (2026-12-21, after Step 160; committed, the push next).~~ — carried into the note
 below.
 
-**RESUME HERE (2026-12-21, after Step 160; pushed, CI green).** Step 160 is `590cbd9`. B-44, the
-Christmas
-campaign, is open. Two paid campaigns run, each with its own hard stop: Reddit "FF Xmas 2026"
-(A$56 lifetime, ends Friday 25 December 18:00 Sydney) and Google "FF Xmas 2026 Search AU" (A$70
-campaign total, ends at midnight on the 25th). Meta is cancelled (owner) and its A$63 is unspent.
-Change nothing in the Reddit campaign: an edit pauses it for a new review. The owner's operations
-go one at a time, each with a screenshot; the next one handed over is Habr's sandbox
-(`local_docs/Marketing/campaign/07-habr-nine-forks-ru.md`). The campaign's dates: **Tuesday 22
-December 18:00**, the numbers from both platforms, Google's ad approval and the owner's decision
-on the A$63; Wednesday noon, the reserve; Friday, both stopped and the numbers into the log.
-**Next, at /morning on 22 December: Step 161, #14**, the back-translation check of the machine
-drafts — German, French, Spanish, Portuguese and Italian first (owner, 2026-12-21), and any fix in
-one deploy on 23 December, the last day before the freeze. Its five questions of 21 December are
-unanswered, each recommended A: the scope (all Christmas text in the 18 languages: the 630 story
-phrases, the landing page's two buttons, about 70 game strings, B-43's six among them); who
-back-translates (fresh subagents that never see the English); the findings (clear meaning and
-grammar errors fixed, nuances listed for B-3); the deploy (by 23 December, after the owner's go on
-the screenshots); Tamil's six-line join line (shortened in the same step). That deploy is the
-first with bundles built by Vite 8.3.8: the same code as the live ones but for Vite's own preload
-helper (Step 158), and Safari stays unseen here. The lockfile holds Vite on 8.3.8; `npm update`
-would take 8.4.x, so leave that until after the freeze. B-29 #13 is live: a free Christmas room
-plays the whole pack, every story golden and no pay card, from 24 December 10:00 UTC to 26
-December 12:00 UTC and from 31 December 10:00 UTC to 2 January 12:00 UTC; the owner's look on 25
-December (Home's line, a game, no pay card) closes #13. No deploys 24–26 December, 31 December–1
-January or 6–7 January (#16). **Open, the owner's call:** the timer bar in a right-to-left page
-(Step 156's "Noticed"); a fix for `pack.socket.test.ts`'s case that fails only in a loaded full
-run (offered 2026-12-17); the stats page's column still named "Landing visits from /x26" and the
-Russian gift screens' «рождественские истории» (Step 159's "Noticed"). **Owed, the owner's:** the
-PayPal and Ko-fi links on `oursharedcode.com` and the books pages, in that project's session; the
-real US$2 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader confirmation
-before 1 Feb 2027. Never press "Set Up Payouts" in BMC studio: it undoes B-40. Full `npm test`
-runs time out while other projects hold the processor: rerun the failed files alone before calling
-a failure real.
+~~RESUME HERE (2026-12-21, after Step 160; pushed, CI green).~~ — carried into the note after
+Step 162.
+
+## Step 161 (audit) — parse5 8.0.1 → 8.1.1, lockfile only (2026-12-22)
+
+**Found** at this session's end, with no code changed: `npm audit` at 11 (10 moderate, 1 high),
+one over the accepted list. The new one is parse5 GHSA-wp8c-jm64-5g84 (published 2026-11-19,
+updated 2026-12-21 19:30 UTC, rated high; the session's first audit, a few hours earlier, did not
+list it): a crafted page can make the HTML parser hang (low surrogates paired wrongly; parse5
+7.0.0–8.1.0). parse5 8.0.1 came only through jsdom 28.1.0, a dev dependency of the landing site,
+whose 581 tests run in jsdom. Production was never exposed: `npm audit --omit=dev` listed i18next
+alone, before and after. **Owner decision, 2026-12-22:** "fix parse5 in its own commit, then the
+record", to the options fix (recommended) or accept by id.
+
+**Shipped:** `package-lock.json` only, by the local npm 10.9.9's `npm audit fix` (no `--force`):
+parse5 8.0.1 → 8.1.1 (2026-11-07) and the one package it asks for, entities 8.0.0 → 9.0.0
+(parse5 8.1.1 declares `entities ^9.0.0`). Both are `dev`, and nothing else in the tree uses
+either. Seven lines change; no `libc` churn, no `package.json` change, and a plain
+`npm install --package-lock-only` afterwards leaves the file byte for byte the same. The fix's
+dry run also printed 80 "add" lines for other platforms' packages (lightningcss, fsevents and
+others); none of them reached the file. Vite stays on 8.3.8. No build and no deploy: neither
+package is in one.
+
+**`npm audit`:** **10 moderate**, the accepted ids alone — glob GHSA-3g3m-2fjr-6pw4, minimatch
+GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4, i18next GHSA-6jcc-5g8w-32mx. `--omit=dev`: i18next
+alone. Glob GHSA-c6wh-w8c3-cv3g, accepted in Step 137, has left the list with no change here: its
+advisory, updated 2026-12-21, now names glob 14.0.0–14.0.5 alone, and the tree has 14.0.8, 11.1.0
+and 7.2.3. Its acceptance ends.
+
+**Gates** on this tree: typecheck, lint and format clean. `npm test` green, 3,089 tests in 120
+files, run as two groups at once: the game's server 577, the Worker 88 and shared 808; the game's
+client 857, Funny One 178 and the landing page 581. CI after the push.
+
+## Step 162 (task B-44) — the free posts: Habr skipped, the dev.to article published; #14 cancelled (2026-12-22)
+
+No code. B-44 stays open: the ads run to 25 December and most of the free posts are still to
+come. The owner did every operation in his own browser, one at a time, with a screenshot after
+each; the agent posted nothing.
+
+**Owner decisions, 2026-12-22:**
+
+- "cancel the back translation": B-29 #14 is cancelled before any work, with its 23 December
+  deploy and Tamil's shorter join line. The 18 languages' Christmas text stays as drafted, on
+  B-3's pile. B-29 stays open for #13.
+- "skip Habr, prepare the dev.to article": Habr's rules forbid text that AI generated, in part or
+  in full, or edited. The agent had written the article's last section, about a fifth of it, and
+  had prepared it on 21 December without reading that rule.
+
+**Shipped:**
+
+- **dev.to, published** by the owner on 22 December at 02:03 Sydney (15:03 UTC on the 21st), from
+  his new account `mark_web_tools`: "Nine forks in a small party game, and where I turned at
+  each",
+  <https://dev.to/mark_web_tools/nine-forks-in-a-small-party-game-and-where-i-turned-at-each-1ba5>.
+  Tags showdev, typescript, webdev and ai; an 8-minute read; a cover (1000×420), two pictures
+  (the game's screens, 2000×1440; the "AI on holiday" cartoon, 1024×1024) and three code blocks.
+  Its AI label is "Some AI", shown on the page as "AI-assisted".
+- **Reworked for dev.to's rules**, which allow an AI-assisted article with a disclosure but not
+  one that promotes your own business: the disclosure at the top; no pack, price or Christmas
+  offer; one link to the game, `/dev/`. Two facts corrected against the public `funny-stories`
+  code and this log: the style suffix shown is an older, shorter version (the article says so),
+  and a picture costs about 190 Neurons as measured, not 300–600.
+- **The first line, edited after publishing** (02:11 Sydney), because the owner's own wording
+  left out the translation. Live: "This article was created with the help of AI: I wrote the
+  first part in Russian and Claude translated it; Claude also wrote the section "Half a year
+  later" from the project's log. The game itself was built with Claude Code."
+- Files, not tracked, in `local_docs/Marketing/campaign/`: `05-nine-forks-en.md` (notes and
+  article), `05-nine-forks-en-PASTE.md` and `05-nine-forks-en-FINAL.md` (the body as pasted, then
+  with the uploaded pictures' addresses), all three with the live first line;
+  `media/devto-cover-1000x420.png`, `media/devto-1-screens.png` and
+  `media/devto-2-ai-on-holiday.png`; `.screens/devto-cover.mjs`, which draws the cover.
+  `README.md`, `02-posts-en.md` and `03-posts-ru.md` mark Habr skipped.
+
+**Each venue's rule on AI-written text**, read 22 December (read again before relying on it):
+
+- Habr: forbidden. Skipped.
+- Hacker News: forbidden in posts and comments, AI-edited text included. The Show HN comment
+  drafted in `06-almost-nothing-en.md` is not to be used: the owner writes his own, or Show HN is
+  skipped.
+- dev.to: allowed with a disclosure. Comments must not be AI-written: the owner answers in his
+  own words.
+- vc.ru and DTF: no rule on AI text in the pages read (their rules date from 2019). A link to
+  your own project is allowed when not used for commercial purposes; posts that promote
+  commercial services are forbidden.
+- Pikabu: not read (its rules page came back unreadable, its Gamedev community answered 403).
+  r/ClaudeAI and LinkedIn: not read yet.
+
+**Checked:** the article's code samples against the public `funny-stories` source (`storyIndex`
+and `reserveImageSlot` match); the 60-second recovery window and MyMemory's 5,000 words a day;
+every link answered 200, both uploaded pictures too, at their sizes. The live page and its public
+API after publishing: 200, the cover, 4 tags, 3 code blocks, 2 pictures, no leftover markers, no
+"noindex", the AI-assisted label. After the edit: still `some_ai`, the same tags, and the body
+differs from `05-nine-forks-en-FINAL.md` in the first line alone. At 08:50 Sydney: 0 reactions, 0
+comments.
+
+**Corrected before publishing:** the agent had "corrected" the article's sentence on the
+profanity filter; the published `MODERATION.md` says all 15 language codes have a native
+matcher, so the original sentence went back. `devto-2-ai-on-holiday.png` was a WebP file under a
+.png name, which Windows would not open; ffmpeg made it a real PNG.
+
+**Read, the counters** at about 23:55 Sydney on 21 December (12:55 UTC), some 80 minutes after
+Reddit's ads went live: 57 landing visits marked `xmas` (47 desktop, 10 mobile), most from the
+US; 3 presses of the Christmas button among all landing visitors, some possibly ours; 1 PayID
+press, from a direct visit. Too early to judge, but a first sign that visitors stop at the
+landing page rather than that the ads bring none.
+
+**Not checked:** how the counters show the article's visitors (its game link is `/dev/`, a door
+that forwards to the game with `?pack=dev` and runs no counting script on the landing host); the
+article's views (dev.to's public API gives none).
+
+**Owed (B-44 stays open):**
+
+- The r/ClaudeAI post (`02-posts-en.md` part 1, planned for 08:00 on 22 December, not yet handed
+  over): the subreddit's rules on project posts and AI-written text first; its numbers brought up
+  to date (it says 157 steps, about 10,600 log lines and 239 commits); ask whether the owner has
+  an older Reddit account, since `u/mark_web_tools` is a day old with 1 karma and subreddit
+  filters may hold its posts.
+- dev.to comments, answered by the owner in his own words.
+- Tuesday 22 December, 18:00 Sydney: clicks and cost per click from Reddit and Google, Google's
+  ad approval, the counters again (button presses too), then the owner's decision on the A$63;
+  the vc.ru post. 23:00: Show HN, only with a comment of the owner's own.
+- Wednesday noon: the reserve (A$21); then r/WebGames, Pikabu (its rules first) and DTF.
+  Thursday: community groups and OzBargain.
+- Friday 25 December: Reddit stops at 18:00 and Google at midnight; each platform's spend and
+  clicks and the counters into this log; the owner's look at the free Christmas day closes #13.
+
+**Gates:** no code. The six gates ran on this tree for Step 161, above; this step's tracked
+files are this log and `steering/tasks.md`, which Prettier does not read.
+
+**RESUME HERE (2026-12-22, after Step 162; Steps 161 and 162 committed, the push next).** Step
+161 lifts parse5 to 8.1.1 in the lockfile, for tests only, so nothing is deployed. `npm audit`:
+10 moderate, the four accepted ids alone (glob GHSA-3g3m-2fjr-6pw4, minimatch
+GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4, i18next GHSA-6jcc-5g8w-32mx); `--omit=dev`: i18next
+alone. B-44, the Christmas campaign, is open. **Paid:** Reddit "FF Xmas 2026" (A$56 lifetime,
+stops Friday 25 December 18:00 Sydney) and Google "FF Xmas 2026 Search AU" (A$70 campaign total,
+stops at midnight on the 25th); Meta cancelled (owner), its A$63 unspent. Change nothing in the
+Reddit campaign: an edit pauses it for a new review. **Free:** the dev.to article is live,
+labelled AI-assisted
+(<https://dev.to/mark_web_tools/nine-forks-in-a-small-party-game-and-where-i-turned-at-each-1ba5>);
+Habr is skipped (its rules ban AI-written text); Hacker News bans it too, so Show HN goes only
+with a comment of the owner's own; vc.ru and DTF state no rule; read Pikabu's, r/ClaudeAI's and
+LinkedIn's rules before their posts. The owner's operations go one at a time, each with a
+screenshot. **Next: the r/ClaudeAI post** (planned for 08:00 on 22 December): its rules first,
+then its numbers brought up to date, then one operation at a time. **Tuesday 22 December
+18:00:** the numbers from both platforms, Google's ad approval and the counters (the first
+evening: 57 marked visits, 3 presses of the Christmas button), then the owner's decision on the
+A$63; the vc.ru post; 23:00 Show HN. Wednesday noon, the reserve; Friday, both stopped and the
+numbers into the log. **#14 is cancelled** (owner, 2026-12-22): the 18 languages' Christmas text
+stays as drafted, on B-3's pile, Tamil's six-line join line with it, and no deploy is planned
+before the freeze. The next deploy, whenever it comes, is the first with bundles built by Vite
+8.3.8: the same code as the live ones but for Vite's own preload helper (Step 158), and Safari
+stays unseen here. The lockfile holds Vite on 8.3.8; `npm update` would take 8.4.x, so leave that
+until after the freeze. B-29 #13 is live: a free Christmas room plays the whole pack, every story
+golden and no pay card, from 24 December 10:00 UTC to 26 December 12:00 UTC and from 31 December
+10:00 UTC to 2 January 12:00 UTC; the owner's look on 25 December (Home's line, a game, no pay
+card) closes #13. No deploys 24–26 December, 31 December–1 January or 6–7 January (#16). **Open,
+the owner's call:** the timer bar in a right-to-left page (Step 156's "Noticed"); a fix for
+`pack.socket.test.ts`'s case that fails only in a loaded full run (offered 2026-12-17); the stats
+page's column still named "Landing visits from /x26" and the Russian gift screens'
+«рождественские истории» (Step 159's "Noticed"). **Owed, the owner's:** the PayPal and Ko-fi
+links on `oursharedcode.com` and the books pages, in that project's session; the real US$2
+sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader confirmation before 1 Feb
+2027. Never press "Set Up Payouts" in BMC studio: it undoes B-40. Full `npm test` runs time out
+while other projects hold the processor: rerun the failed files alone before calling a failure
+real.

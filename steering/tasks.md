@@ -874,7 +874,8 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
       owner 2026-11-29: daily, each kept three days; a drill reading a restored copy; Oracle only),
       #13 free
       full Christmas on 25 December (only if live before the 24 December freeze), #14 a
-      back-translation check of the 18 machine drafts.
+      back-translation check of the 18 machine drafts (**#14 cancelled 2026-12-22, owner, before
+      any work**; the drafts stay on B-3's pile).
   - **The paid code done 2026-11-22 (Step 122)** — end to end, no payment yet (design §4.4,
     §5, §11). `XMAS26-XXXX-XXXX` is signed with `PACK_CODE_SECRET` (the VM's `.env` only) and
     read by the shared `parseCode` (any case or separators, O for 0, I and L for 1); the
@@ -1453,9 +1454,11 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
   - *D3 A:* Monday 21 December 18:00 to Friday 25 December 18:00, Sydney time; from Thursday
     21:00, when the free day opens (B-29 #13), the ads say "free today".
   - *D4, no* (to a full Habr account): «Девять развилок» goes to Habr's sandbox and nowhere else
-    in Russian; vc.ru, Pikabu and DTF carry the Russian side.
+    in Russian; vc.ru, Pikabu and DTF carry the Russian side. *(Habr skipped by the owner,
+    2026-12-22, before posting: its rules ban text written or edited by AI.)*
   - *D5 A:* the materials first; B-29 #14 the day after, German, French, Spanish, Portuguese and
-    Italian first, with one deploy on 23 December.
+    Italian first, with one deploy on 23 December. *(#14 and its deploy cancelled by the owner,
+    2026-12-22.)*
   - *Rules:* ads go to adults, "friends and family" and never "for kids" (FM-ID-2); every post
     says who the author is; an article about the first version ends with an honest account of
     what the second one changed; Russian texts name no price, since no rail takes a Russian card.
@@ -1464,6 +1467,10 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
   - **Step 160:** the ads, in the owner's hands on 21 December: Reddit live (A$56 lifetime, to
     Friday 18:00), Google Search published (A$70 campaign total, to midnight on the 25th); Meta
     cancelled by the owner, its A$63 unspent until his decision on 22 December at 18:00.
+  - **Step 162:** the free posts begun on 22 December: Habr skipped by the owner (its rules ban
+    AI-written text); the dev.to article published by the owner, labelled AI-assisted. Each
+    venue's rule on AI text is in the log; Hacker News bans it, so Show HN goes only with the
+    owner's own comment.
   - *Done:* the ads ran inside the budget and stopped on Friday 25 December; each platform's spend
     and clicks, and the counters' marked visits, Christmas games and pay pages, are in the log.
 

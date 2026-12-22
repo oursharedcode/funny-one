@@ -11022,8 +11022,16 @@ article's views (dev.to's public API gives none).
 **Gates:** no code. The six gates ran on this tree for Step 161, above; this step's tracked
 files are this log and `steering/tasks.md`, which Prettier does not read.
 
-**RESUME HERE (2026-12-22, after Step 162; Steps 161 and 162 committed, the push next).** Step
-161 lifts parse5 to 8.1.1 in the lockfile, for tests only, so nothing is deployed. `npm audit`:
+**Pushed 2026-12-22** on the owner's "yes, commit both and push": `4ada3f4` (Step 161) and
+`3a513a9` (Step 162); CI green (run 50973257225, `build`). No deploy: nothing in either is
+served.
+
+~~RESUME HERE (2026-12-22, after Step 162; Steps 161 and 162 committed, the push next).~~ —
+carried into the note below.
+
+**RESUME HERE (2026-12-22, after Step 162; Steps 161 and 162 pushed, CI green).** Step 161 is
+`4ada3f4` and Step 162 `3a513a9`. Step 161 lifts parse5 to 8.1.1 in the lockfile, for tests only,
+so nothing is deployed. `npm audit`:
 10 moderate, the four accepted ids alone (glob GHSA-3g3m-2fjr-6pw4, minimatch
 GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4, i18next GHSA-6jcc-5g8w-32mx); `--omit=dev`: i18next
 alone. B-44, the Christmas campaign, is open. **Paid:** Reddit "FF Xmas 2026" (A$56 lifetime,

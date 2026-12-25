@@ -1332,7 +1332,8 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
     ("holiday" for the plan's "Christmas", since it stands on 1 January too); no pay card.
     Checked in Chromium, 175 checks, with a control run. **Pushed and deployed 2026-12-16**
     (`efbd9b9`, CI green, after Step 154's semver lockfile fix): live `/config` names both days.
-    *Owed:* the owner's look on 25 December, which closes #13.
+    **#13 closed 2026-12-25 (Step 165):** the owner saw the line on Home and in the lobby and
+    played a room with 2 bots; every story was a Christmas one, and no pay card appeared.
 - **B-29a** A Southern-Hemisphere summer edition for Australia and Brazil (owner decision
   2026-11-05, D5 under B-29): Christmas in summer — the beach and the barbecue that chr26 had
   until the owner's ru edit of 2026-11-05 are its seed. An edition of its own beside chr26, not
@@ -1476,6 +1477,10 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
     (Meta's A$63 waits for Wednesday noon; Google blocks "kids" searches); the vc.ru article
     published in «Трибуна»; Show HN skipped (no Hacker News account, and HN restricts Show HNs
     from newcomers).
+  - **Step 165:** 23–25 December: DTF and OzBargain published by the owner; r/WebGames, Pikabu
+    and the posts to Russian speakers, families and Facebook groups skipped; the A$84 of Meta's
+    share and the reserve kept; no replies to comments; the numbers to the 24th in the log.
+    *Owed:* both platforms' final numbers and the counters for the 25th.
   - *Done:* the ads ran inside the budget and stopped on Friday 25 December; each platform's spend
     and clicks, and the counters' marked visits, Christmas games and pay pages, are in the log.
 

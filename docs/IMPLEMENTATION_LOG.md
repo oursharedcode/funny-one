@@ -11144,7 +11144,8 @@ Prettier does not read.
 ~~RESUME HERE (2026-12-22, after Step 163; committed, the push next).~~ — carried into the note
 below.
 
-**RESUME HERE (2026-12-22, after Step 163; pushed, CI green).** Step 163 is `16dfcd2`, a record
+~~RESUME HERE (2026-12-22, after Step 163; pushed, CI green).~~ — carried into the note below.
+Step 163 is `16dfcd2`, a record
 only, after Steps 161 (`4ada3f4`) and 162 (`3a513a9`); nothing is deployed.
 `npm audit` at 22:42: 10 moderate, the four accepted ids alone; `--omit=dev`: i18next alone.
 B-44, the Christmas campaign, is open. **Paid:** Reddit "FF Xmas 2026" (A$56 lifetime, stops
@@ -11187,3 +11188,132 @@ books pages, in that project's session; the real US$2 sponsorship (D4 of Step 12
 live-badge look; Funny Multi's trader confirmation before 1 Feb 2027. Never press "Set Up
 Payouts" in BMC studio: it undoes B-40. Full `npm test` runs time out while other projects hold
 the processor: rerun the failed files alone before calling a failure real.
+
+## Step 164 (audit) — postcss-selector-parser 6.1.5 → 6.1.6, lockfile only (2026-12-23)
+
+**Found** at the session's start, with no code changed: `npm audit` listed one advisory over the
+accepted four, GHSA-67xj-gfww-g738 (moderate, published 2026-12-22 18:42 UTC), in
+postcss-selector-parser 6.1.5, a dev dependency that comes through tailwindcss. **Owner decision,
+2026-12-23:** the fix in its own commit, the push on the owner's word.
+
+**Shipped:** `package-lock.json` only, by `npm audit fix` (no `--force`). No deploy: the client's
+CSS, rebuilt with 6.1.6, is byte for byte the live `index-JM-giRB6.css`.
+
+**`npm audit`:** 10 moderate, the accepted ids alone (glob GHSA-3g3m-2fjr-6pw4, minimatch
+GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4, i18next GHSA-6jcc-5g8w-32mx); `--omit=dev`: i18next
+alone.
+
+**Gates** on this tree: typecheck, lint and format clean; `npm test` green, 3,089 tests: the
+game's server 577, the Worker 88, shared 808, the game's client 857, Funny One 178, the landing
+page 581. CI after the push.
+
+## Step 165 (tasks B-44, B-29 #13) — the campaign's last three days: DTF and OzBargain published, the free Christmas day checked (2026-12-23 to 25)
+
+**Owner decisions, 2026-12-23** ("I agree with the recommendations, go"):
+
+- The unspent A$84 (Meta's A$63 and the A$21 reserve) stays unspent.
+- Posts to Russian speakers and to families abroad go only into chats the owner already belongs
+  to. There was no such chat, and the message to friends was skipped, so neither was posted.
+- Pikabu skipped: its rule 8.1 counts a free service with another way of earning as commercial.
+- r/WebGames skipped: its rule on AI (added 20 November 2026) bans AI-made games, posts, art, text
+  and code. The Reddit ad group "Party" also shows there; it was left alone, since an edit pauses
+  the campaign.
+- The Facebook community groups were not posted to: the owner had cancelled Facebook.
+
+**Published by the owner, 24 December:**
+
+- **DTF**, about 20:00 Sydney, account Novygod27, topic «Инди», under a New Year 2027 title, with
+  three sentences on the free New Year days:
+  <https://dtf.ru/indie/5493363-bespoleznaya-igra-pro-obezyan>.
+- **OzBargain**, soon after 21:00, account markwebtools, tagged as associated with
+  `oursharedcode.com`, ending 26 December 23:00: <https://www.ozbargain.com.au/node/990332>. On 25
+  December the owner added to its first paragraph that the cartoons are drawn by AI.
+
+**Owner decision, 2026-12-25:** no replies to comments on either site ("a waste of time and
+risky").
+
+**Russian parents' forums** (owner request, 2026-12-25). No post: eva.ru, u-mama.ru, Sibmama and
+baby.ru all forbid advertising your own site without an agreement (baby.ru: commercial accounts and
+posts that are only a link). Babyblog, Littleone, Woman.ru, Vladmama and NN.ru could not be read from
+this PC. Instead the owner wrote to baby.ru's editors, whose article of 24 December on paper «Чепуха»
+says online versions exist and names none:
+<https://www.baby.ru/articles/igry/igra-chepuha-na-bumage/>.
+
+**The free Christmas day works; B-29 #13 is closed.** Home's line appeared just after 21:00 on 24
+December, as planned. On 25 December the owner saw it on Home and in the lobby and played a room
+with 2 bots: every story was a Christmas one, and no pay card appeared. The live `/config` names 25
+December and 1 January. The second window, from 31 December 21:00 to 2 January 23:00 Sydney, uses
+the same code and has not been seen.
+
+**Checked:**
+
+- The DTF post, fetched signed out at 20:04 on 24 December: status 200, the title, the text, both
+  captions and both links. On 25 December at 09:26: a counter of 1,510, 0 likes, 4 comments, all
+  unfriendly, two of them about AI-written work.
+- The OzBargain deal, signed out on 25 December about 09:30: visible, 166 clicks, one vote up and
+  one down, 2 comments, both critical of AI.
+- vc.ru and dev.to on 23 December: both articles live, no comments.
+- From Russia, by check-host.net on 25 December (the owner approved sending it the two addresses): the
+  landing page opened from all five of its Russian servers; one game picture, on the Cloudflare
+  address, opened from four, and timed out at 25 seconds on the fifth in three tries of three. Those
+  are data-centre servers: home and mobile providers there, and a game itself, are untested. The
+  counters show no visit from Russia since 18 October.
+
+**The ads so far** (the owner's screenshots, 21–23 December):
+
+| | Spent | Impressions | Clicks | A click | CTR |
+| --- | --- | --- | --- | --- | --- |
+| Reddit | A$28.61 of A$56 | 8,015 | 47 | A$0.61 | 0.586% |
+| Google | A$6.92 of A$70 | 123 | 7 | A$0.99 | 5.69% |
+
+On Reddit the group "Builders" had 34 of the clicks for A$20.61 and "Party" 13 for A$8.00.
+
+**The landing page's counters** (UTC days; the 25th only to 16:26 Sydney; our own visits are
+in them):
+
+| | 21 Dec | 22 Dec | 23 Dec | 24 Dec | 25 Dec so far |
+| --- | --- | --- | --- | --- | --- |
+| Ad visits, phone | 23 | 27 | 31 | 55 | 16 |
+| Ad visits, computer | 47 | 4 | 6 | 4 | 0 |
+| Visits from other sites | 0 | 2 | 0 | 62 | 11 |
+| Opened the game from the page | 4 | 2 | 2 | 33 | 7 |
+| Presses of the top Christmas button | 3 | 1 | 0 | 16 | 4 |
+| Christmas games started from the page | 1 | 0 | 0 | 3 | 0 |
+
+The 24th, with OzBargain and the free pack, brought more game openings than the three days before
+it together. All three of its Christmas games from the page were played with bots. The counters do
+not name the sites behind the 62 visits; OzBargain's own count of 166 clicks makes it the likely
+source of most.
+
+**Not checked:** the r/ClaudeAI moderators' and baby.ru's answers; the ads' final numbers.
+
+**Owed (B-44 stays open):** Reddit's final numbers after it stops on 25 December at 18:00 Sydney;
+Google's after midnight, read on the 26th; the counters for the 25th; then the leftover Google
+draft (Step 160) deleted.
+
+**Gates:** no code. `npm audit` again on 25 December at 16:26 Sydney: 10 moderate, the four accepted
+ids alone; `--omit=dev`: i18next alone. Step 164's gates ran on this tree but for this log and
+`steering/tasks.md`, which Prettier does not read.
+
+**RESUME HERE (2026-12-25, after Step 165; committed, the push next).** Step 164 is `c31eeb4`, a
+lockfile fix; Step 165 is a record only. Nothing is deployed. `npm audit` on 25 December: 10
+moderate, the four accepted ids alone; `--omit=dev`: i18next alone. **Next:** B-44's last numbers.
+Reddit "FF Xmas 2026" stops on 25 December at 18:00 Sydney and Google "FF Xmas 2026 Search AU" at
+midnight; ask the owner for a screenshot of each, read the counters for the 25th, and log them as
+the next step, which closes B-44; then the leftover Google draft is deleted. Meta's A$63 and the A$21 reserve stay
+unspent. **Published:** dev.to, vc.ru, DTF, OzBargain. **Skipped by the owner, not to be offered
+again:** Habr, Show HN, r/WebGames, Pikabu, Facebook, posts to Russian speakers and to families,
+#14, and replies to comments on DTF and OzBargain. B-29 #13 is closed; the pack is free again
+from 31 December 21:00 to 2 January 23:00 Sydney with no deploy needed. No deploys 24–26 December,
+31 December–1 January or 6–7 January (#16). The next deploy, whenever it comes, is the first with
+bundles built by Vite 8.3.8 (Step 158). The lockfile holds Vite on 8.3.8; `npm update` would take
+8.4.x, so leave that until after the freeze. **Open, the owner's call:** the timer bar in a
+right-to-left page (Step 156's "Noticed"); a fix for `pack.socket.test.ts`'s case that fails only in
+a loaded full run (offered 2026-12-17); the stats page's column still named "Landing visits from
+/x26" and the Russian gift screens' «рождественские истории» (Step 159's "Noticed"). **Owed, the
+owner's:** the r/ClaudeAI moderators' answer, in the Reddit inbox; baby.ru's answer, by email
+(a price list is not to be paid without a decision); the PayPal and Ko-fi links on
+`oursharedcode.com` and the books pages, in that project's session; the real US$2 sponsorship (D4 of
+Step 125); the live-badge look; Funny Multi's trader confirmation before 1 Feb 2027. Never press
+"Set Up Payouts" in BMC studio: it undoes B-40. Full `npm test` runs time out while other projects
+hold the processor: rerun the failed files alone before calling a failure real.

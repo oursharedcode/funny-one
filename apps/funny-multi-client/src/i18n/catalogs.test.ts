@@ -40,6 +40,7 @@ import bn from './bn.json';
 import ar from './ar.json';
 import sw from './sw.json';
 import yo from './yo.json';
+import { lastPaidDay } from '../packDay';
 
 type Catalog = Record<string, unknown>;
 const CATALOGS: Record<string, Catalog> = {
@@ -203,6 +204,17 @@ describe('catalogue coverage', () => {
       expect(PACK_INVITES[code as Language].title, `${code} invitation`).toContain(title);
       const invite = (catalog.lobby as Record<string, string>).invite!;
       expect(invite, `${code}.json lobby.invite`).not.toMatch(/[\p{Nd}\p{Sc}]/u);
+    }
+  });
+
+  it('ends a Russian sentence once after a date (Step 166)', () => {
+    // A Russian date closes with its own full stop ("1 августа 2027 г."), so
+    // a text that adds another after {{date}} shows two.
+    const date = lastPaidDay('chr26', 'ru');
+    expect(date).toMatch(/г\.$/);
+    for (const path of leafPaths(ru)) {
+      const text = (leaf(ru, path) as string).replace('{{date}}', date);
+      expect(text, `ru.json ${path}`).not.toContain('г..');
     }
   });
 });

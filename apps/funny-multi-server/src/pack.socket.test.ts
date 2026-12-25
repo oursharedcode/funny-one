@@ -38,10 +38,15 @@ async function lobbyOf(
   harness = h;
   const sockets = [await h.connect(), await h.connect(), await h.connect()];
   const lobbies = sockets.map((s) => collect<LobbyUpdatePayload>(s, 'lobby:update'));
+  // The create ack comes before the room's first update. Unless that one is
+  // waited for, the host's waits below each settle on the update before
+  // theirs, and the last join's can arrive after this returns (Step 166).
+  const created = once<LobbyUpdatePayload>(sockets[0]!, 'lobby:update');
   const { roomCode } = await emitWithAck<{ roomCode: string }>(sockets[0]!, 'room:create', {
     nickname: 'host',
     language,
   });
+  await created;
   for (let i = 1; i < 3; i++) {
     // Every player in the room so far sees the join, the newcomer included.
     const joined = sockets.slice(0, i + 1).map((s) => once<LobbyUpdatePayload>(s, 'lobby:update'));

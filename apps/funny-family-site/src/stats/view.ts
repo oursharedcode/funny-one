@@ -5,8 +5,9 @@
 // of the page's two designs, the days, and where the visits came from — by
 // Step 79 their countries too, on a map of the page's own (worldMap.ts).
 // Step 119: the Christmas 2026 edition's two buttons on the landing page go
-// to Funny Multi too, so they count among its clicks, and /x26 among the
-// referrers. Step 123: the edition's paying half — its pay card, its pay page
+// to Funny Multi too, so they count among its clicks, and visits marked
+// `?from=xmas` among the referrers: /x26's at first, the Christmas ads' since
+// (Step 166). Step 123: the edition's paying half — its pay card, its pay page
 // by the door it was opened from, and the pay button by the way to pay.
 // Built with DOM calls and text nodes only: nothing in the answer is ever
 // parsed as HTML.
@@ -67,7 +68,7 @@ const REFERRERS: Record<string, string> = {
   oursharedcode: 'oursharedcode.com',
   games: 'The games',
   other: 'Other websites',
-  xmas: 'The /x26 address: a Christmas story’s QR code',
+  xmas: 'The Christmas ads',
 };
 const DEVICES: Record<string, string> = { m: 'Phone-sized screen', d: 'Larger screen' };
 // Step 76: the header's Support Author ♥ opens a gift sheet on the landing
@@ -520,10 +521,10 @@ function languageTable(rows: readonly Row[], names: Record<string, string>): HTM
 
 // Step 117 (B-29, D2 A): the Christmas 2026 edition's funnel, per language.
 // Website only, like every count but a visit: the Android app sends neither.
-// Step 119: the landing page's part of it first, visits sent by /x26 and
-// clicks on the edition's two buttons. Step 123: a second table for the
-// paying half — the pay card, the pay page by its door, the pay button by
-// its rail.
+// Step 119: the landing page's part of it first, visits marked as sent by the
+// Christmas ads (until Step 123, by /x26) and clicks on the edition's two
+// buttons. Step 123: a second table for the paying half — the pay card, the
+// pay page by its door, the pay button by its rail.
 type Column = (match: Match) => number;
 
 /**
@@ -578,7 +579,7 @@ function christmasSection(rows: readonly Row[], names: Record<string, string>): 
     table(
       [
         'Language',
-        'Landing visits from /x26',
+        'Landing visits from the Christmas ads',
         'Christmas buttons clicked',
         'Games with the Christmas stories',
         'Games with them switched off',
@@ -591,7 +592,7 @@ function christmasSection(rows: readonly Row[], names: Record<string, string>): 
       'Website only. Each player’s tab counts a game once, when its first round starts, with the host’s switch as it stood then; and a golden story’s cartoon once, in the reveal or the gallery. The language is the one each player’s screen is in. “With bots” counts those games, on or off, that had fewer than three players, bots taking the empty seats.',
     ),
     note(
-      'The first two columns are the landing page’s: a visit sent there by the /x26 address (the QR code on a golden story’s download), and a click on one of the edition’s two buttons, in the page’s language. The buttons lead to Funny Multi, so their clicks count among its clicks above and below too. Once the pay page is live, /x26 leads to it and no longer to the landing page: its visits are then in the table below.',
+      'The first two columns are the landing page’s: a visit sent there by a paid Christmas ad, whose link carries a mark of its own, and a click on one of the edition’s two buttons, in the page’s language. The buttons lead to Funny Multi, so their clicks count among its clicks above and below too. Until the pay page went live on 25 November 2026, the first column counted the /x26 address (the QR code on a golden story’s download) instead; /x26 now leads to the pay page, and its visits are in the table below.',
     ),
     h('h3', {}, 'Paying for it'),
     table(

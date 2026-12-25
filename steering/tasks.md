@@ -1483,6 +1483,20 @@ T-9.4's "gated off in store-shell builds" — travels with whichever of B-1/B-2 
     *Owed:* both platforms' final numbers and the counters for the 25th.
   - *Done:* the ads ran inside the budget and stopped on Friday 25 December; each platform's spend
     and clicks, and the counters' marked visits, Christmas games and pay pages, are in the log.
+- **B-45** Four small fixes that earlier steps had left to the owner ("Noticed" in Steps 156, 157
+  and 159; owner decisions 2026-12-25, "go ahead with all five recommended options"):
+  - *D3 A:* all four in one step: the timer bar in a right-to-left page; the stats page's column
+    still named after /x26; the Russian gift texts; the `pack.socket.test.ts` case that failed
+    only in a loaded full run.
+  - *D4 A:* the Russian gift texts say «Новогодний подарок» and «новогодние истории», as the
+    pack's Russian name does. Added the same evening: one full stop after a Russian date, not
+    two. Ukrainian has the same fault and stays as it is (owner: "do not remove the Ukrainian
+    double full stop").
+  - *D5 A:* deployed on 8 January 2027 or later, after the last freeze.
+  - **Step 166:** all four fixes, with their tests and browser checks.
+    *Owed:* the deploy of the game and the landing page.
+  - *Done:* the six gates; the timer bar, the gift screens and the stats page seen in a real
+    browser; deployed.
 
 ## Dependency notes
 

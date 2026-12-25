@@ -219,7 +219,7 @@ describe('renderStats', () => {
     ]);
   });
 
-  it('counts the landing page’s Christmas buttons and /x26 visits, as clicks to Funny Multi too (Step 119)', () => {
+  it('counts the landing page’s Christmas buttons and the ads’ visits, as clicks to Funny Multi too (Step 119)', () => {
     const root = render({
       ...SUMMARY,
       days: {
@@ -251,7 +251,7 @@ describe('renderStats', () => {
       ['Deutsch (Deutschland)', '3', '2'],
     ]);
     expect(tableOf(root, 'Where the landing page’s visits came from')).toContainEqual([
-      'The /x26 address: a Christmas story’s QR code',
+      'The Christmas ads',
       '4',
       '28.6%',
     ]);

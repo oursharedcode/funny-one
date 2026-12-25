@@ -7,6 +7,9 @@
 // B-43 (Step 156): the bar starts after the player's name chip (RoomHeader's
 // `--name-chip-end`), so the mascot, walking left as time runs out, stops
 // short of the name instead of covering it.
+//
+// Step 166: `dir="ltr"`, so in a right-to-left page the fill keeps to the left
+// as well, and its end stays under the mascot, which is placed by `left`.
 
 import { useEffect, useState } from 'react';
 import TimerCharacter from './art/TimerCharacter';
@@ -33,6 +36,8 @@ export default function TimerBar({ deadline, duration }: Props) {
 
   return (
     <div
+      dir="ltr"
+      data-testid="timer-bar"
       className="fixed top-0 right-0 h-2 bg-amber-200 z-10"
       style={{ left: 'var(--name-chip-end, 0px)' }}
     >

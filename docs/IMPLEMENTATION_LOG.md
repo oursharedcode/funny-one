@@ -11295,7 +11295,11 @@ draft (Step 160) deleted.
 ids alone; `--omit=dev`: i18next alone. Step 164's gates ran on this tree but for this log and
 `steering/tasks.md`, which Prettier does not read.
 
-**RESUME HERE (2026-12-25, after Step 165; committed, the push next).** Step 164 is `c31eeb4`, a
+**Pushed 2026-12-25:** `2e8745e`; CI green (run 51738971355, `build`). No deploy: nothing in it is
+served.
+
+~~RESUME HERE (2026-12-25, after Step 165; committed, the push next).~~ — carried into the note
+after Step 166. Step 164 is `c31eeb4`, a
 lockfile fix; Step 165 is a record only. Nothing is deployed. `npm audit` on 25 December: 10
 moderate, the four accepted ids alone; `--omit=dev`: i18next alone. **Next:** B-44's last numbers.
 Reddit "FF Xmas 2026" stops on 25 December at 18:00 Sydney and Google "FF Xmas 2026 Search AU" at
@@ -11317,3 +11321,78 @@ owner's:** the r/ClaudeAI moderators' answer, in the Reddit inbox; baby.ru's ans
 Step 125); the live-badge look; Funny Multi's trader confirmation before 1 Feb 2027. Never press
 "Set Up Payouts" in BMC studio: it undoes B-40. Full `npm test` runs time out while other projects
 hold the processor: rerun the failed files alone before calling a failure real.
+
+## Step 166 (task B-45) — four small fixes: the timer bar right to left, the stats column's name, the Russian gift texts, a flaky test (2026-12-25)
+
+**Owner decisions, 2026-12-25** ("go ahead with all five recommended options"): all four fixes in
+one step; in Russian «Новогодний подарок» and «новогодние истории»; the deploy on 8 January 2027
+or later, after the last freeze; B-44 closed in one step once Google's numbers are final; the map
+of visits by country kept in the private campaign folder, its main figures in that step. Later the
+same evening: "yes, remove the double full stop too" (Russian), and "do not remove the Ukrainian
+double full stop".
+
+**Shipped:**
+
+- **The timer bar in Hebrew, Arabic and Persian** (Step 156's "Noticed"): the coloured part was
+  anchored to the right while the mascot, placed by `left`, walked from the other end. `TimerBar`
+  now has `dir="ltr"`, so the coloured part's end is under the mascot in every language.
+- **The stats page:** "Landing visits from /x26" is now "Landing visits from the Christmas ads", and
+  the source "The /x26 address…" is "The Christmas ads". The note under the table says the column
+  counted the /x26 address until the pay page went live on 25 November 2026.
+- **The Russian gift texts:** three said «рождественские» where the pack is «Новогодний набор»; they
+  now say «Новогодний подарок» and «новогодние истории». Four put a full stop after a date that
+  ends in its own («до 1 августа 2027 г..»); the extra one is gone.
+- **`pack.socket.test.ts`:** the server answers `room:create` before it sends the room's first
+  `lobby:update`, so each of the host's waits settled on the update before its own, and under load
+  the last one arrived inside the next test. `lobbyOf` now waits for that first update, as
+  `paidRooms.socket.test.ts` has since Step 124.
+
+**Noticed, left by the owner's decision:** the same four gift texts in Ukrainian end «…2027 р..». No
+other language's long date ends in a full stop.
+
+**Tests:** `TimerBar.test.tsx`, new, 1 (in a right-to-left page the mascot's `left` equals the
+coloured part's width, in an `ltr` bar); `catalogs.test.ts` 1 (no Russian text shows two full stops
+after a date; the old texts had four); the stats page's label test amended.
+
+**Checked in a real browser** (scratch scripts in `.screens/`, not tracked; local production builds):
+
+- The timer bar in English, Hebrew and Arabic at about 6, 28 and 48 seconds: 39 checks passed. The
+  old build failed 18, all in Hebrew and Arabic. Persian was not run.
+- The gift flow, with the Russian screens at 320 px: 55 checks passed; the offer, the ready link and
+  the friend's Home were read on the screenshots.
+- The stats page with the live 7-day counters, desktop and phone: the new names shown, nothing wider
+  than the screen, no page errors.
+- The test's cause, with a throwaway script: without the wait, the host's first awaited update was
+  the stale one in 4 rooms of 4; with it, the right one in 4 of 4.
+
+**Gates** on this tree: typecheck, lint and format clean; `npm test` green in one run, 3,091 tests:
+the game's server 577, the Worker 88, shared 808, the game's client 859, Funny One 178, the landing
+page 581. `npm audit`: 10 moderate, the four accepted ids alone; `--omit=dev`: i18next alone. CI
+after the push.
+
+**Owed:** the deploy of the game and the landing page, on 8 January 2027 or later. B-45 stays open
+until then.
+
+**RESUME HERE (2026-12-25, after Step 166; committed, the push next).** Step 166 fixes four small
+things in the game, the landing page's stats and one test; nothing is deployed. **Next, on 26
+December after 11:00 Sydney** (when the counters' 25 December, a UTC day, is complete): Step 167,
+which closes B-44. Ask the owner for Google's final numbers ("FF Xmas 2026 Search AU", stopped at
+midnight), one small operation at a time; read the counters for the 25th; log spend, clicks, cost a
+click, marked visits, Christmas games, pay pages, the map's figures and a short verdict; the owner
+deletes the leftover Google draft. **Reddit is final** (the owner's screenshots, 25 December about
+20:00, 21–25 December): A$56.00 of A$56, 16,103 impressions, 95 clicks, A$0.59 a click, CTR 0.590%;
+"Builders" 74 clicks for A$44.39, "Party" 21 for A$11.61; both ended by schedule. The same numbers
+are in `local_docs/Marketing/campaign/01-ads.md`, and the map is `Countries_Dec_2026.png` beside it
+(neither tracked). Meta's A$63 and the A$21 reserve stay unspent. **Then:** the deploy (B-45), on 8
+January or later, the first with bundles built by Vite 8.3.8 (Step 158); no deploys 24–26 December,
+31 December–1 January or 6–7 January (#16). The lockfile holds Vite on 8.3.8; `npm update` would
+take 8.4.x, so leave that until after the freeze. The pack is free again from 31 December 21:00 to 2
+January 23:00 Sydney with no deploy needed. **Published:** dev.to, vc.ru, DTF, OzBargain. **Skipped
+by the owner, not to be offered again:** Habr, Show HN, r/WebGames, Pikabu, Facebook, posts to
+Russian speakers and to families, #14, replies to comments on DTF and OzBargain, and the Ukrainian
+double full stop. **Owed, the owner's:** the r/ClaudeAI moderators' answer, in the Reddit inbox;
+baby.ru's answer, by email (a price list is not to be paid without a decision); the PayPal and Ko-fi
+links on `oursharedcode.com` and the books pages, in that project's session; the real US$2
+sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader confirmation before 1 Feb
+2027. Never press "Set Up Payouts" in BMC studio: it undoes B-40. Full `npm test` runs time out while
+other projects hold the processor: rerun the failed files alone before calling a failure real.

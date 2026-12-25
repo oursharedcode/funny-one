@@ -18,8 +18,8 @@
 // the referrer says: /x26/ is this site's own page, whose referrer would
 // make it no new visit at all. The mark is taken off the address bar, so a
 // copied link does not carry it on. From Step 123 /x26/ sends its visitors to
-// Funny Multi's pay page instead, which counts them itself, so no new visit
-// arrives with the mark; the reading stays for the counts already made.
+// Funny Multi's pay page instead, which counts them itself; the mark has been
+// the paid Christmas ads' since (B-44, 21–25 December 2026).
 //
 // No URL, no identifier, no cookie; the referrer is classified here and only
 // its class is sent. Nothing at all is sent when the browser asks not to be
@@ -162,7 +162,7 @@ export function isClickTarget(value: unknown): value is ClickTarget {
 }
 
 /**
- * True for a visit sent by /x26/; takes the mark off the address bar either
+ * True for a visit marked `?from=xmas`; takes the mark off the address bar either
  * way (history.replaceState, so no new history entry and no reload).
  */
 export function takeXmasMark(win: Window): boolean {

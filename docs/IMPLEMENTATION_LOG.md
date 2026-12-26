@@ -11373,7 +11373,10 @@ after the push.
 **Owed:** the deploy of the game and the landing page, on 8 January 2027 or later. B-45 stays open
 until then.
 
-**RESUME HERE (2026-12-25, after Step 166; committed, the push next).** Step 166 fixes four small
+**Pushed 2026-12-25:** `2c5480d`; CI green (run 51777052587, `build`). No deploy until 8 January.
+
+~~RESUME HERE (2026-12-25, after Step 166; committed, the push next).~~ — carried into the note
+after Step 167. Step 166 fixes four small
 things in the game, the landing page's stats and one test; nothing is deployed. **Next, on 26
 December after 11:00 Sydney** (when the counters' 25 December, a UTC day, is complete): Step 167,
 which closes B-44. Ask the owner for Google's final numbers ("FF Xmas 2026 Search AU", stopped at
@@ -11396,3 +11399,84 @@ links on `oursharedcode.com` and the books pages, in that project's session; the
 sponsorship (D4 of Step 125); the live-badge look; Funny Multi's trader confirmation before 1 Feb
 2027. Never press "Set Up Payouts" in BMC studio: it undoes B-40. Full `npm test` runs time out while
 other projects hold the processor: rerun the failed files alone before calling a failure real.
+
+## Step 167 (task B-44) — the Christmas campaign closed: the final numbers (2026-12-26)
+
+**Owner decisions, 2026-12-26** ("go ahead with all three recommended options"):
+
+- B-44 is closed today, not a day later: Google may still take off a few invalid clicks, which would
+  not change the verdict.
+- No more paid ads; free posts only. The unspent A$84 stays unspent.
+- Nothing new is built before the deploy of B-45 (8 January or later), so that the first deploy with
+  Vite 8.3.8 bundles stays small. One look at the free pack on the owner's phone after 21:00 on 31
+  December.
+
+**The ads, final** (the owner's screenshots; Google's taken on 26 December, status "Ended"):
+
+| | Spent | Impressions | Clicks | A click | CTR |
+| --- | --- | --- | --- | --- | --- |
+| Reddit | A$56.00 of A$56 | 16,103 | 95 | A$0.59 | 0.590% |
+| Google | A$69.60 of A$70 | 810 | 71 | A$0.98 | 8.77% |
+| Both | A$125.60 of A$126 | 16,913 | 166 | A$0.76 | 0.981% |
+
+On Reddit "Builders" had 74 clicks for A$44.39 and "Party" 21 for A$11.61. 64 of Google's 71 clicks
+came after the check of 23 December. Google's figure is before GST, which it adds at 10% (Step 163).
+
+**The landing page's counters, final** (read on 26 December at 11:01 Sydney; UTC days; page loads,
+our own visits in them):
+
+| | 21 Dec | 22 Dec | 23 Dec | 24 Dec | 25 Dec | Total |
+| --- | --- | --- | --- | --- | --- | --- |
+| Ad visits, phone | 23 | 27 | 31 | 55 | 31 | 167 |
+| Ad visits, computer | 47 | 4 | 6 | 4 | 0 | 61 |
+| Visits from other sites | 0 | 2 | 0 | 62 | 16 | 80 |
+| Opened the game from the page | 4 | 2 | 2 | 33 | 13 | 54 |
+| Presses of the top Christmas button | 3 | 1 | 0 | 16 | 9 | 29 |
+| Christmas games started from the page | 1 | 0 | 0 | 3 | 1 | 5 |
+| Pay pages opened from the page | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Without the 47 computer visits of the 21st, likely the platforms' own checks (Step 163), the ad
+visits are 181 against 166 clicks.
+
+**Visits by country, 21–25 December,** the landing page and the game together, 443: Australia 212,
+Ireland 67, the United States 55, New Zealand 40, the Philippines 14, the United Kingdom 10, and 17
+other countries with 45 in all.
+
+**Verdict:** the ads did what ads can: both stopped inside their budgets and brought visitors at
+A$0.76 each. Few went further that the counters can see: five Christmas games started from the page,
+all with bots, and no pay page opened. An ordinary game is not counted. The pack was free from 21:00
+on the 24th, so no sale could be expected after that; on 21–23 December, when it was paid, the page
+led to one Christmas game. The busiest day, the 24th, was also the day of the free post on OzBargain. The
+counters do not say which visitors started the games, so the ads and the free posts cannot be told
+apart there.
+
+**The leftover Google draft (Step 160):** the campaigns page now shows "Drafts in progress: 0", so
+there is nothing to delete.
+
+**Noticed:** Google Ads asks for advertiser verification by 24 January 2027, or ads may be paused.
+With no more paid ads it is not needed.
+
+**Not checked:** Google's and Reddit's invoices, so whether Reddit adds GST; the r/ClaudeAI
+moderators' and baby.ru's answers.
+
+**Gates:** no code. `npm audit` on 26 December at 10:00 Sydney: 10 moderate, the four accepted ids
+alone; `--omit=dev`: i18next alone. Step 166's gates ran on this tree but for this log and the two
+task files, which Prettier does not read. CI after the push.
+
+**RESUME HERE (2026-12-26, after Step 167; committed, the push next).** Step 167 is a record only: it
+closes B-44, the Christmas campaign. Nothing is deployed. **Next, on 31 December after 21:00
+Sydney:** ask the owner for one look at the free pack on the phone (Home's line, no pay card); the
+window runs to 2 January 23:00 and needs no deploy. **Then,** on 8 January 2027 or later: the deploy of the
+game and the landing page (B-45), the first with bundles built by Vite 8.3.8 (Step 158), then B-45 is
+closed. Nothing new is built before it (owner, 2026-12-26). No deploys 31 December–1 January or 6–7
+January (#16). The lockfile holds Vite on 8.3.8; `npm update` would take 8.4.x, so leave that until
+after the deploy. **No more paid ads** (owner, 2026-12-26); Google's advertiser verification, due 24
+January 2027, is not needed without them. **Skipped by the owner, not to be offered again:** Habr,
+Show HN, r/WebGames, Pikabu, Facebook, posts to Russian speakers and to families, #14, replies to
+comments on DTF and OzBargain, and the Ukrainian double full stop. **Owed, the owner's:** the
+r/ClaudeAI moderators' answer, in the Reddit inbox; baby.ru's answer, by email (a price list is not
+to be paid without a decision); the PayPal and Ko-fi links on `oursharedcode.com` and the books
+pages, in that project's session; the real US$2 sponsorship (D4 of Step 125); the live-badge look;
+Funny Multi's trader confirmation before 1 Feb 2027. Never press "Set Up Payouts" in BMC studio: it
+undoes B-40. Full `npm test` runs time out while other projects hold the processor: rerun the failed
+files alone before calling a failure real.

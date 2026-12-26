@@ -1901,3 +1901,51 @@ unless they carry advisories:
     seen live in a browser (auto mode refuses the agent's headless browser on production); the
     owner's listen to the bells on a real phone is optional. Open, the owner's call: the timer
     bar in a right-to-left page (Step 156); the Tamil join line's six lines at 320 px (Step 157).
+- [x] **B-44** A four-day campaign for the landing page before Christmas, US$150 (owner request
+  2026-12-21: social, AI, gaming, parents and home leisure, with the articles in
+  `local_docs/Marketing` as a funnel to visit, play and buy the pack). No code: the page counts a
+  paid click by the `?from=xmas` mark it already knows and gets no ad pixel ("No cookies and no
+  ads"). The owner publishes and pays from his own accounts, one operation at a time; the agent
+  writes the materials and reads the counters. Owner decisions the same day ("A, A, A, no, A — go
+  ahead"):
+  - *D1 A:* the paid money goes to Australia first, where PayID sells, and to developer
+    communities abroad, where GitHub Sponsors does. Everyone else only plays.
+  - *D2 A:* three ad platforms, each with a hard stop: Google Search and Instagram with Facebook
+    in Australia, Reddit in six English-speaking countries. A reserve goes on the third day to
+    the cheapest click; a platform not approved by the second evening gives its money to the
+    others.
+  - *D3 A:* Monday 21 December 18:00 to Friday 25 December 18:00, Sydney time; from Thursday
+    21:00, when the free day opens (B-29 #13), the ads say "free today".
+  - *D4, no* (to a full Habr account): «Девять развилок» goes to Habr's sandbox and nowhere else
+    in Russian; vc.ru, Pikabu and DTF carry the Russian side. *(Habr skipped by the owner,
+    2026-12-22, before posting: its rules ban text written or edited by AI.)*
+  - *D5 A:* the materials first; B-29 #14 the day after, German, French, Spanish, Portuguese and
+    Italian first, with one deploy on 23 December. *(#14 and its deploy cancelled by the owner,
+    2026-12-22.)*
+  - *Rules:* ads go to adults, "friends and family" and never "for kids" (FM-ID-2); every post
+    says who the author is; an article about the first version ends with an honest account of
+    what the second one changed; Russian texts name no price, since no rail takes a Russian card.
+  - **Step 159:** the materials, in `local_docs/Marketing/campaign/` (not tracked): the ads'
+    fields and texts, the posts, six articles, seven clips and seven stills.
+  - **Step 160:** the ads, in the owner's hands on 21 December: Reddit live (A$56 lifetime, to
+    Friday 18:00), Google Search published (A$70 campaign total, to midnight on the 25th); Meta
+    cancelled by the owner, its A$63 unspent until his decision on 22 December at 18:00.
+  - **Step 162:** the free posts begun on 22 December: Habr skipped by the owner (its rules ban
+    AI-written text); the dev.to article published by the owner, labelled AI-assisted. Each
+    venue's rule on AI text is in the log; Hacker News bans it, so Show HN goes only with the
+    owner's own comment.
+  - **Step 163:** 22 December: the r/ClaudeAI comment removed by a moderator (the account is too
+    new for the feed's karma rule; the owner asked the moderators); the owner's 18:00 decisions
+    (Meta's A$63 waits for Wednesday noon; Google blocks "kids" searches); the vc.ru article
+    published in «Трибуна»; Show HN skipped (no Hacker News account, and HN restricts Show HNs
+    from newcomers).
+  - **Step 165:** 23–25 December: DTF and OzBargain published by the owner; r/WebGames, Pikabu
+    and the posts to Russian speakers, families and Facebook groups skipped; the A$84 of Meta's
+    share and the reserve kept; no replies to comments; the numbers to the 24th in the log.
+    *Owed:* both platforms' final numbers and the counters for the 25th.
+  - *Done:* the ads ran inside the budget and stopped on Friday 25 December; each platform's spend
+    and clicks, and the counters' marked visits, Christmas games and pay pages, are in the log.
+  - **Closed 2026-12-26 (Step 167)**: both platforms stopped inside their budgets: Reddit A$56.00 and
+    95 clicks, Google A$69.60 and 71. The landing page counted 228 marked visits (47 of them likely
+    the platforms' own checks), 5 Christmas games, all with bots, and no pay page. Owner decision
+    the same day: no more paid ads, free posts only; the A$84 stays unspent.
